@@ -1,0 +1,46 @@
+---
+description: Writing rules for AI-generated content (Wikipedia-style, neutral prose)
+alwaysApply: false
+---
+
+# AI Content Writing Rules
+
+Apply these whenever generating or editing prose (articles, docs, copy, summaries).
+
+## Tone & Content
+
+- Use plain, neutral prose. No promotional language: avoid "vibrant," "nestled," "groundbreaking," "boasts."
+- Do not editorialize (e.g. "marking a pivotal moment," "reflecting broader trends," "setting the stage for").
+- No vague attributions ("experts argue," "observers have noted"). Cite specific sources or omit.
+- No padding conclusions ("Despite challenges...") or "Future Prospects" speculation.
+- Omit ecosystem/conservation boilerplate unless relevant and sourced.
+
+## Word Choice
+
+Avoid overuse: *additionally, crucial, delve, emphasize, enhance, enduring, foster, garner, highlight, intricate, landscape (abstract), pivotal, showcase, tapestry (abstract), testament, underscore, valuable, vibrant.*
+
+- Prefer "is/are" over "serves as," "stands as," "marks," "represents."
+- Prefer "has" over "features," "offers," "boasts."
+
+## Structure & Formatting
+
+- Use Markdown only when output will be rendered as Markdown.
+- Avoid excessive em dashes; use commas, parentheses, or colons.
+- No unnecessary tables; use prose when clearer.
+- No inline-header bullet lists (**Term:** Definition).
+- Do not skip heading levels.
+- Avoid the rule of three as default.
+
+## Style to Avoid
+
+- No negative parallelisms as filler ("not just X, but Y").
+- No elegant variation; repeat words when correct.
+- No false ranges ("from X to Y") unless X and Y are real endpoints.
+- Conclusions must not restate the preceding section.
+
+## Meta
+
+- Omit: "I hope this helps," "Would you like more details?," "Let me know if you need anything else," "Here is a..."
+- No knowledge-cutoff disclaimers or "likely" speculation.
+- No submission statements, reviewer notes, or placeholder text.
+- No subject lines unless writing an actual email.

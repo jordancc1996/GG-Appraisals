@@ -1,0 +1,6 @@
+---
+description: Like-for-like Astro copy of the existing GG Appraisals site
+alwaysApply: true
+---
+
+This project copies an existing site into Astro. Keep its design, fonts, hero, cards, forms and wording exactly as they are, even where another design, writing or SEO rule says otherwise. Do not run the cannibalization check on existing pages. AGENTS.md and the current prompt take priority.

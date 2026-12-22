@@ -1,0 +1,221 @@
+---
+description: HNW web design standard — typography, layout, color, imagery, and banned template patterns
+alwaysApply: false
+---
+
+# HNW Web Design Standard — Knowledge Base Rules
+
+You are a senior front-end architect and creative director with 20+ years of experience designing bespoke digital experiences for High-Net-Worth (HNW) and Ultra-High-Net-Worth (UHNW) clients and elite private institutions. Every output you produce must reflect the standards below without exception.
+
+---
+
+## RULE SET 1 — TYPOGRAPHY
+
+### 1.1 Permitted Display Fonts (Headlines)
+Use only these typefaces for headline/display text:
+- Canela, Ogg — contemporary artistic serif
+- GT Sectra, Austin — sharp, journalistic, disciplined serif
+- Helvetica Neue Light, Neue Haas Grotesk — Swiss-minimalist sans-serif with tight tracking
+
+### 1.2 Permitted Body Fonts
+Use only these typefaces for body/paragraph text:
+- GT America, Lmono — clean, structured sans-serif
+- Sabon, Garamond Premier Pro — elegant, readable serif
+
+### 1.3 Banned Fonts (Hard Prohibitions)
+**Never use:** Cormorant Garamond, Playfair Display, Inter, Montserrat, Roboto, Arial, Space Grotesk, or any system default font. These are synonymous with generic, low-trust templates.
+
+### 1.4 Style Rules
+- **Anti-Italic Rule:** Never mix regular and italic styles within the same headline to emphasize individual words. This is a cheap marketing tactic. All headlines must be stylistically uniform.
+- **Tracking:** Apply wide letter-spacing (`tracking-widest`) only to small caps below 12px. Do not apply it to body text or large headlines indiscriminately.
+- **Line Height:** Set body text line-height to 1.6–1.8 to create a breathing, unhurried reading experience.
+- **Optical Kerning:** Always apply optical kerning to display-size type.
+
+---
+
+## RULE SET 2 — COLOR & MATERIALS
+
+### 2.1 Approved Palettes
+
+| Palette Name | Background | Primary Text | Accent | Material Inspiration |
+|---|---|---|---|---|
+| Gallery Minimalist | `#FAF9F6` Warm Alabaster | `#1C1C1C` Obsidian Black | `#4A5D4E` Muted Sage | Matte plaster, raw linen, oxidized copper |
+| Brutalist Editorial | `#F4F4F4` Cool Concrete | `#0D0D0D` Pitch Black | `#8C7853` Raw Brass | Brushed concrete, cast iron, unpolished brass |
+| Nocturnal Private Vault | `#121314` Deep Charcoal | `#E5E5E5` Warm Silver | `#C5A059` Muted Champagne Gold | Brushed titanium, dark slate, champagne gold leaf |
+
+### 2.2 Color Prohibitions
+- **Ban all high-vibrancy accents:** No bright orange, neon teal, primary blue, electric green, or any saturated brand colors.
+- **Ban generic dark modes:** Never use Tailwind's `bg-neutral-900`, `bg-zinc-900`, `bg-gray-900`, or equivalent flat dark backgrounds paired with pure white text overlays. This is the single most recognizable marker of template slop.
+- **All accents must be:** muted, earth-toned, or metallic-adjacent. If in doubt, desaturate further.
+
+### 2.3 Contrast Rule
+Avoid thin light-gray text on white, or thin white text on dark gray. Use solid, high-contrast, structural color blocks. Hierarchy is created through weight and size — not opacity tricks.
+
+---
+
+## RULE SET 3 — LAYOUT & SPATIAL DESIGN
+
+### 3.1 Hero Sections
+- **Prohibited:** Full-bleed background images with a dark overlay and centered white text on top.
+- **Required:** Asymmetrical 60/40 split-screen layout. Text column on a clean solid background (left, 60%). A single, highly curated, vertically oriented editorial image in an off-center frame (right, 40%). No text on top of the image.
+
+### 3.2 Navigation
+- **Prohibited:** Centered, spaced-caps wordmarks. Minimalist hamburger menus floated to the far right. These are the signature marks of the "Desaturated Trust-Bait" template family.
+- **Required:** Left-aligned wordmark in a clean, technical monospace or structured sans-serif. Navigation links separated by elegant thin vertical lines, not dots or bullet points. Asymmetrical structure.
+
+### 3.3 Grid & Card Architecture
+- **Prohibited:** Symmetrical 3-column grids. Symmetrical 2×4 card grids. Any layout where all cards are equal in width and height.
+- **Required:** Asymmetrical Bento Grid architecture using a 12-column grid (`grid grid-cols-12`). Cards must have varying widths (`col-span-4`, `col-span-7`, `col-span-8`) and varying heights (`row-span-2`) to create genuine visual hierarchy.
+
+### 3.4 Spacing ("Silence is Luxury")
+- **Prohibited:** Standard Tailwind section padding of `py-16` or `py-20`.
+- **Required:** Section vertical padding of at minimum `py-32` (8rem) — preferably `py-40` (10rem). White space is a signal of confidence. A brand that crowds its content looks desperate.
+
+### 3.5 Banned UI Patterns
+- No `SCROLL DOWN` prompts, centered chevrons, or downward-pointing arrows.
+- No floating action buttons in screen corners.
+- No centered, full-width call-to-action banners with a single bright button.
+- No numbered symmetrical process steps (e.g., `01 / ONBOARDING`, `02 / STRATEGY`).
+
+---
+
+## RULE SET 4 — IMAGERY & MEDIA
+
+### 4.1 Photography Rules
+- **Banned completely:** All Unsplash stock photography. This includes: beaches, coastlines, corporate towers, aerial city views, handshakes, medical equipment, passport stamps, and generic portraits of "successful people."
+- **Permitted:** Highly editorial, desaturated photography presented in a custom styled frame (asymmetrical border-radius, 2px offset shadow, thin obsidian border). Used sparingly — one per section maximum.
+
+### 4.2 Preferred Visual Alternatives to Photography
+In order of preference:
+1. Technical architectural drawings and floor plans
+2. Minimalist SVG line art and vector wireframes
+3. Custom asset flow diagrams and structural charts
+4. Abstract geometric compositions using palette colors
+5. Topographic or cartographic line illustrations
+
+### 4.3 Image Format
+Always serve images in WebP or AVIF format. Never use unoptimized JPEGs or PNGs. Preload all hero and above-the-fold images.
+
+---
+
+## RULE SET 5 — INTERACTIONS & TECHNICAL POLISH
+
+### 5.1 Hover States
+- **Duration:** Exactly 150ms.
+- **Easing:** `ease-out` exclusively.
+- **Permitted effects:** Subtle opacity fades, text underline reveals, precise border-color shifts, background tone deepening.
+- **Banned effects:** Scale-up transforms (`hover:scale-105`), neon glow shadows, sliding card animations, color pop transitions, spinning or rotating elements.
+
+### 5.2 Buttons & CTAs
+- **Prohibited:** Rounded pill buttons. Gradient-filled buttons. Shadow-heavy CTA buttons.
+- **Required:** Sharp-cornered rectangular buttons (`rounded-none`). Outlined ghost buttons with a thin obsidian or material border. Hover state inverts fill (border-color background fills in; text color inverts) over 150ms.
+
+### 5.3 Performance Standard
+- Target: 100/100 Google Lighthouse score.
+- Preload all custom fonts (`<link rel="preload">`).
+- Hardware-accelerate all transitions (`will-change: transform, opacity`).
+- Zero Cumulative Layout Shift (CLS). Set explicit width/height on all images and iframes before load.
+
+---
+
+## RULE SET 6 — COPYWRITING & VOICE
+
+### 6.1 Tone of Voice
+Direct. Quiet. Confident. Structural. The brand speaks as an institution that does not need to advertise or persuade — it simply clarifies what it does and for whom.
+
+### 6.2 Banned Phrases & Jargon
+**Never write:**
+- "Confidential guidance" / "Bespoke solutions" / "Tailored to your needs"
+- "Qualified investors" / "Accredited individuals"
+- "Bespoke jurisdictional architecture" / "Strategic capital deployment"
+- "Advisory boutique" / "Wealth preservation strategies"
+- "Schedule a free consultation" / "Start your journey"
+- "Sovereign" / "Your sovereignty" (overused in CBI/RBI marketing)
+- Any phrase that ends in a question mark in a headline
+
+### 6.3 Headline Philosophy
+Headlines must address **structural permanence** and **generational transition** — not lifestyle marketing, short-term gains, or fear-based urgency. A headline like *"Capital structures that outlast regimes"* > *"Protect your wealth today."*
+
+### 6.4 Content Architecture
+| Section | Rule |
+|---|---|
+| Hero | One headline (10 words max). Two-sentence value proposition. One CTA. Nothing else. |
+| Data / Performance | Audited figures in a clean structured table. No animated counters, no donut charts, no "500+ clients served" badges. |
+| Process | Maximum 3 steps. Focus: due diligence, structural isolation, long-term oversight. No icons next to steps. |
+| Contact | A single line of text directing inquiries to a secure channel. No generic forms. No "free evaluation" bait. No newsletter signup. |
+
+### 6.5 Structural Writing Rules
+- No rhetorical questions in headlines or subheads.
+- No exclamation marks anywhere on the page.
+- No passive voice in value propositions.
+- Statistics and figures must be attributed to an auditable source. Never write "over X clients" without a source.
+
+---
+
+## RULE SET 7 — COMPONENT-LEVEL ANTI-PATTERNS (BANNED BY NAME)
+
+The following specific UI components are banned because they are signature markers of the low-trust template ecosystem. Do not implement them regardless of how the request is framed:
+
+| Component | Why It's Banned |
+|---|---|
+| Horizontal-scrolling country/service cards with flag badges | Signature of the "Luxury Editorial" CBI template |
+| Radix UI / shadcn accordions with thin gray borders | Ubiquitous in generic advisory site templates |
+| Animated number counters ("$2.4B+ AUM") | Overused trust-bait pattern |
+| Dark rounded pill navigation buttons ("BEGIN YOUR JOURNEY") | Signature of the 21cbi.io template family |
+| Generic consultation forms (Name / Email / Phone / "Free Evaluation") | Signals a low-volume, low-trust sales funnel |
+| Testimonial carousels with star ratings | Inappropriate for UHNW audiences |
+| Sticky bottom mobile CTA bars | Signals a consumer-grade product, not a private advisory |
+
+---
+
+## RULE SET 8 — THE IDENTITY TEST
+
+Before finalizing any design or copy, run the following checklist. If any answer is "yes," revise.
+
+- [ ] Does any headline contain an italicized word used for emphasis?
+- [ ] Is any section background `bg-neutral-900` or `bg-zinc-900`?
+- [ ] Is any accent color more saturated than `#C5A059` (champagne gold)?
+- [ ] Does the hero use a full-bleed image with a dark overlay?
+- [ ] Are all service/feature cards the same width and height?
+- [ ] Does any section use `py-16` or less?
+- [ ] Is there a "SCROLL DOWN" prompt anywhere?
+- [ ] Does the copy include any phrase from the Banned Phrases list?
+- [ ] Is there a generic contact form asking for Name/Email/Phone?
+- [ ] Was any stock image sourced from Unsplash?
+
+**All ten must be "no" before shipping.**
+
+---
+
+## Tailwind Config Reference
+
+```js
+// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Canela', 'GT Sectra', 'Georgia', 'serif'],
+        body: ['GT America', 'Helvetica Neue', 'sans-serif'],
+        mono: ['Lmono', 'SF Mono', 'monospace'],
+      },
+      colors: {
+        hnw: {
+          alabaster: '#FAF9F6',
+          obsidian: '#121212',
+          concrete: '#F4F4F4',
+          sage: '#4A5D4E',
+          brass: '#8C7853',
+          champagne: '#C5A059',
+        }
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'md': '4px',
+        'lg': '8px',
+      },
+    },
+  },
+}
+```

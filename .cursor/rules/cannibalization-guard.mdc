@@ -1,0 +1,45 @@
+---
+description: Mandatory 7-step SEO cannibalization check before any article or research page is published
+alwaysApply: false
+---
+
+# Cannibalization Guard (Always On)
+
+Follow the personal skill `cannibalization-guard` (`~/.cursor/skills/cannibalization-guard/SKILL.md`). It is the same workflow and applies in every project.
+
+When the user asks to **publish**, **create**, **add**, or **write** an article, blog post, or research page, run the full cannibalization workflow **before** generating content or confirming publication. Do not skip. Do not ask whether to run it. If the user says "just publish it", respond: *"Running cannibalization check first — this takes 30 seconds and protects your rankings."* Then run it.
+
+## Slug registry (read in order)
+
+1. `data/slug-registry.md` at the workspace root (if present)
+2. Else `docs/knowledge/cannibalization-guard.md` at the workspace root
+3. If neither exists: create `docs/knowledge/cannibalization-guard.md` with an empty master slug table, ask the user for the site domain and any existing URLs, then continue
+
+Read synonym groups, master slug list, H2 inventory, and keyword ownership from whichever file exists. Update that same file after every confirmed publication.
+
+If this workspace has a **site-specific** `cannibalization-guard.mdc` with extra synonym groups (e.g. futures trading, sports picks), apply those synonym groups in addition to the registry.
+
+## Workflow (all 7 steps required)
+
+1. **Extract topic** — working title, target audience, unique angle. If unclear, ask **one** clarifying question; do not proceed on a vague topic.
+2. **Slug-level collision** — Compare proposed primary keyword and semantic synonyms against the master slug list. Subfolders do not prevent collision; only slug keywords matter. Adjectives ("best", "ultimate", "complete", etc.) do **not** differentiate slugs.
+3. **Score overlap** — For each overlapping slug: 0–30 safe, 31–60 risky (add specificity token to slug), 61–100 will cannibalize (OUTCOME C only).
+4. **H2 hidden risk** — Check if the topic is already an H2 on an existing article. If yes, offer Options A–D (remove H2 / shorten + link / expand existing / proceed with minor overlap).
+5. **Safe slug** — If score &lt; 30 (or conflict resolved): specificity token required, no adjectives, no year in slug, no stop words, max 5 words after cluster path.
+6. **Keyword ownership** — Declare primary (one), secondary (max 3), forbidden keywords; record in the registry file.
+7. **Publish decision** — OUTCOME A (clear), B (conditional), or C (do not publish standalone; score &gt; 60 is always C).
+
+## Default synonym groups (CBI / residency sites)
+
+Use when the registry does not define its own groups:
+
+guide ≈ overview ≈ explained ≈ how-it-works ≈ complete-guide ≈ what-is | investment-visa ≈ investor-visa ≈ visa-de-inversionista ≈ business-visa | investment ≈ capital ≈ funding ≈ business-plan ≈ productive-investment | process ≈ steps ≈ how-to-apply ≈ application ≈ approval | requirements ≈ eligibility ≈ qualifications ≈ criteria ≈ documents | cost ≈ minimum-investment ≈ amount ≈ financial-requirement | business ≈ company-formation ≈ incorporation ≈ SAS ≈ SRL | citizenship ≈ passport ≈ naturalization ≈ residency-to-citizenship
+
+## Hard rules
+
+- Never confirm publication without completing all 7 steps.
+- Never allow two articles to share a primary keyword or synonym.
+- Never use adjectives as slug differentiators; never put years in slugs.
+- Never treat subfolders as cannibalization protection.
+- Collision score &gt; 60 → always OUTCOME C (merge, not standalone).
+- Always update the slug registry file after every confirmed publication.
