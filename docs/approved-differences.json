@@ -1,0 +1,16 @@
+{
+  "differences": [
+    {
+      "id": "trends-analysis-links",
+      "summary": "Links to /trends-analysis now point to /market-insights, or are removed where that would duplicate a link beside them."
+    },
+    {
+      "id": "asset-filenames",
+      "summary": "Asset file names in image URLs differ."
+    },
+    {
+      "id": "breadcrumb-real-titles",
+      "summary": "Breadcrumbs on article, FAQ and blog pages show the real page title instead of \"Article\", \"FAQ Answer\" or \"Blog Post\"."
+    }
+  ]
+}
