@@ -44,7 +44,8 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Prompt 7.1 topic 1 revision: 2-3 days, estate quote timing, no fastest or rush report claims | in progress on wording-fixes | f46b94e |
 | 2026-12-23 | Prompt 7.1 topic 2: /market-insights without unsourced figures | in progress on wording-fixes | 4ad1f31 |
 | 2026-12-23 | Prompt 7.1 topic 3: HELOC article says sometimes possible | in progress on wording-fixes | 4eac911 |
-| 2026-12-23 | Prompt 7.1 topic 4: tax-appeals appraisal only | in progress on wording-fixes | pending |
+| 2026-12-23 | Prompt 7.1 topic 4: tax-appeals appraisal only | in progress on wording-fixes | 5766382 |
+| 2026-12-23 | Prompt 7.1 topic 5: blog removed, redirects to /articles | in progress on wording-fixes | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages

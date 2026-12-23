@@ -5,7 +5,6 @@ import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
 import Star from "@lucide/astro/icons/star";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import TrendingUp from "@lucide/astro/icons/trending-up";
-import BookOpen from "@lucide/astro/icons/book-open";
 import ClipboardCheck from "@lucide/astro/icons/clipboard-check";
 import FileText from "@lucide/astro/icons/file-text";
 import GraduationCap from "@lucide/astro/icons/graduation-cap";
@@ -100,13 +99,6 @@ const resources = [
     href: "/market-insights",
     cta: "Read More",
     icon: "trending-up",
-  },
-  {
-    title: "Investment Blog",
-    description: "Expert insights, success stories, and guidance on real estate investment.",
-    href: "/blogs",
-    cta: "Read Posts",
-    icon: "book-open",
   },
   {
     title: "FAQ",
@@ -294,14 +286,11 @@ const resources = [
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {
-            resources.map((resource, index) => (
+            resources.map((resource) => (
               <Card
-                class:list={[
-                  "border-0 shadow-elegant hover:shadow-xl transition-all duration-300 hover:-translate-y-1 lg:col-span-2",
-                  index === 4 && "lg:col-start-2",
-                ]}
+                class="border-0 shadow-elegant hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 <div class="p-8 text-center">
                   <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -310,7 +299,6 @@ const resources = [
                     {resource.icon === "graduation-cap" && <GraduationCap class="w-8 h-8 text-primary" />}
                     {resource.icon === "scale" && <Scale class="w-8 h-8 text-primary" />}
                     {resource.icon === "trending-up" && <TrendingUp class="w-8 h-8 text-primary" />}
-                    {resource.icon === "book-open" && <BookOpen class="w-8 h-8 text-primary" />}
                     {resource.icon === "help-circle" && (
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-help w-8 h-8 text-primary">
                         <circle cx="12" cy="12" r="10"></circle>
@@ -356,7 +344,6 @@ const resources = [
               <InternalLink to="/articles">Articles</InternalLink>
               <InternalLink to="/education">Education Center</InternalLink>
               <InternalLink to="/market-insights">Market Insights</InternalLink>
-              <InternalLink to="/blogs">Investment Blog</InternalLink>
               <InternalLink to="/tax-appeals">Tax Appeals</InternalLink>
               <InternalLink to="/faq">FAQ</InternalLink>
               <InternalLink to="/privacy">Privacy Policy</InternalLink>

@@ -45,19 +45,4 @@ const faqs = defineCollection({
   }),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
-    id: z.number(),
-    title: z.string(),
-    excerpt: z.string(),
-    content: z.string(),
-    date: z.string(),
-    isoDate: z.string(),
-    readTime: z.string(),
-    author: z.string(),
-    featured: z.boolean(),
-  }),
-});
-
-export const collections = { articles, education, faqs, blog };
+export const collections = { articles, education, faqs };

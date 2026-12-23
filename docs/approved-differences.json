@@ -2215,6 +2215,10 @@
       "path": "/tax-appeals",
       "field": "mainText",
       "summary": "/tax-appeals says GG Appraisals provides the appraisal only. It does not file appeals or represent owners."
+    },
+    {
+      "id": "blog-removed-redirect-articles",
+      "summary": "The 5 investment blog posts and /blogs are removed. /blog, /blogs and /blog/2 to /blog/6 permanently redirect to /articles. Homepage resources has 6 cards, 3 per row on desktop."
     }
   ]
 }
