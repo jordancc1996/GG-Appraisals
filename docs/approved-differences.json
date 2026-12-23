@@ -2228,6 +2228,11 @@
       "id": "tools-appraisal-resources",
       "path": "/tools",
       "summary": "/tools keeps its URL. Title is Appraisal Resources for Pennsylvania Homeowners. Coming Soon cards are removed. Remaining cards describe the pages they open. Header and footer labels are Appraisal Resources."
+    },
+    {
+      "id": "homepage-request-box",
+      "path": "/",
+      "summary": "The homepage Sarah M. quote is removed. A Request an Appraisal box with one sentence and a button to /request sits in its place."
     }
   ]
 }
