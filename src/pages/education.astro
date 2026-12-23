@@ -1,9 +1,7 @@
 ---
 import BookOpen from "@lucide/astro/icons/book-open";
 import TrendingUp from "@lucide/astro/icons/trending-up";
-import Shield from "@lucide/astro/icons/shield";
 import MapPin from "@lucide/astro/icons/map-pin";
-import Search from "@lucide/astro/icons/search";
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import RelatedContent from "../components/RelatedContent.astro";
@@ -53,18 +51,9 @@ const valuationMetrics = [
   { title: "Property Taxes", path: "/education/property-taxes" },
 ];
 
-const riskManagement = [
-  { title: "Risk Management 101", path: "/education/risk-management-101" },
-  { title: "Risk Management Example", path: "/education/risk-management-example" },
-];
-
 const marketSelection = [
   { title: "Market and Submarket Selection Part 1", path: "/education/choose-market-part-1" },
   { title: "Market and Submarket Selection Part 2", path: "/education/choose-market-part-2" },
-];
-
-const dueDiligence = [
-  { title: "What to Look For in a Site Visit", path: "/education/site-visit" },
 ];
 ---
 
@@ -147,33 +136,6 @@ const dueDiligence = [
       </div>
     </section>
 
-    <section class="section-padding">
-      <div class="container-luxury">
-        <div class="flex items-center gap-3 mb-8">
-          <Shield class="w-8 h-8 text-primary" />
-          <h2 class="heading-lg">Risk Management</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {
-            riskManagement.map((topic) => (
-              <a href={topic.path} class="block">
-                <Card class="border-0 shadow-elegant hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full">
-                  <CardHeader>
-                    <CardTitle class="text-xl">{topic.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p class="text-muted-foreground">
-                      Learn strategies to identify and mitigate risks in residential real estate transactions.
-                    </p>
-                  </CardContent>
-                </Card>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
     <section class="section-padding bg-luxury-cream">
       <div class="container-luxury">
         <div class="flex items-center gap-3 mb-8">
@@ -201,33 +163,6 @@ const dueDiligence = [
       </div>
     </section>
 
-    <section class="section-padding">
-      <div class="container-luxury">
-        <div class="flex items-center gap-3 mb-8">
-          <Search class="w-8 h-8 text-primary" />
-          <h2 class="heading-lg">Due Diligence</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-6 max-w-2xl">
-          {
-            dueDiligence.map((topic) => (
-              <a href={topic.path} class="block">
-                <Card class="border-0 shadow-elegant hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full">
-                  <CardHeader>
-                    <CardTitle class="text-xl">{topic.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p class="text-muted-foreground">
-                      Critical factors to examine during property inspections and site evaluations.
-                    </p>
-                  </CardContent>
-                </Card>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
     <RelatedContent
       title="Continue Learning"
       links={[
@@ -238,7 +173,7 @@ const dueDiligence = [
         },
         {
           title: "Market Insights",
-          description: "Current real estate market data and trends for Philadelphia and Pennsylvania.",
+          description: "Learn what moves Philadelphia home values and how an appraisal measures them.",
           href: "/market-insights",
         },
         {

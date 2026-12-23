@@ -31,7 +31,7 @@ Refinancing your existing mortgage requires a fresh appraisal to:
 
 - Establish current market value for loan-to-value ratio
 - Qualify for better interest rates with increased equity
-- Eliminate PMI if you've reached 20% equity
+- Ask your loan servicer first about PMI, because many order the valuation themselves
 - Determine maximum cash-out refinance amount
 
 #### Home Equity Loans and HELOCs
@@ -93,14 +93,9 @@ While not legally required, pre-listing appraisals help sellers:
 - **Negotiation Position:** Support your asking price with documentation
 - **Speed Sales:** Properly priced homes sell faster
 
-### PMI Removal
+### PMI
 
-If your home has appreciated significantly:
-
-- Order an appraisal to prove 20% equity
-- Request PMI cancellation from your lender
-- Save hundreds monthly by eliminating insurance
-- Required by lenders for early PMI removal
+Ask your loan servicer first, because many order the valuation themselves. A private appraisal does not by itself remove PMI.
 
 ### Financial Planning
 
@@ -140,7 +135,7 @@ Licensed Pennsylvania appraisers provide:
 - **Accuracy:** Thorough analysis of market data and conditions
 - **Documentation:** Detailed reports supporting the valuation
 - **Objectivity:** Unbiased third-party assessment
-- **Fast Turnaround:** 24-hour service available for urgent needs
+- **Fast Turnaround:** Most reports are completed in 2-3 days
 
 ### When NOT to Get an Appraisal
 

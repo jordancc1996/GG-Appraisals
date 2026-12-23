@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 729c1cc.
+Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved with follow-up copy changes; merge pending checks.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -11,10 +11,12 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Match the old gg-cred-craft site unless a change is logged in docs/approved-differences.md
 - Canonical host is www, no trailing slash
 - Phone (267) 632-3162
+- Report turnaround is 2-3 days. Estate timing is confirmed in the quote. Reply-time lines that say 24 hours stay.
+- Tax appeals: GG Appraisals provides the appraisal only. It does not file appeals or represent owners.
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Prompt 7.1 wording fixes, about a week after launch.
+- Prompt 7.1 wording-fixes merge to main after the approved preview follow-up changes.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -38,6 +40,17 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
 | 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
+| 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | 300dc25 |
+| 2026-12-23 | Prompt 7.1 topic 1 revision: 2-3 days, estate quote timing, no fastest or rush report claims | checks passed; waiting for preview approval | f46b94e |
+| 2026-12-23 | Prompt 7.1 topic 2: /market-insights without unsourced figures | checks passed; waiting for preview approval | 4ad1f31 |
+| 2026-12-23 | Prompt 7.1 topic 3: HELOC article says sometimes possible | checks passed; waiting for preview approval | 4eac911 |
+| 2026-12-23 | Prompt 7.1 topic 4: tax-appeals appraisal only | checks passed; waiting for preview approval | 5766382 |
+| 2026-12-23 | Prompt 7.1 topic 5: blog removed, redirects to /articles | checks passed; waiting for preview approval | 849550a |
+| 2026-12-23 | Prompt 7.1 topic 6: 3 thin education pages removed | checks passed; waiting for preview approval | 919dcf1 |
+| 2026-12-23 | Prompt 7.1 topic 7: /tools renamed Appraisal Resources | checks passed; waiting for preview approval | 31e74ca |
+| 2026-12-23 | Prompt 7.1 topic 8: homepage request box replaces Sarah M. quote | checks passed; waiting for preview approval | 1ffee1b |
+| 2026-12-23 | Prompt 7.1 topic 9: footer current year | checks passed; waiting for preview approval | 0fe5326 |
+| 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | checks passed; waiting for preview approval | 5e0f735 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -159,10 +172,30 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Actual results: live on https://www.ggappraisals.com
 - Follow-up: Search Console sitemap and indexing requests. Prompt 7.1 after about a week.
 
+## Prompt 7.1 item 1 turnaround (2026-12-23)
+- Affected pages: `/`, `/appraisals`, `/request`, `/contact`, `/tax-appeals`, `/blogs`, `/market-insights`, `/articles`, `/articles/the-appraisal-process-what-to-expect`, `/articles/when-do-you-need-a-home-appraisal`, `/faq/how-long-does-residential-appraisal-take`, `/faq/what-information-needed-for-appraisal`, `/faq/difference-between-appraisal-and-inspection`, `/faq/can-i-be-present-during-appraisal`, `/education/choose-market-part-2`, `/education/modeling`, `/education/understanding-real-estate`, `/education/how-properties-sold`
+- Files: those page and content files, `docs/approved-differences.md`, `docs/approved-differences.json`, `AGENTS.md`, `CLAUDE.md`, `docs/SEO-STATUS.md`
+- Change: report turnaround claims now say 2-3 days. Primary turnaround statements say GG Appraisals is the fastest in our industry market area. Reply-time 24-hour lines stay. Scheduling contact within 24-48 hours of order stays. Buyer inspection 24-48 hours before closing stays.
+- Why: owner answer to Prompt 7.1 item 1
+- Expected impact: the site no longer promises a 24-hour or 24-48 hour report
+- Validation: `npm run build` 52 pages; `npm run check` 0 errors; classes 0 conflicts; parity 51/51
+- Actual results: not pushed
+- Follow-up: owner answers for Prompt 7.1 items 2-9. Push after approval.
+
+## Prompt 7.1 wording-fixes (2026-12-23)
+- Affected pages: `/`, `/appraisals`, `/tax-appeals`, `/tools`, `/market-insights`, `/education`, `/articles/getting-heloc-with-bad-credit`, `/articles/when-do-you-need-a-home-appraisal`, and pages that linked to the removed blog or education URLs
+- Files: page and content files for the 10 approved topics, `vercel.json`, header and footer, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: applied the owner's Prompt 7.1 answers on branch `wording-fixes`. Report times are 2-3 days. `/market-insights` has no unsourced figures. Tax-appeal copy says GG Appraisals provides the appraisal only. The investment blog and 3 thin education pages are removed, with one-step redirects. `/tools` is Appraisal Resources. The homepage Sarah M. quote is a Request an Appraisal box. The footer year is automatic. PMI copy tells homeowners to ask their loan servicer first.
+- Why: owner approved all Prompt 7.1 answers
+- Expected impact: public copy matches the approved wording, and removed URLs redirect in one step
+- Validation: `npm run build` 43 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 42 URLs; 0 broken internal links; 0 internal links to a redirect; every path redirect goes to a real page in one step; no remaining `24-hour` report claims, `Coming Soon`, `Sarah M` or `representation`; changed meta descriptions are 140 to 160 characters
+- Actual results: owner approved the preview with follow-up changes to `/tools`, `/tax-appeals`, `/contact`, and the AGENTS.md / CLAUDE.md push-check wording.
+- Follow-up: merge to main after build, check and classes pass, then run the live checks.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Prompt 7.1 wording fixes, about a week after launch
+3. Merge wording-fixes to main after the approved preview follow-up, then confirm the live sitemap, `/blogs` redirect and `/tax-appeals` copy.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

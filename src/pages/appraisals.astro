@@ -28,7 +28,7 @@ const scenarios = [
       "Going through a divorce or estate settlement? Get a court-admissible appraisal that both parties and attorneys can trust. Our detailed reports meet all judicial standards.",
     whyChooseUs:
       "We understand the sensitivity of legal matters and deliver unbiased, professional valuations accepted in Pennsylvania courts.",
-    turnaround: "24-48 hours available",
+    turnaround: "2-3 days",
   },
   {
     icon: "house",
@@ -37,16 +37,16 @@ const scenarios = [
       "Whether you're a seller pricing your home or a buyer confirming fair market value, our pre-listing appraisals give you confidence and competitive advantage.",
     whyChooseUs:
       "Price it right the first time. Our appraisals help sellers avoid leaving money on the table and help buyers avoid overpaying.",
-    turnaround: "24 hour rush available",
+    turnaround: "2-3 days",
   },
   {
     icon: "dollar",
-    title: "Refinancing & PMI Removal",
+    title: "Refinancing",
     description:
-      "Looking to refinance or eliminate PMI? Our lender-approved appraisals provide the documentation you need to lower your monthly payments and save thousands.",
+      "Looking to refinance or ask about PMI? Ask your loan servicer first, because many order the valuation themselves.",
     whyChooseUs:
-      "Fast turnaround for time-sensitive mortgage applications. We work directly with lenders to ensure compliance.",
-    turnaround: "24-48 hours standard",
+      "Most reports are completed in 2-3 days.",
+    turnaround: "2-3 days",
   },
   {
     icon: "trending",
@@ -55,7 +55,7 @@ const scenarios = [
       "Challenging an unfair property tax assessment? Our accurate appraisals provide the evidence you need to successfully appeal and reduce your tax burden.",
     whyChooseUs:
       "Our valuations have helped Pennsylvania homeowners save thousands in property taxes with compelling evidence.",
-    turnaround: "Standard 2-3 days",
+    turnaround: "2-3 days",
   },
   {
     icon: "file",
@@ -64,7 +64,7 @@ const scenarios = [
       "Settling an estate or planning your legacy? Our comprehensive appraisals provide accurate property values for estate taxes, distributions, and probate proceedings.",
     whyChooseUs:
       "Sensitive, professional service when you need it most. Our reports meet IRS requirements and executor needs.",
-    turnaround: "3-5 business days",
+    turnaround: "Timing confirmed in your quote",
   },
   {
     icon: "house",
@@ -73,7 +73,7 @@ const scenarios = [
       "Real estate investors need accurate numbers. Our appraisals support acquisition decisions, portfolio management, and loan applications with data you can trust.",
     whyChooseUs:
       "We understand investment metrics and provide insights beyond basic valuation for informed decision-making.",
-    turnaround: "24-48 hours available",
+    turnaround: "2-3 days",
   },
 ];
 
@@ -100,8 +100,8 @@ const processSteps = [
   },
   {
     step: 5,
-    title: "24-Hour Delivery",
-    description: "Receive your detailed appraisal report via secure email—often within 24 hours.",
+    title: "2-3 Day Delivery",
+    description: "Receive your detailed appraisal report via secure email in 2-3 days.",
   },
 ];
 
@@ -114,7 +114,7 @@ const relatedLinks = [
   },
   {
     title: "Request Appraisal",
-    description: "Need a fast, accurate appraisal? Start your request now and get your report in 24 hours.",
+    description: "Need a fast, accurate appraisal? Start your request now and get your report in 2-3 days.",
     href: "/request",
   },
   {
@@ -132,7 +132,7 @@ const includes = [
   "Recent comparable sales data",
   "Property photos & documentation",
   "Professional consultation",
-  "Secure 24-hour digital delivery",
+  "Secure digital delivery in 2-3 days",
   "Court & lender acceptable format",
 ];
 
@@ -144,11 +144,11 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": "https://www.ggappraisals.com/appraisals#service",
-    name: "24 Hour Residential Real Estate Appraisal Services",
+    name: "2-3 Day Residential Real Estate Appraisal Services",
     serviceType: "Residential Property Appraisal",
     url: "https://www.ggappraisals.com/appraisals",
     description:
-      "24 hour residential appraisal turnaround for divorce, estate settlement, refinancing, buying, selling, and tax appeals in Pennsylvania.",
+      "2-3 day residential appraisal turnaround for divorce, estate settlement, refinancing, buying, selling, and tax appeals in Pennsylvania.",
     provider: {
       "@type": "LocalBusiness",
       "@id": "https://www.ggappraisals.com/#organization",
@@ -170,7 +170,7 @@ const schema = [
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "24 Hour Residential Appraisals",
+            name: "2-3 Day Residential Appraisals",
             description: "Fast turnaround residential property valuations",
           },
         },
@@ -196,11 +196,11 @@ const schema = [
 ];
 
 const description =
-  "Rush appraisals in 24 hours for divorce, estate, refinancing, or home sales. Licensed PA appraisers with court-admissible reports. Call (267) 632-3162.";
+  "Home appraisals in 2-3 days for divorce, estate, refinancing, or home sales. Licensed PA appraisers with court-admissible reports. Call (267) 632-3162.";
 ---
 
 <Base
-  title="24-Hour Home Appraisals in Pennsylvania"
+  title="2-3 Day Home Appraisals in Pennsylvania"
   description={description}
   path="/appraisals"
   ogImage="/og/og-appraisals.jpg"
@@ -216,15 +216,15 @@ const description =
         <div class="max-w-4xl mx-auto text-center">
           <div class="inline-flex items-center space-x-2 bg-primary/90 text-primary-foreground px-4 py-2 rounded-full mb-6">
             <Zap class="w-5 h-5" />
-            <span class="font-semibold">24 Hour Residential Appraisal Turnaround</span>
+            <span class="font-semibold">2-3 Day Residential Appraisal Turnaround</span>
           </div>
           <h1 class="heading-xl mb-6 text-white">Fast, Accurate Appraisals When You Need Them</h1>
           <p class="body-lg text-white/90 mb-8">
             Whether you're navigating a divorce, buying or selling a home, refinancing, or appealing property taxes—
-            our <InternalLink to="/" class="text-white underline decoration-white/50 hover:decoration-white">professional residential property valuations</InternalLink> deliver the accurate results you need with Pennsylvania's fastest turnaround.
+            our <InternalLink to="/" class="text-white underline decoration-white/50 hover:decoration-white">professional residential property valuations</InternalLink> deliver the accurate results you need in 2-3 days.
           </p>
           <a href="/request">
-            <Button class="btn-luxury">Get Your 24-Hour Appraisal</Button>
+            <Button class="btn-luxury">Get Your 2-3 Day Appraisal</Button>
           </a>
         </div>
       </div>
@@ -288,10 +288,10 @@ const description =
     <section class="section-padding bg-luxury-cream">
       <div class="container-luxury">
         <div class="text-center mb-16">
-          <h2 class="heading-lg mb-6">Get Your Appraisal in 24 Hours</h2>
+          <h2 class="heading-lg mb-6">Get Your Appraisal in 2-3 Days</h2>
           <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
             We've streamlined every step to deliver professional results without the wait.
-            Most residential appraisals are completed within 24 hours.
+            Most residential appraisals are completed within 2-3 days.
           </p>
         </div>
 
@@ -315,7 +315,7 @@ const description =
       <div class="container-luxury">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 class="heading-lg mb-6">Why 24-Hour Turnaround Matters</h2>
+            <h2 class="heading-lg mb-6">Why 2-3 Day Turnaround Matters</h2>
             <div class="space-y-6">
               <div>
                 <h3 class="heading-md mb-3">Time-Sensitive Decisions</h3>
