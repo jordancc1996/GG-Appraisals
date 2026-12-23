@@ -16,3 +16,5 @@ These differences from the old gg-cred-craft site are approved. `scripts/check-p
 12. Form dropdowns are native `<select>` elements styled to match the old closed dropdowns.
 13. A form counts as sent only when the response is ok and the JSON status is `"success"`.
 14. Tax appeals form changes: a screen-reader label "Email address"; empty and invalid email messages; success title "Success!", text "Your Philadelphia Tax Appeal Guide is ready.", and a visible "Open the guide" link that does not open automatically; failure text "Failed to submit. Please try again or call us directly at (267) 632-3162."
+15. On `/` only, the Trends & Analysis card is removed. Old heading: "Trends & Analysis". Old description: "Expert analysis of market trends, growth patterns, and economic indicators." Old button: "Read Analysis".
+16. On `/` only, the Trends & Analysis quick link is removed. Old link text: "Trends & Analysis".

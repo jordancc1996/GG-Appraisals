@@ -1,106 +1,409 @@
 ---
+import Clock from "@lucide/astro/icons/clock";
+import Shield from "@lucide/astro/icons/shield";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Star from "@lucide/astro/icons/star";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import TrendingUp from "@lucide/astro/icons/trending-up";
+import BookOpen from "@lucide/astro/icons/book-open";
+import ClipboardCheck from "@lucide/astro/icons/clipboard-check";
+import FileText from "@lucide/astro/icons/file-text";
+import GraduationCap from "@lucide/astro/icons/graduation-cap";
+import Scale from "@lucide/astro/icons/scale";
 import Base from "../layouts/Base.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
 import InternalLink from "../components/InternalLink.astro";
-import RelatedContent from "../components/RelatedContent.astro";
-import ExternalResources from "../components/ExternalResources.astro";
-import ShareButtons from "../components/ShareButtons.astro";
 import Button from "../components/Button.astro";
-import Badge from "../components/Badge.astro";
 import Card from "../components/ui/Card.astro";
-import CardHeader from "../components/ui/CardHeader.astro";
-import CardTitle from "../components/ui/CardTitle.astro";
-import CardDescription from "../components/ui/CardDescription.astro";
-import CardContent from "../components/ui/CardContent.astro";
-import CardFooter from "../components/ui/CardFooter.astro";
 
 const description =
-  "Component test page for GG Appraisals. This temporary page shows the shared layout, header, footer, and cards before the real pages are built.";
+  "Get accurate home appraisals in 2-3 days from licensed PA appraisers. Trusted by homeowners, agents, and investors for fast property valuations.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.ggappraisals.com/#webpage",
+  name: "Fast, Credible Property Appraisals in Pennsylvania | GG Appraisals",
+  description:
+    "Professional residential appraisals in Pennsylvania. Trusted by homeowners, real estate agents, and investors for fast, accurate property valuations.",
+  url: "https://www.ggappraisals.com",
+  isPartOf: {
+    "@type": "WebSite",
+    "@id": "https://www.ggappraisals.com/#website",
+    name: "GG Appraisals",
+    url: "https://www.ggappraisals.com",
+  },
+  about: {
+    "@type": "LocalBusiness",
+    "@id": "https://www.ggappraisals.com/#organization",
+    name: "GG Appraisals",
+    telephone: "+1-267-632-3162",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Philadelphia",
+      addressRegion: "PA",
+      addressCountry: "US",
+    },
+    areaServed: [{ "@type": "State", name: "Pennsylvania" }],
+  },
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", ".body-lg"],
+  },
+};
+
+const heroButtonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-2xl font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 btn-luxury px-16 py-8 self-center";
+
+const luxuryButtonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 btn-luxury";
+
+const services = [
+  "Residential Appraisals",
+  "Divorce & Estate Valuations",
+  "Pre-Listing Appraisals",
+  "Mortgage Support for Investors",
+  "Financing Support for Property Renovations",
+];
+
+const resources = [
+  {
+    title: "Appraisals",
+    description: "Comprehensive appraisal services for residential properties, estates, and more.",
+    href: "/appraisals",
+    cta: "Learn More",
+    icon: "clipboard-check",
+  },
+  {
+    title: "Articles",
+    description: "In-depth articles on property valuations, HELOCs, and real estate topics.",
+    href: "/articles",
+    cta: "Read Articles",
+    icon: "file-text",
+  },
+  {
+    title: "Education",
+    description: "Learn real estate fundamentals, valuation metrics, and investment strategies.",
+    href: "/education",
+    cta: "Start Learning",
+    icon: "graduation-cap",
+  },
+  {
+    title: "Tax Appeals",
+    description: "Expert guidance and resources for property tax appeals in Pennsylvania.",
+    href: "/tax-appeals",
+    cta: "Get Started",
+    icon: "scale",
+  },
+  {
+    title: "Market Insights",
+    description: "Current real estate market data, statistics, and key indicators for Pennsylvania.",
+    href: "/market-insights",
+    cta: "View Data",
+    icon: "trending-up",
+  },
+  {
+    title: "Investment Blog",
+    description: "Expert insights, success stories, and guidance on real estate investment.",
+    href: "/blogs",
+    cta: "Read Posts",
+    icon: "book-open",
+  },
+  {
+    title: "FAQ",
+    description: "Frequently asked questions about property appraisals and our services.",
+    href: "/faq",
+    cta: "Get Answers",
+    icon: "help-circle",
+  },
+];
 ---
 
 <Base
-  title="Component Test"
+  title="Residential Property Appraisals PA"
   description={description}
   path="/"
-  noindex={true}
+  ogImage="/og/og-home.jpg"
+  schema={schema}
 >
-  <section class="relative min-h-screen flex items-center justify-center bg-luxury-charcoal text-white">
-    <div class="container-luxury text-center">
-      <h1 class="heading-xl mb-6">GG Appraisals</h1>
-      <p class="body-lg mb-8">Temporary component test page. The real homepage comes later.</p>
-      <Button class="btn-luxury" href="/request">Request Appraisal</Button>
-    </div>
-  </section>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/hero-background-poster.webp"
+    type="image/webp"
+  />
 
-  <section class="section-padding">
-    <div class="container-luxury space-y-8">
-      <p class="body-elegant">
-        Read more on the <InternalLink to="/about">About</InternalLink> page.
-      </p>
-
-      <div class="flex flex-wrap gap-3">
-        <Badge>Default</Badge>
-        <Badge variant="secondary">Secondary</Badge>
-        <Badge variant="outline">Outline</Badge>
-        <Badge variant="destructive">Destructive</Badge>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <Button>Default</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="link">Link</Button>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Card title</CardTitle>
-          <CardDescription>Card description text.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p class="body-elegant">Card content for the shared card component.</p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="outline">Card action</Button>
-        </CardFooter>
-      </Card>
-
-      <ShareButtons
-        url="https://www.ggappraisals.com/"
-        title="Component Test"
-        excerpt="Temporary component test page for GG Appraisals."
+  <div class="min-h-screen">
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+      <img
+        src="/hero-background-poster.webp"
+        alt=""
+        width="1080"
+        height="1380"
+        class="hero-poster absolute inset-0 w-full h-full object-cover"
       />
-    </div>
-  </section>
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        class="hero-video absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/hero-background.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay absolute inset-0"></div>
 
-  <RelatedContent
-    title="Related Pages"
-    links={[
-      {
-        title: "Our Appraisals",
-        description: "Explore residential appraisal services.",
-        href: "/appraisals",
-      },
-      {
-        title: "Request Appraisal",
-        description: "Get started with a professional property appraisal.",
-        href: "/request",
-      },
-      {
-        title: "Contact Us",
-        description: "Get in touch with licensed appraisers in Pennsylvania.",
-        href: "/contact",
-      },
-    ]}
-  />
+      <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+        <h1 class="heading-xl mb-6 fade-up">
+          Fast, Credible Appraisals
+          <br />
+          in Pennsylvania
+        </h1>
+        <p class="body-lg mb-8 fade-up fade-up-delay-1 max-w-2xl mx-auto">
+          Professional residential property valuations trusted by homeowners,
+          real estate professionals, and investors. Licensed appraisers
+          delivering accurate results when you need them.
+        </p>
+        <div class="flex flex-col gap-4 justify-center items-center fade-up fade-up-delay-2">
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/request" class={heroButtonClass}>
+              Request Appraisal
+            </a>
+            <a href="/contact#renovation-financing" class={heroButtonClass}>
+              Ask About Financing
+            </a>
+          </div>
+          <div class="flex flex-row gap-4 mt-2">
+            <a href="/faq" class={heroButtonClass}>
+              FAQ
+            </a>
+            <a href="/contact" class={heroButtonClass}>
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <ExternalResources />
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="max-w-5xl mx-auto text-center">
+          <h2
+            class="text-4xl md:text-5xl lg:text-6xl font-light mb-12 tracking-wide"
+            style="font-family: var(--heading-font); color: #000000;"
+          >
+            WHERE PRECISION MEETS UNWAVERING INTEGRITY
+          </h2>
 
-  <Breadcrumb
-    items={[
-      { label: "Home", href: "/" },
-      { label: "Component Test" },
-    ]}
-  />
+          <div class="space-y-8 text-lg md:text-xl leading-relaxed" style="color: #707070;">
+            <p style="font-family: var(--heading-font); font-weight: 300;">
+              With a focus on accuracy and professionalism, GG Appraisals is recognized as Pennsylvania's trusted partner
+              for residential property valuations. Our licensed appraisers deliver not only the highest standards of technical
+              excellence, but also a fully transparent and client-centered approach, where every appraisal is tailored to meet
+              your specific needs—whether for mortgage support, estate planning, divorce settlements, or pre-listing assessments.
+            </p>
+
+            <p style="font-family: var(--heading-font); font-weight: 300;">
+              At the heart of GG Appraisals lies an unwavering commitment: to provide property valuations that are as timely
+              as they are credible. Our dedication extends beyond mere numbers; guided by deep local market expertise and
+              rigorous analytical standards, our team transforms complex data into clear, defensible valuations that stand up
+              to scrutiny from lenders, attorneys, and courts across the Commonwealth.
+            </p>
+          </div>
+
+          <div class="mt-16 pt-12 border-t border-primary/20">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+              <div class="text-center">
+                <Clock class="w-10 h-10 mx-auto mb-4" style="color: #707070;" />
+                <h3 class="text-sm uppercase tracking-widest mb-2" style="font-family: var(--heading-font); color: #707070;">Fast Turnaround</h3>
+                <p class="text-sm" style="color: #808080;">2-3 Business Days</p>
+              </div>
+
+              <div class="text-center">
+                <Shield class="w-10 h-10 mx-auto mb-4" style="color: #707070;" />
+                <h3 class="text-sm uppercase tracking-widest mb-2" style="font-family: var(--heading-font); color: #707070;">Certified</h3>
+                <p class="text-sm" style="color: #808080;">Pennsylvania Certified</p>
+              </div>
+
+              <div class="text-center">
+                <CircleCheckBig class="w-10 h-10 mx-auto mb-4" style="color: #707070;" />
+                <h3 class="text-sm uppercase tracking-widest mb-2" style="font-family: var(--heading-font); color: #707070;">Accurate</h3>
+                <p class="text-sm" style="color: #808080;">Data-Driven</p>
+              </div>
+
+              <div class="text-center">
+                <Star class="w-10 h-10 mx-auto mb-4" style="color: #707070;" />
+                <h3 class="text-sm uppercase tracking-widest mb-2" style="font-family: var(--heading-font); color: #707070;">Trusted</h3>
+                <p class="text-sm" style="color: #808080;">By Professionals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 class="heading-lg mb-6">
+              Comprehensive Appraisal Services
+            </h2>
+            <p class="body-lg text-muted-foreground mb-8">
+              From residential properties to complex <InternalLink to="/appraisals">divorce and estate valuations</InternalLink>,
+              we provide the expertise you need across Pennsylvania markets. Need help with a <InternalLink to="/tax-appeals">property tax appeal</InternalLink>? We've got you covered.
+            </p>
+
+            <div class="space-y-4 mb-8">
+              {
+                services.map((service) => (
+                  <div class="flex items-center space-x-3">
+                    <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0" />
+                    <span class="text-lg">{service}</span>
+                  </div>
+                ))
+              }
+            </div>
+
+            <a href="/appraisals" class={luxuryButtonClass}>Learn More</a>
+          </div>
+
+          <div class="bg-luxury-cream p-12 rounded-sm">
+            <blockquote class="text-center">
+              <p class="body-lg italic mb-6">
+                "GG Appraisals provided exactly what we needed - a fast,
+                accurate valuation that helped close our transaction on time.
+                Their professionalism and attention to detail are unmatched."
+              </p>
+              <footer class="text-muted-foreground">
+                <cite>— Sarah M., Real Estate Agent</cite>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-background">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">Explore Our Resources</h2>
+          <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
+            Stay informed with comprehensive market data, expert analysis, and investment insights
+            for Pennsylvania real estate.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-8">
+          {
+            resources.map((resource, index) => (
+              <Card
+                class:list={[
+                  "border-0 shadow-elegant hover:shadow-xl transition-all duration-300 hover:-translate-y-1 lg:col-span-2",
+                  index === 4 && "lg:col-start-2",
+                ]}
+              >
+                <div class="p-8 text-center">
+                  <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    {resource.icon === "clipboard-check" && <ClipboardCheck class="w-8 h-8 text-primary" />}
+                    {resource.icon === "file-text" && <FileText class="w-8 h-8 text-primary" />}
+                    {resource.icon === "graduation-cap" && <GraduationCap class="w-8 h-8 text-primary" />}
+                    {resource.icon === "scale" && <Scale class="w-8 h-8 text-primary" />}
+                    {resource.icon === "trending-up" && <TrendingUp class="w-8 h-8 text-primary" />}
+                    {resource.icon === "book-open" && <BookOpen class="w-8 h-8 text-primary" />}
+                    {resource.icon === "help-circle" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-help w-8 h-8 text-primary">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <path d="M12 17h.01"></path>
+                      </svg>
+                    )}
+                  </div>
+                  <h3 class="heading-md mb-4">{resource.title}</h3>
+                  <p class="body-elegant text-muted-foreground mb-6">
+                    {resource.description}
+                  </p>
+                  <Button href={resource.href} variant="outline" class="group">
+                    {resource.cta}
+                    <ArrowRight class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="text-center mb-12">
+          <h2 class="heading-lg mb-4">Quick Links & Real Estate Resources</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            Explore key pages across GG Appraisals and reference trusted Philadelphia and
+            national real estate resources.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div class="bg-background rounded-sm shadow-elegant p-8">
+            <h3 class="heading-md mb-4">Popular pages</h3>
+            <nav aria-label="Homepage internal links" class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
+              <InternalLink to="/about">About GG Appraisals</InternalLink>
+              <InternalLink to="/appraisals">Appraisal Services</InternalLink>
+              <InternalLink to="/request">Request an Appraisal</InternalLink>
+              <InternalLink to="/contact">Contact</InternalLink>
+              <InternalLink to="/articles">Articles</InternalLink>
+              <InternalLink to="/education">Education Center</InternalLink>
+              <InternalLink to="/market-insights">Market Insights</InternalLink>
+              <InternalLink to="/blogs">Investment Blog</InternalLink>
+              <InternalLink to="/tax-appeals">Tax Appeals</InternalLink>
+              <InternalLink to="/faq">FAQ</InternalLink>
+              <InternalLink to="/privacy">Privacy Policy</InternalLink>
+            </nav>
+          </div>
+
+          <div class="bg-background rounded-sm shadow-elegant p-8">
+            <h3 class="heading-md mb-4">External real estate resources</h3>
+            <p class="body-elegant text-muted-foreground mb-6">
+              These publications and data sources help homeowners and investors track market
+              conditions and industry updates.
+            </p>
+            <nav aria-label="Homepage external links" class="grid grid-cols-1 gap-3">
+              <a href="https://www.inquirer.com/real-estate/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                Philadelphia Inquirer Real Estate
+              </a>
+              <a href="https://www.bizjournals.com/philadelphia/news/real-estate" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                Philadelphia Business Journal — Real Estate
+              </a>
+              <a href="https://www.inman.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                Inman (National Real Estate News)
+              </a>
+              <a href="https://www.housingwire.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                HousingWire
+              </a>
+              <a href="https://www.nar.realtor/research-and-statistics" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                National Association of Realtors — Research
+              </a>
+              <a href="https://www.realtor.com/realestateandhomes-search/Philadelphia_PA" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">
+                Realtor.com — Philadelphia Listings
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="/request" class={luxuryButtonClass}>Request an Appraisal</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </Base>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
+  }
+</style>

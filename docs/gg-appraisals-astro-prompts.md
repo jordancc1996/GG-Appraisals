@@ -21,7 +21,7 @@ Prompts 2.1 to 3.3 already include your approvals. Cursor builds, shows you the 
 | 3 | 3.1 Articles | Done |
 | 4 | 3.2 FAQs and blog | Tables approved, not built |
 | 5 | 3.3 Education pages | Done |
-| 6 | 4.1 Homepage | Built, waiting for commit approval |
+| 6 | 4.1 Homepage | Done |
 | 7 | 4.2 Other main pages | To do |
 | 8 | 5.1 Redirects and sitemap | To do |
 | 9 | 5.2 Full test | To do |

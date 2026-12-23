@@ -39,15 +39,15 @@ Last updated: 2026-12-22. Main: 69d1a0f.
 - Actual results: not live yet
 - Follow-up: Prompt 2.2 forms; later prompts for remaining pages
 
-## Homepage (2026-12-22, waiting for commit approval)
+## Homepage (2026-12-22)
 - Affected pages: `/`
-- Files: `src/pages/index.astro`, `src/layouts/Base.astro`, `public/hero-background.mp4`, `public/hero-background-poster.webp`
-- Change: replaced the temporary noindex test page with the old homepage sections, compressed the hero video, added a poster, and removed the Trends & Analysis card and quick link that sat beside Market Insights
+- Files: `src/pages/index.astro`, `public/hero-background.mp4`, `public/hero-background-poster.webp`, `docs/approved-differences.md`, `docs/approved-differences.json`
+- Change: replaced the temporary noindex test page with the old homepage sections, compressed the hero video, added a poster, removed the Trends & Analysis card and quick link, and centered the last resource row at the large breakpoint
 - Why: homepage prompt of the Astro migration
-- Expected impact: `/` can be served from the new site with the old homepage copy, minus the later request form and the approved Trends removals
-- Validation: `npm run build` 27 pages; `npm run check` 0 errors; official parity for `/` fails on headings, internalLinks, and mainText because the form is not built yet, mobile nav links stay in the HTML, and the Trends card and link were removed; after stripping those Trends text blocks, mainText matches the baseline
-- Actual results: not committed, not live
-- Follow-up: owner commit approval. Prompt 2.2 forms are now in Base.astro; official `/` parity still needs a separate run after the homepage commit.
+- Expected impact: `/` can be served from the new site with the old homepage copy, minus the approved Trends removals
+- Validation: `npm run build` 28 pages; `npm run check` 0 errors; official parity 26/26 for `/` plus the 25 pages that already passed
+- Actual results: not live yet
+- Follow-up: Prompt 3.2 FAQs and blog
 
 ## Prompt 2.2 forms (2026-12-22)
 - Affected pages: every page that uses `Base.astro` except `/contact`; temporary `/component-test`; `/articles`, the 8 articles, `/education`, and the 15 education pages for parity
@@ -60,7 +60,7 @@ Last updated: 2026-12-22. Main: 69d1a0f.
 - Follow-up: `/request`, `/contact`, and `/tax-appeals` pages come later
 
 ## Open items (in order)
-1. Homepage commit approval. Official `/` parity still needs a separate run after the homepage commit.
+1. Prompt 3.2 FAQs and blog
 2. Create staging branch when the first Tier 3 stage is needed
 3. Prompt 5.1 sitemap work
 

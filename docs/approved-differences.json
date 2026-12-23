@@ -119,6 +119,220 @@
     {
       "id": "tax-appeals-form-changes",
       "summary": "Tax appeals form: screen-reader email label, empty and invalid messages, success guide link that does not open automatically, and the approved failure text."
+    },
+    {
+      "id": "homepage-trends-card-removed",
+      "path": "/",
+      "field": "headings",
+      "old": [
+        {
+          "level": 1,
+          "text": "Fast, Credible Appraisals in Pennsylvania"
+        },
+        {
+          "level": 2,
+          "text": "WHERE PRECISION MEETS UNWAVERING INTEGRITY"
+        },
+        {
+          "level": 3,
+          "text": "Fast Turnaround"
+        },
+        {
+          "level": 3,
+          "text": "Certified"
+        },
+        {
+          "level": 3,
+          "text": "Accurate"
+        },
+        {
+          "level": 3,
+          "text": "Trusted"
+        },
+        {
+          "level": 2,
+          "text": "Comprehensive Appraisal Services"
+        },
+        {
+          "level": 2,
+          "text": "Explore Our Resources"
+        },
+        {
+          "level": 3,
+          "text": "Appraisals"
+        },
+        {
+          "level": 3,
+          "text": "Articles"
+        },
+        {
+          "level": 3,
+          "text": "Education"
+        },
+        {
+          "level": 3,
+          "text": "Tax Appeals"
+        },
+        {
+          "level": 3,
+          "text": "Market Insights"
+        },
+        {
+          "level": 3,
+          "text": "Trends & Analysis"
+        },
+        {
+          "level": 3,
+          "text": "Investment Blog"
+        },
+        {
+          "level": 3,
+          "text": "FAQ"
+        },
+        {
+          "level": 2,
+          "text": "Quick Links & Real Estate Resources"
+        },
+        {
+          "level": 3,
+          "text": "Popular pages"
+        },
+        {
+          "level": 3,
+          "text": "External real estate resources"
+        },
+        {
+          "level": 2,
+          "text": "Appraisal Request Form"
+        },
+        {
+          "level": 3,
+          "text": "Property Information"
+        },
+        {
+          "level": 3,
+          "text": "GG Appraisals"
+        },
+        {
+          "level": 4,
+          "text": "Our Services"
+        },
+        {
+          "level": 4,
+          "text": "Resources"
+        },
+        {
+          "level": 4,
+          "text": "Company"
+        }
+      ],
+      "new": [
+        {
+          "level": 1,
+          "text": "Fast, Credible Appraisals in Pennsylvania"
+        },
+        {
+          "level": 2,
+          "text": "WHERE PRECISION MEETS UNWAVERING INTEGRITY"
+        },
+        {
+          "level": 3,
+          "text": "Fast Turnaround"
+        },
+        {
+          "level": 3,
+          "text": "Certified"
+        },
+        {
+          "level": 3,
+          "text": "Accurate"
+        },
+        {
+          "level": 3,
+          "text": "Trusted"
+        },
+        {
+          "level": 2,
+          "text": "Comprehensive Appraisal Services"
+        },
+        {
+          "level": 2,
+          "text": "Explore Our Resources"
+        },
+        {
+          "level": 3,
+          "text": "Appraisals"
+        },
+        {
+          "level": 3,
+          "text": "Articles"
+        },
+        {
+          "level": 3,
+          "text": "Education"
+        },
+        {
+          "level": 3,
+          "text": "Tax Appeals"
+        },
+        {
+          "level": 3,
+          "text": "Market Insights"
+        },
+        {
+          "level": 3,
+          "text": "Investment Blog"
+        },
+        {
+          "level": 3,
+          "text": "FAQ"
+        },
+        {
+          "level": 2,
+          "text": "Quick Links & Real Estate Resources"
+        },
+        {
+          "level": 3,
+          "text": "Popular pages"
+        },
+        {
+          "level": 3,
+          "text": "External real estate resources"
+        },
+        {
+          "level": 2,
+          "text": "Appraisal Request Form"
+        },
+        {
+          "level": 3,
+          "text": "Property Information"
+        },
+        {
+          "level": 3,
+          "text": "GG Appraisals"
+        },
+        {
+          "level": 4,
+          "text": "Our Services"
+        },
+        {
+          "level": 4,
+          "text": "Resources"
+        },
+        {
+          "level": 4,
+          "text": "Company"
+        }
+      ],
+      "summary": "On / only, the Trends & Analysis card is removed. Old heading: \"Trends & Analysis\". Old description: \"Expert analysis of market trends, growth patterns, and economic indicators.\" Old button: \"Read Analysis\"."
+    },
+    {
+      "id": "homepage-trends-quick-link-removed",
+      "path": "/",
+      "field": "mainText",
+      "old": "Fast, Credible Appraisals in Pennsylvania Professional residential property valuations trusted by homeowners, real estate professionals, and investors. Licensed appraisers delivering accurate results when you need them. Request Appraisal Ask About Financing FAQ Contact WHERE PRECISION MEETS UNWAVERING INTEGRITY With a focus on accuracy and professionalism, GG Appraisals is recognized as Pennsylvania's trusted partner for residential property valuations. Our licensed appraisers deliver not only the highest standards of technical excellence, but also a fully transparent and client-centered approach, where every appraisal is tailored to meet your specific needs—whether for mortgage support, estate planning, divorce settlements, or pre-listing assessments. At the heart of GG Appraisals lies an unwavering commitment: to provide property valuations that are as timely as they are credible. Our dedication extends beyond mere numbers; guided by deep local market expertise and rigorous analytical standards, our team transforms complex data into clear, defensible valuations that stand up to scrutiny from lenders, attorneys, and courts across the Commonwealth. Fast Turnaround 2-3 Business Days Certified Pennsylvania Certified Accurate Data-Driven Trusted By Professionals Comprehensive Appraisal Services From residential properties to complex divorce and estate valuations , we provide the expertise you need across Pennsylvania markets. Need help with a property tax appeal ? We've got you covered. Residential Appraisals Divorce & Estate Valuations Pre-Listing Appraisals Mortgage Support for Investors Financing Support for Property Renovations Learn More \"GG Appraisals provided exactly what we needed - a fast, accurate valuation that helped close our transaction on time. Their professionalism and attention to detail are unmatched.\" — Sarah M., Real Estate Agent Explore Our Resources Stay informed with comprehensive market data, expert analysis, and investment insights for Pennsylvania real estate. Appraisals Comprehensive appraisal services for residential properties, estates, and more. Learn More Articles In-depth articles on property valuations, HELOCs, and real estate topics. Read Articles Education Learn real estate fundamentals, valuation metrics, and investment strategies. Start Learning Tax Appeals Expert guidance and resources for property tax appeals in Pennsylvania. Get Started Market Insights Current real estate market data, statistics, and key indicators for Pennsylvania. View Data Trends & Analysis Expert analysis of market trends, growth patterns, and economic indicators. Read Analysis Investment Blog Expert insights, success stories, and guidance on real estate investment. Read Posts FAQ Frequently asked questions about property appraisals and our services. Get Answers Quick Links & Real Estate Resources Explore key pages across GG Appraisals and reference trusted Philadelphia and national real estate resources. Popular pages About GG Appraisals Appraisal Services Request an Appraisal Contact Articles Education Center Market Insights Trends & Analysis Investment Blog Tax Appeals FAQ Privacy Policy External real estate resources These publications and data sources help homeowners and investors track market conditions and industry updates. Philadelphia Inquirer Real Estate Philadelphia Business Journal — Real Estate Inman (National Real Estate News) HousingWire National Association of Realtors — Research Realtor.com — Philadelphia Listings Request an Appraisal",
+      "new": "Fast, Credible Appraisals in Pennsylvania Professional residential property valuations trusted by homeowners, real estate professionals, and investors. Licensed appraisers delivering accurate results when you need them. Request Appraisal Ask About Financing FAQ Contact WHERE PRECISION MEETS UNWAVERING INTEGRITY With a focus on accuracy and professionalism, GG Appraisals is recognized as Pennsylvania's trusted partner for residential property valuations. Our licensed appraisers deliver not only the highest standards of technical excellence, but also a fully transparent and client-centered approach, where every appraisal is tailored to meet your specific needs—whether for mortgage support, estate planning, divorce settlements, or pre-listing assessments. At the heart of GG Appraisals lies an unwavering commitment: to provide property valuations that are as timely as they are credible. Our dedication extends beyond mere numbers; guided by deep local market expertise and rigorous analytical standards, our team transforms complex data into clear, defensible valuations that stand up to scrutiny from lenders, attorneys, and courts across the Commonwealth. Fast Turnaround 2-3 Business Days Certified Pennsylvania Certified Accurate Data-Driven Trusted By Professionals Comprehensive Appraisal Services From residential properties to complex divorce and estate valuations , we provide the expertise you need across Pennsylvania markets. Need help with a property tax appeal ? We've got you covered. Residential Appraisals Divorce & Estate Valuations Pre-Listing Appraisals Mortgage Support for Investors Financing Support for Property Renovations Learn More \"GG Appraisals provided exactly what we needed - a fast, accurate valuation that helped close our transaction on time. Their professionalism and attention to detail are unmatched.\" — Sarah M., Real Estate Agent Explore Our Resources Stay informed with comprehensive market data, expert analysis, and investment insights for Pennsylvania real estate. Appraisals Comprehensive appraisal services for residential properties, estates, and more. Learn More Articles In-depth articles on property valuations, HELOCs, and real estate topics. Read Articles Education Learn real estate fundamentals, valuation metrics, and investment strategies. Start Learning Tax Appeals Expert guidance and resources for property tax appeals in Pennsylvania. Get Started Market Insights Current real estate market data, statistics, and key indicators for Pennsylvania. View Data Investment Blog Expert insights, success stories, and guidance on real estate investment. Read Posts FAQ Frequently asked questions about property appraisals and our services. Get Answers Quick Links & Real Estate Resources Explore key pages across GG Appraisals and reference trusted Philadelphia and national real estate resources. Popular pages About GG Appraisals Appraisal Services Request an Appraisal Contact Articles Education Center Market Insights Investment Blog Tax Appeals FAQ Privacy Policy External real estate resources These publications and data sources help homeowners and investors track market conditions and industry updates. Philadelphia Inquirer Real Estate Philadelphia Business Journal — Real Estate Inman (National Real Estate News) HousingWire National Association of Realtors — Research Realtor.com — Philadelphia Listings Request an Appraisal",
+      "summary": "On / only, the Trends & Analysis card and quick link are removed. Old card text: \"Trends & Analysis Expert analysis of market trends, growth patterns, and economic indicators. Read Analysis\". Old quick link: \"Trends & Analysis\"."
     }
   ]
 }
