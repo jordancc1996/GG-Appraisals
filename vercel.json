@@ -71,6 +71,21 @@
       "permanent": true
     },
     {
+      "source": "/education/risk-management-101",
+      "destination": "/education",
+      "permanent": true
+    },
+    {
+      "source": "/education/risk-management-example",
+      "destination": "/education",
+      "permanent": true
+    },
+    {
+      "source": "/education/site-visit",
+      "destination": "/education",
+      "permanent": true
+    },
+    {
       "source": "/trends-analysis",
       "destination": "/market-insights",
       "permanent": true
