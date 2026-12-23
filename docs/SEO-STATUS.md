@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 729c1cc.
+Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: 5e0f735, waiting for preview approval.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -41,16 +41,16 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
 | 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
 | 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | 300dc25 |
-| 2026-12-23 | Prompt 7.1 topic 1 revision: 2-3 days, estate quote timing, no fastest or rush report claims | in progress on wording-fixes | f46b94e |
-| 2026-12-23 | Prompt 7.1 topic 2: /market-insights without unsourced figures | in progress on wording-fixes | 4ad1f31 |
-| 2026-12-23 | Prompt 7.1 topic 3: HELOC article says sometimes possible | in progress on wording-fixes | 4eac911 |
-| 2026-12-23 | Prompt 7.1 topic 4: tax-appeals appraisal only | in progress on wording-fixes | 5766382 |
-| 2026-12-23 | Prompt 7.1 topic 5: blog removed, redirects to /articles | in progress on wording-fixes | 849550a |
-| 2026-12-23 | Prompt 7.1 topic 6: 3 thin education pages removed | in progress on wording-fixes | 919dcf1 |
-| 2026-12-23 | Prompt 7.1 topic 7: /tools renamed Appraisal Resources | in progress on wording-fixes | 31e74ca |
-| 2026-12-23 | Prompt 7.1 topic 8: homepage request box replaces Sarah M. quote | in progress on wording-fixes | 1ffee1b |
-| 2026-12-23 | Prompt 7.1 topic 9: footer current year | in progress on wording-fixes | 0fe5326 |
-| 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | in progress on wording-fixes | pending |
+| 2026-12-23 | Prompt 7.1 topic 1 revision: 2-3 days, estate quote timing, no fastest or rush report claims | checks passed; waiting for preview approval | f46b94e |
+| 2026-12-23 | Prompt 7.1 topic 2: /market-insights without unsourced figures | checks passed; waiting for preview approval | 4ad1f31 |
+| 2026-12-23 | Prompt 7.1 topic 3: HELOC article says sometimes possible | checks passed; waiting for preview approval | 4eac911 |
+| 2026-12-23 | Prompt 7.1 topic 4: tax-appeals appraisal only | checks passed; waiting for preview approval | 5766382 |
+| 2026-12-23 | Prompt 7.1 topic 5: blog removed, redirects to /articles | checks passed; waiting for preview approval | 849550a |
+| 2026-12-23 | Prompt 7.1 topic 6: 3 thin education pages removed | checks passed; waiting for preview approval | 919dcf1 |
+| 2026-12-23 | Prompt 7.1 topic 7: /tools renamed Appraisal Resources | checks passed; waiting for preview approval | 31e74ca |
+| 2026-12-23 | Prompt 7.1 topic 8: homepage request box replaces Sarah M. quote | checks passed; waiting for preview approval | 1ffee1b |
+| 2026-12-23 | Prompt 7.1 topic 9: footer current year | checks passed; waiting for preview approval | 0fe5326 |
+| 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | checks passed; waiting for preview approval | 5e0f735 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -182,10 +182,20 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Actual results: not pushed
 - Follow-up: owner answers for Prompt 7.1 items 2-9. Push after approval.
 
+## Prompt 7.1 wording-fixes (2026-12-23)
+- Affected pages: `/`, `/appraisals`, `/tax-appeals`, `/tools`, `/market-insights`, `/education`, `/articles/getting-heloc-with-bad-credit`, `/articles/when-do-you-need-a-home-appraisal`, and pages that linked to the removed blog or education URLs
+- Files: page and content files for the 10 approved topics, `vercel.json`, header and footer, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: applied the owner's Prompt 7.1 answers on branch `wording-fixes`. Report times are 2-3 days. `/market-insights` has no unsourced figures. Tax-appeal copy says GG Appraisals provides the appraisal only. The investment blog and 3 thin education pages are removed, with one-step redirects. `/tools` is Appraisal Resources. The homepage Sarah M. quote is a Request an Appraisal box. The footer year is automatic. PMI copy tells homeowners to ask their loan servicer first.
+- Why: owner approved all Prompt 7.1 answers
+- Expected impact: public copy matches the approved wording, and removed URLs redirect in one step
+- Validation: `npm run build` 43 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 42 URLs; 0 broken internal links; 0 internal links to a redirect; every path redirect goes to a real page in one step; no remaining `24-hour` report claims, `Coming Soon`, `Sarah M` or `representation`; changed meta descriptions are 140 to 160 characters
+- Actual results: not merged. Waiting for preview approval.
+- Follow-up: owner reviews the Vercel preview. Do not merge to main until the owner approves.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Prompt 7.1 items 2-9, waiting on owner answers
+3. Prompt 7.1 wording-fixes preview approval. Do not merge to main until the owner approves. Branch `wording-fixes`, last SHA after the 10 topic commits: 5e0f735.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
