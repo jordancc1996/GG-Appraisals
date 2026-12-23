@@ -1,0 +1,91 @@
+---
+import Download from "@lucide/astro/icons/download";
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = "tax-guide" } = Astro.props;
+
+const inputClass =
+  "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
+const errorClass = "text-sm font-medium text-destructive";
+const submitLabel = "Get Free Guide";
+const buttonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full btn-luxury";
+const emailId = `${idPrefix}-email`;
+---
+
+<section class="py-20 bg-primary/5">
+  <div class="container-luxury">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="mb-8">
+        <Download class="w-16 h-16 text-primary mx-auto mb-6" />
+        <h2 class="heading-lg mb-4">Free Philadelphia Tax Appeal Guide</h2>
+        <p class="text-lg text-muted-foreground mb-8">
+          Get our comprehensive guide specifically for Philadelphia property owners.
+          Learn the local process, deadlines, and strategies for successful tax appeals.
+        </p>
+      </div>
+
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm max-w-md mx-auto">
+        <div class="flex flex-col space-y-1.5 p-6">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight">Download Your Free Guide</h3>
+          <p class="text-sm text-muted-foreground">
+            Enter your email to instantly access the Philadelphia Tax Appeal Guide
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <form
+            class="space-y-4"
+            method="post"
+            action="https://formcarry.com/s/kTs2MVrCcU9"
+            data-gg-form
+            data-form-kind="tax"
+            data-submit-label={submitLabel}
+            data-sending-label="Sending..."
+          >
+            <input type="hidden" name="form_type" value="Philadelphia Tax Appeal Guide Download" />
+            <input type="hidden" name="page" value="Tax Appeals" />
+            <label class="sr-only" for={emailId}>Email address</label>
+            <input
+              class={inputClass}
+              type="email"
+              placeholder="Enter your email address"
+              name="email"
+              id={emailId}
+              required
+              aria-invalid="false"
+              aria-describedby={`${emailId}-error`}
+            />
+            <p class={errorClass} id={`${emailId}-error`} data-error-for="email" hidden></p>
+
+            <div class="rounded-md border p-4 text-left" data-form-status aria-live="polite" hidden>
+              <p class="text-sm font-semibold" data-form-status-title></p>
+              <p class="text-sm opacity-90" data-form-status-text></p>
+              <a
+                class="mt-3 inline-block text-primary underline"
+                href="https://philly-tax-appeal-guide.lovable.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-form-status-link
+                hidden
+              >
+                Open the guide
+              </a>
+            </div>
+
+            <button type="submit" class={buttonClass} data-form-submit>
+              {submitLabel}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initForms } from "../scripts/forms";
+  initForms();
+</script>

@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import AppraisalRequestForm from "../components/AppraisalRequestForm.astro";
+import RenovationFinancingForm from "../components/RenovationFinancingForm.astro";
+import TaxAppealGuideForm from "../components/TaxAppealGuideForm.astro";
+
+const description =
+  "Temporary noindex page for testing the GG Appraisals request, renovation financing, and tax appeal guide forms before those pages are built.";
+---
+
+<Base title="Component Test" description={description} path="/component-test" noindex={true}>
+  <div class="container-luxury py-16 space-y-16">
+    <h1 class="heading-lg">Form component test</h1>
+    <AppraisalRequestForm
+      idPrefix="request-appraisal"
+      sendingLabel="Submitting Request..."
+      variant="request"
+    />
+    <RenovationFinancingForm />
+    <TaxAppealGuideForm />
+  </div>
+</Base>

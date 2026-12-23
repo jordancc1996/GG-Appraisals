@@ -1,0 +1,118 @@
+---
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = "renovation" } = Astro.props;
+
+const inputClass =
+  "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
+const selectClass =
+  "flex h-10 w-full appearance-none items-center justify-between rounded-md border border-input bg-background px-3 py-2 pr-8 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+const textareaClass =
+  "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[80px] resize-none";
+const labelClass =
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70";
+const errorClass = "text-sm font-medium text-destructive";
+const submitLabel = "Ask About Financing";
+const buttonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full";
+
+const ids = {
+  name: `${idPrefix}-name`,
+  email: `${idPrefix}-email`,
+  phone: `${idPrefix}-phone`,
+  projectType: `${idPrefix}-projectType`,
+  message: `${idPrefix}-message`,
+};
+---
+
+<section id="renovation-financing" class="py-12 bg-muted/20">
+  <div class="container-luxury max-w-2xl">
+    <div class="rounded-lg bg-card text-card-foreground border-0 shadow-md">
+      <div class="flex flex-col space-y-1.5 p-6 text-center pb-4">
+        <h3 class="tracking-tight text-2xl font-bold text-foreground">
+          Got a Renovation Project in Mind?
+        </h3>
+        <p class="text-base text-muted-foreground mt-3 leading-relaxed">
+          Great! I help folks find the right financing to make their projects happen. Whether it's a flip,
+          a rental rehab, or your dream home makeover, let's chat about loan options that could work for you.
+        </p>
+      </div>
+      <div class="p-6 pt-0">
+        <form
+          class="space-y-4"
+          method="post"
+          action="https://formcarry.com/s/kTs2MVrCcU9"
+          data-gg-form
+          data-form-kind="renovation"
+          data-submit-label={submitLabel}
+          data-sending-label="Submitting..."
+        >
+          <input type="hidden" name="subject" value="Renovation Financing Inquiry" />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.name}>Name *</label>
+              <input class={inputClass} placeholder="Your name" name="name" id={ids.name} minlength="2" maxlength="100" required aria-invalid="false" aria-describedby={`${ids.name}-error`} />
+              <p class={errorClass} id={`${ids.name}-error`} data-error-for="name" hidden></p>
+            </div>
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.email}>Email *</label>
+              <input class={inputClass} type="email" placeholder="your@email.com" name="email" id={ids.email} maxlength="255" required aria-invalid="false" aria-describedby={`${ids.email}-error`} />
+              <p class={errorClass} id={`${ids.email}-error`} data-error-for="email" hidden></p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class={labelClass} for={ids.phone}>Phone (Optional)</label>
+            <input class={inputClass} type="tel" placeholder="(555) 123-4567" name="phone" id={ids.phone} aria-invalid="false" aria-describedby={`${ids.phone}-error`} />
+            <p class={errorClass} id={`${ids.phone}-error`} data-error-for="phone" hidden></p>
+          </div>
+
+          <div class="space-y-2">
+            <label class={labelClass} for={ids.projectType}>Project Type *</label>
+            <div class="relative">
+              <select class={selectClass} name="projectType" id={ids.projectType} required aria-invalid="false" aria-describedby={`${ids.projectType}-error`}>
+                <option value="" disabled selected>Select project type</option>
+                <option value="Fix & Flip">Fix & Flip</option>
+                <option value="Rental Property Rehab">Rental Property Rehab</option>
+                <option value="Primary Residence Renovation">Primary Residence Renovation</option>
+                <option value="Other">Other</option>
+              </select>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+            <p class={errorClass} id={`${ids.projectType}-error`} data-error-for="projectType" hidden></p>
+          </div>
+
+          <div class="space-y-2">
+            <label class={labelClass} for={ids.message}>Brief Message (Optional)</label>
+            <textarea
+              class={textareaClass}
+              placeholder="Tell us about your project..."
+              name="message"
+              id={ids.message}
+              maxlength="1000"
+              aria-invalid="false"
+              aria-describedby={`${ids.message}-error`}
+            ></textarea>
+            <p class={errorClass} id={`${ids.message}-error`} data-error-for="message" hidden></p>
+          </div>
+
+          <div class="rounded-md border p-4" data-form-status aria-live="polite" hidden>
+            <p class="text-sm font-semibold" data-form-status-title></p>
+            <p class="text-sm opacity-90" data-form-status-text></p>
+          </div>
+
+          <button type="submit" class={buttonClass} data-form-submit>
+            {submitLabel}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initForms } from "../scripts/forms";
+  initForms();
+</script>

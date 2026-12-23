@@ -101,8 +101,77 @@ function replaceFirstPlaceholder(text, placeholder, realTitle) {
   return text.replace(new RegExp(`\\b${escaped}\\b`), realTitle);
 }
 
+function stripMobileMenu(html) {
+  return html.replace(
+    /<div\b[^>]*\bid=["']mobile-menu["'][^>]*>[\s\S]*?<\/nav>\s*<\/div>/i,
+    "",
+  );
+}
+
+function removeFooterTrendsLink(links) {
+  const next = [...links];
+  for (let index = next.length - 1; index >= 0; index -= 1) {
+    const href = next[index];
+    if (href === "/trends-analysis" || href.startsWith("/trends-analysis?")) {
+      next.splice(index, 1);
+      break;
+    }
+  }
+  return next;
+}
+
+function articleOgName(value) {
+  try {
+    const url = new URL(value, "https://www.ggappraisals.com");
+    const file = url.pathname.split("/").pop() ?? "";
+    if (url.pathname.startsWith("/_astro/")) {
+      const parts = file.split(".");
+      if (parts.length >= 3) return parts.slice(0, -2).join(".");
+    }
+    if (url.pathname.startsWith("/assets/")) {
+      const match = file.match(/^(.*)-[A-Za-z0-9_-]+(\.[^.]+)$/);
+      if (match) return match[1];
+    }
+    return file;
+  } catch {
+    return value;
+  }
+}
+
+function articleOgImagesMatch(expected, actual) {
+  try {
+    const oldUrl = new URL(expected, "https://www.ggappraisals.com");
+    const newUrl = new URL(actual, "https://www.ggappraisals.com");
+    return (
+      oldUrl.pathname.startsWith("/assets/") &&
+      newUrl.pathname.startsWith("/_astro/") &&
+      articleOgName(expected) === articleOgName(actual)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isAllowedArticleShareLink(href, pagePath) {
+  const pageUrl = `https://www.ggappraisals.com${pagePath}`;
+  const decoded = decodeURIComponent(href);
+  if (!decoded.includes(pageUrl)) return false;
+  return (
+    href.startsWith("https://www.facebook.com/sharer/sharer.php?") ||
+    href.startsWith("https://twitter.com/intent/tweet?") ||
+    href.startsWith("https://www.linkedin.com/sharing/share-offsite/?") ||
+    href.startsWith("https://www.reddit.com/submit?") ||
+    href.startsWith("https://pinterest.com/pin/create/button/?") ||
+    href.startsWith("https://wa.me/?")
+  );
+}
+
 function applyApprovedToBaseline(page, ids) {
   const next = structuredClone(page);
+
+  if (ids.has("footer-trends-link-removed")) {
+    next.internalLinks = removeFooterTrendsLink(next.internalLinks);
+  }
 
   if (ids.has("trends-analysis-links")) {
     next.internalLinks = rewriteTrendsLinks(next.internalLinks);
@@ -112,7 +181,8 @@ function applyApprovedToBaseline(page, ids) {
     ids.has("asset-filenames") &&
     next.ogImage &&
     isImageUrl(next.ogImage) &&
-    !isOgShareImage(next.ogImage)
+    !isOgShareImage(next.ogImage) &&
+    !(ids.has("article-og-image-astro") && page.path.startsWith("/articles/"))
   ) {
     next.ogImage = stripImageFilename(next.ogImage);
   }
@@ -142,10 +212,19 @@ function applyApprovedToCandidate(page, ids) {
     next.internalLinks = rewriteTrendsLinks(next.internalLinks);
   }
   if (
+    ids.has("article-share-links") &&
+    page.path.startsWith("/articles/")
+  ) {
+    next.externalLinks = next.externalLinks.filter(
+      (href) => !isAllowedArticleShareLink(href, page.path),
+    );
+  }
+  if (
     ids.has("asset-filenames") &&
     next.ogImage &&
     isImageUrl(next.ogImage) &&
-    !isOgShareImage(next.ogImage)
+    !isOgShareImage(next.ogImage) &&
+    !(ids.has("article-og-image-astro") && page.path.startsWith("/articles/"))
   ) {
     next.ogImage = stripImageFilename(next.ogImage);
   }
@@ -191,6 +270,14 @@ function comparePages(baselinePage, candidatePage, ids) {
   const diffs = [];
 
   for (const field of COMPARE_FIELDS) {
+    if (
+      field === "ogImage" &&
+      ids.has("article-og-image-astro") &&
+      baselinePage.path.startsWith("/articles/") &&
+      articleOgImagesMatch(expected.ogImage, actual.ogImage)
+    ) {
+      continue;
+    }
     const diff = diffField(field, expected[field], actual[field]);
     if (diff) diffs.push(diff);
   }
@@ -272,7 +359,10 @@ for (const pagePath of paths) {
   }
 
   const html = fs.readFileSync(file, "utf8");
-  const candidate = extractPage(html, pagePath);
+  const candidateHtml = ids.has("mobile-menu-links-always-present")
+    ? stripMobileMenu(html)
+    : html;
+  const candidate = extractPage(candidateHtml, pagePath);
   const diffs = applyExactPageFieldApprovals(
     pagePath,
     comparePages(baselinePage, candidate, ids),

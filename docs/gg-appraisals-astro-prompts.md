@@ -2,20 +2,34 @@
 
 Old code: `github.com/jordancc1996/gg-cred-craft`. New project: `GG-Appraisals`. Live site: `https://www.ggappraisals.com`.
 
-Run the 14 prompts in order, one at a time. Read what Cursor shows you before you approve it. The live site stays untouched until the launch steps in Phase 6.
+These are the 12 prompts that are left. Prompts 1.1 (Astro setup) and 1.2 (baseline of the old site) are finished. Run the rest in order, one at a time.
 
-## Where you are now
+## How to run each one
 
-| Step | Status |
-|---|---|
-| Prompt 1.1: Astro setup | **Not done. Start here.** |
-| Prompt 1.2: Baseline of the old site | Done: 51 pages |
-| Prompts 2.1, 2.2, 3.1, 3.2 | Tables approved. Nothing built yet |
-| Prompt 3.3 | Plan approved. Nothing built yet |
+This file is saved in the project as `docs/gg-appraisals-astro-prompts.md`. In Cursor, in Agent mode, paste one line and change the number each time:
 
-Prompts 1.1 to 3.3 already include your approvals and decisions. Cursor builds first, then shows you the results before it commits.
+```
+Open docs/gg-appraisals-astro-prompts.md and carry out Prompt 2.1 only, exactly as written. Build it, do not stop at a plan, and show the real output of every check.
+```
 
-Before Prompt 1.1: create an empty GitHub repo called `GG-Appraisals` under `jordancc1996`, with no README or license. Keep the site unchanged in Lovable from now on, because later changes won't carry over.
+Prompts 2.1 to 3.3 already include your approvals. Cursor builds, shows you the results, then waits for your approval before it commits. From 4.1 on, Cursor shows you a table or list first.
+
+| Order | Prompt | Status |
+|---|---|---|
+| 1 | 2.1 Layout, header, footer, 404 | Done |
+| 2 | 2.2 Forms | Done |
+| 3 | 3.1 Articles | Done |
+| 4 | 3.2 FAQs and blog | Tables approved, not built |
+| 5 | 3.3 Education pages | Done |
+| 6 | 4.1 Homepage | Built, waiting for commit approval |
+| 7 | 4.2 Other main pages | To do |
+| 8 | 5.1 Redirects and sitemap | To do |
+| 9 | 5.2 Full test | To do |
+| 10 | 6.1 Preview | To do |
+| 11 | 6.2 Live check | To do |
+| 12 | 7.1 Wording fixes | About a week after launch |
+
+Keep the site unchanged in Lovable, because later changes won't carry over.
 
 ## What moves
 
@@ -36,88 +50,6 @@ Before Prompt 1.1: create an empty GitHub repo called `GG-Appraisals` under `jor
 - **Tailwind 3, not 4.** Your current styles use version 3, and version 4 changes some defaults. The design is safer this way.
 - **Every URL stays the same**, including `/blog/2` to `/blog/6`.
 - **Copy stays the same** until the last prompt, which deals with wording problems separately.
-
----
-
-## Phase 1: Setup and baseline
-
-### Prompt 1.1: Create the Astro project (run this now)
-
-```
-Set up the Astro project in this folder, GG-Appraisals. I approve everything below, so build it now without waiting for another approval. Stop only if a check fails.
-
-This folder already holds docs/, scripts/, .cursor/ and package.json. Keep them all. Merge into package.json and keep the parity script.
-
-PART A: get the old code
-1. If ../gg-cred-craft does not exist, run: git clone https://github.com/jordancc1996/gg-cred-craft ../gg-cred-craft
-2. That folder is the old Lovable site and is READ ONLY. Use it from now on instead of the temp copy.
-
-PART B: stop other rules from changing the old design
-This is a like-for-like copy of an existing site, not a redesign or new content.
-1. In .cursor/rules/design.mdc, cannibalization-guard.mdc and ai-writing-style.mdc in this folder, change alwaysApply: true to alwaysApply: false. Change nothing else in those files. We switch them back on after launch.
-2. Create .cursor/rules/astro-migration.mdc with alwaysApply: true and this text: "This project copies an existing site into Astro. Keep its design, fonts, hero, cards, forms and wording exactly as they are, even where another design, writing or SEO rule says otherwise. Do not run the cannibalization check on existing pages. AGENTS.md and the current prompt take priority."
-
-PART C: fix scripts/check-parity.mjs
-1. It ignores all image file names, so a wrong share image would pass. Compare the full og:image URL when it is under /og/. Ignore the file name only for other images.
-2. The breadcrumb rule replaces every "Article" in the page text. Replace only the first one, which is the breadcrumb.
-3. Support approved differences for one page and one field, with the exact old and new text or links. Never skip a whole page or a whole field.
-
-PART D: create the project
-1. Set up a minimal Astro 7 project with TypeScript strict. No React or other UI framework.
-2. Install astro, @astrojs/sitemap and @lucide/astro. Dev dependencies: tailwindcss@3.4.17 (exact version), postcss, autoprefixer, tailwindcss-animate, @tailwindcss/typography, @astrojs/check, typescript@5. Do NOT install @astrojs/tailwind or Tailwind 4. Run Tailwind through postcss.config.mjs with the tailwindcss and autoprefixer plugins.
-3. astro.config.mjs: site "https://www.ggappraisals.com", output "static", trailingSlash "never", build.format "file", and the sitemap integration.
-4. Copy the old src/index.css to src/styles/global.css unchanged. Copy tailwind.config.ts, changing only: content becomes ["./src/**/*.{astro,html,js,ts,md}"], and tailwindcss-animate is loaded with an import instead of require.
-5. Copy public/og, public/og-image.png, public/favicon.ico and public/favicon.png. Do not copy placeholder.svg, _redirects, _headers or sitemap.xml.
-6. package.json: "type": "module", "engines": { "node": ">=22.23.4" }, and scripts dev, build, preview, check (astro check) and parity.
-7. .gitignore: node_modules, dist, .astro, .vercel, .env and .env.*.
-8. Create AGENTS.md and CLAUDE.md with identical content:
-
-   PROJECT: GG Appraisals, residential property appraisals in Pennsylvania. Astro static site on Vercel. Canonical host is https://www.ggappraisals.com with www and no trailing slash.
-   DESIGN: match the old site exactly. Do not change colors, fonts, spacing, section order or copy unless I approve it. Log approved changes in docs/approved-differences.md and docs/approved-differences.json.
-   CODE: no React. Use .astro components and small vanilla scripts. No page may need JavaScript to show its content.
-   URLS: never change an existing URL without a 301 redirect and my approval.
-   CANONICALS: never build one from Astro.url.pathname. With build.format "file" it ends in .html. Pass the path in explicitly.
-   PROCESS: (1) Show evidence first and wait for approval, unless the prompt says I already approved. (2) Run every check before committing. (3) Show real command output, not claims. After a push, show that git rev-parse HEAD matches git rev-parse origin/main. (4) Run one dev server at a time. Stop others and clear node_modules/.vite and .astro first. (5) Update AGENTS.md and CLAUDE.md in the same commit.
-   NEW CONTENT: the target keyword goes in the title, meta title, meta description, URL and first sentence. Meta descriptions are 140 to 160 characters.
-
-9. Add one temporary index page that uses the heading-xl and btn-luxury classes.
-
-PART E: check, and show real output
-1. A list of the files in this folder. It must include src, astro.config.mjs, AGENTS.md, CLAUDE.md and .cursor/rules/astro-migration.mdc.
-2. npm run build and npm run check pass.
-3. The built CSS contains .btn-luxury and .heading-xl.
-4. npm run parity runs and fails, because the real pages do not exist yet.
-5. Prove that parity catches problems. Copy the old site's dist to a temp folder, change one title, delete one paragraph in <main> and remove one link, on three different pages. Run check-parity.mjs --dist on that copy. Exactly 3 pages must fail. Then change one og:image to a different /og/ file and show that it fails too.
-6. Search the old dist for "Why Choose GG Appraisals</h2>". Expect 0 files.
-
-PART F: commit
-Run git init with the branch main if this is not a git repo yet. Make two commits: "Set up Astro project" and "Add old-site baseline and parity check". Add the remote https://github.com/jordancc1996/GG-Appraisals.git and push. Show that git rev-parse HEAD matches git rev-parse origin/main. If the push fails, keep the commits and tell me why.
-```
-
-**Your check:** the `GG-Appraisals` folder now has a `src` folder and an `AGENTS.md` file. If it doesn't, stop here.
-
-### Prompt 1.2: Record the old site, so nothing gets lost (DONE, skip this)
-
-```
-Follow AGENTS.md. ../gg-cred-craft is read only.
-
-Build a baseline of the old site so every new page can be compared with it.
-
-1. Copy gg-cred-craft to a temporary folder outside both repos. In the copy, make two changes, because the old build has a bug that leaves placeholder content on every page:
-   - In index.html, empty the <div id="root"> so it is <div id="root"></div>.
-   - In scripts/prerender.js, make the second argument of the root replace() call a function: () => `<div id="root">${appHtml}</div>`
-2. In the copy, run npm ci, then the full buildCommand from vercel.json. Expect 52 pages and 0 errors.
-3. In GG-Appraisals, write scripts/capture-baseline.mjs. For each built page except trends-analysis.html, save to docs/baseline.json: path, title, meta description, canonical, og:image, all H1 to H4 text in order, every internal link, every external link, JSON-LD types, and the full visible text of <main> with whitespace normalized.
-4. Write scripts/check-parity.mjs. It takes an optional list of paths, reads the new site's dist folder, compares each page with the baseline and prints a pass or fail table with the exact differences. It skips differences listed in docs/approved-differences.json and exits 1 on any other. Add an npm script called "parity".
-5. Create docs/approved-differences.json and docs/approved-differences.md. Start with these approved differences:
-   - Links to /trends-analysis now point to /market-insights, or are removed where that would duplicate a link beside them.
-   - Asset file names in image URLs differ.
-   - Breadcrumbs on article, FAQ and blog pages show the real page title instead of "Article", "FAQ Answer" or "Blog Post".
-
-Show me the page count by type (expect 13 main, 8 articles, 5 blog, 10 FAQ, 15 education, 51 total) and one full sample entry. Commit after I approve.
-```
-
-**Your check:** the total is 51. If it isn't, stop and tell me.
 
 ---
 

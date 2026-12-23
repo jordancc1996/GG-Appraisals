@@ -14,5 +14,9 @@ export default defineConfig({
       features: { smartPunctuation: false },
     }),
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes("/component-test"),
+    }),
+  ],
 });

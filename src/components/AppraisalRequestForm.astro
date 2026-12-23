@@ -1,0 +1,272 @@
+---
+interface Props {
+  idPrefix?: string;
+  sendingLabel?: string;
+  variant?: "footer" | "request";
+}
+
+const {
+  idPrefix = "site-appraisal",
+  sendingLabel = "Submitting...",
+  variant = "footer",
+} = Astro.props;
+
+const propertyTypes = [
+  "Single Family Home",
+  "Condominium",
+  "Townhome",
+  "Multi-Family (2-4 units)",
+  "Manufactured Home",
+  "Other",
+];
+
+const appraisalPurposes = [
+  "Refinancing",
+  "Home Purchase",
+  "Pre-Listing/Sale",
+  "Divorce Settlement",
+  "Estate Settlement",
+  "Tax Assessment Appeal",
+  "Insurance Claim",
+  "Investment Analysis",
+  "Other",
+];
+
+const inputClass =
+  "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
+const selectClass =
+  "flex h-10 w-full appearance-none items-center justify-between rounded-md border border-input bg-background px-3 py-2 pr-8 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+const textareaClass =
+  "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[100px]";
+const labelClass =
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70";
+const errorClass = "text-sm font-medium text-destructive";
+const submitLabel = "Submit Appraisal Request";
+const footerButtonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-8 w-full text-lg";
+const requestButtonClass =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 btn-luxury w-full";
+
+const ids = {
+  name: `${idPrefix}-name`,
+  email: `${idPrefix}-email`,
+  phone: `${idPrefix}-phone`,
+  propertyAddress: `${idPrefix}-propertyAddress`,
+  propertyType: `${idPrefix}-propertyType`,
+  appraisalPurpose: `${idPrefix}-appraisalPurpose`,
+  notes: `${idPrefix}-notes`,
+};
+---
+
+{
+  variant === "footer" ? (
+    <section class="bg-muted/30 py-16 px-4 border-t">
+      <div class="container mx-auto max-w-3xl">
+        <div class="bg-background rounded-lg shadow-lg p-8">
+          <h2 class="text-3xl font-bold text-foreground mb-6">Appraisal Request Form</h2>
+          <form
+            class="space-y-6"
+            method="post"
+            action="https://formcarry.com/s/kTs2MVrCcU9"
+            data-gg-form
+            data-form-kind="appraisal"
+            data-submit-label={submitLabel}
+            data-sending-label={sendingLabel}
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.name}>Full Name *</label>
+                <input class={inputClass} placeholder="John Smith" name="name" id={ids.name} minlength="2" required aria-invalid="false" aria-describedby={`${ids.name}-error`} />
+                <p class={errorClass} id={`${ids.name}-error`} data-error-for="name" hidden></p>
+              </div>
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.email}>Email Address *</label>
+                <input class={inputClass} type="email" placeholder="john@example.com" name="email" id={ids.email} required aria-invalid="false" aria-describedby={`${ids.email}-error`} />
+                <p class={errorClass} id={`${ids.email}-error`} data-error-for="email" hidden></p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.phone}>Phone Number *</label>
+              <input class={inputClass} type="tel" placeholder="(555) 123-4567" name="phone" id={ids.phone} minlength="10" required aria-invalid="false" aria-describedby={`${ids.phone}-error`} />
+              <p class={errorClass} id={`${ids.phone}-error`} data-error-for="phone" hidden></p>
+            </div>
+
+            <div class="space-y-6 pt-4">
+              <h3 class="text-2xl font-semibold text-foreground">Property Information</h3>
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.propertyAddress}>Property Address *</label>
+                <input
+                  class={inputClass}
+                  placeholder="123 Main Street, Philadelphia, PA 19101"
+                  name="propertyAddress"
+                  id={ids.propertyAddress}
+                  minlength="5"
+                  required
+                  aria-invalid="false"
+                  aria-describedby={`${ids.propertyAddress}-error`}
+                />
+                <p class={errorClass} id={`${ids.propertyAddress}-error`} data-error-for="propertyAddress" hidden></p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label class={labelClass} for={ids.propertyType}>Property Type *</label>
+                  <div class="relative">
+                    <select class={selectClass} name="propertyType" id={ids.propertyType} required aria-invalid="false" aria-describedby={`${ids.propertyType}-error`}>
+                      <option value="" disabled selected>Select property type</option>
+                      {propertyTypes.map((type) => <option value={type}>{type}</option>)}
+                    </select>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </div>
+                  <p class={errorClass} id={`${ids.propertyType}-error`} data-error-for="propertyType" hidden></p>
+                </div>
+                <div class="space-y-2">
+                  <label class={labelClass} for={ids.appraisalPurpose}>Purpose of Appraisal *</label>
+                  <div class="relative">
+                    <select class={selectClass} name="appraisalPurpose" id={ids.appraisalPurpose} required aria-invalid="false" aria-describedby={`${ids.appraisalPurpose}-error`}>
+                      <option value="" disabled selected>Select purpose</option>
+                      {appraisalPurposes.map((purpose) => <option value={purpose}>{purpose}</option>)}
+                    </select>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </div>
+                  <p class={errorClass} id={`${ids.appraisalPurpose}-error`} data-error-for="appraisalPurpose" hidden></p>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.notes}>Additional Notes (Optional)</label>
+                <textarea
+                  class={textareaClass}
+                  placeholder="Any additional information about the property or special requirements..."
+                  name="notes"
+                  id={ids.notes}
+                  aria-invalid="false"
+                  aria-describedby={`${ids.notes}-error`}
+                ></textarea>
+                <p class={errorClass} id={`${ids.notes}-error`} data-error-for="notes" hidden></p>
+              </div>
+            </div>
+
+            <div class="rounded-md border p-4" data-form-status aria-live="polite" hidden>
+              <p class="text-sm font-semibold" data-form-status-title></p>
+              <p class="text-sm opacity-90" data-form-status-text></p>
+            </div>
+
+            <button type="submit" class={footerButtonClass} data-form-submit>
+              {submitLabel}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <div class="rounded-lg bg-card text-card-foreground shadow-sm border-0 shadow-elegant">
+      <div class="flex flex-col space-y-1.5 p-6">
+        <h3 class="text-2xl font-semibold leading-none tracking-tight heading-md">Appraisal Request Form</h3>
+      </div>
+      <div class="p-6 pt-0">
+        <form
+          class="space-y-6"
+          method="post"
+          action="https://formcarry.com/s/kTs2MVrCcU9"
+          data-gg-form
+          data-form-kind="appraisal"
+          data-submit-label={submitLabel}
+          data-sending-label={sendingLabel}
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.name}>Full Name *</label>
+              <input class={inputClass} placeholder="John Smith" name="name" id={ids.name} minlength="2" required aria-invalid="false" aria-describedby={`${ids.name}-error`} />
+              <p class={errorClass} id={`${ids.name}-error`} data-error-for="name" hidden></p>
+            </div>
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.email}>Email Address *</label>
+              <input class={inputClass} type="email" placeholder="john@example.com" name="email" id={ids.email} required aria-invalid="false" aria-describedby={`${ids.email}-error`} />
+              <p class={errorClass} id={`${ids.email}-error`} data-error-for="email" hidden></p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class={labelClass} for={ids.phone}>Phone Number *</label>
+            <input class={inputClass} type="tel" placeholder="(555) 123-4567" name="phone" id={ids.phone} minlength="10" required aria-invalid="false" aria-describedby={`${ids.phone}-error`} />
+            <p class={errorClass} id={`${ids.phone}-error`} data-error-for="phone" hidden></p>
+          </div>
+
+          <div class="border-t pt-6">
+            <h3 class="heading-md mb-4">Property Information</h3>
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.propertyAddress}>Property Address *</label>
+              <input
+                class={inputClass}
+                placeholder="123 Main Street, Philadelphia, PA 19101"
+                name="propertyAddress"
+                id={ids.propertyAddress}
+                minlength="5"
+                required
+                aria-invalid="false"
+                aria-describedby={`${ids.propertyAddress}-error`}
+              />
+              <p class={errorClass} id={`${ids.propertyAddress}-error`} data-error-for="propertyAddress" hidden></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.propertyType}>Property Type *</label>
+                <div class="relative">
+                  <select class={selectClass} name="propertyType" id={ids.propertyType} required aria-invalid="false" aria-describedby={`${ids.propertyType}-error`}>
+                    <option value="" disabled selected>Select property type</option>
+                    {propertyTypes.map((type) => <option value={type}>{type}</option>)}
+                  </select>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+                <p class={errorClass} id={`${ids.propertyType}-error`} data-error-for="propertyType" hidden></p>
+              </div>
+              <div class="space-y-2">
+                <label class={labelClass} for={ids.appraisalPurpose}>Purpose of Appraisal *</label>
+                <div class="relative">
+                  <select class={selectClass} name="appraisalPurpose" id={ids.appraisalPurpose} required aria-invalid="false" aria-describedby={`${ids.appraisalPurpose}-error`}>
+                    <option value="" disabled selected>Select purpose</option>
+                    {appraisalPurposes.map((purpose) => <option value={purpose}>{purpose}</option>)}
+                  </select>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+                <p class={errorClass} id={`${ids.appraisalPurpose}-error`} data-error-for="appraisalPurpose" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t pt-6">
+            <div class="space-y-2">
+              <label class={labelClass} for={ids.notes}>Additional Notes (Optional)</label>
+              <textarea
+                class={textareaClass}
+                placeholder="Any additional information about the property or special requirements..."
+                name="notes"
+                id={ids.notes}
+                aria-invalid="false"
+                aria-describedby={`${ids.notes}-error`}
+              ></textarea>
+              <p class={errorClass} id={`${ids.notes}-error`} data-error-for="notes" hidden></p>
+            </div>
+          </div>
+
+          <div class="rounded-md border p-4" data-form-status aria-live="polite" hidden>
+            <p class="text-sm font-semibold" data-form-status-title></p>
+            <p class="text-sm opacity-90" data-form-status-text></p>
+          </div>
+
+          <button type="submit" class={requestButtonClass} data-form-submit>
+            {submitLabel}
+          </button>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { initForms } from "../scripts/forms";
+  initForms();
+</script>

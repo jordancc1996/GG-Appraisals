@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: 803a3c8.
+Last updated: 2026-12-22. Main: c6350c6.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -38,11 +38,30 @@ Last updated: 2026-12-22. Main: 803a3c8.
 - Actual results: not live yet
 - Follow-up: Prompt 2.2 forms; later prompts for remaining pages
 
+## Homepage (2026-12-22, waiting for commit approval)
+- Affected pages: `/`
+- Files: `src/pages/index.astro`, `src/layouts/Base.astro`, `public/hero-background.mp4`, `public/hero-background-poster.webp`
+- Change: replaced the temporary noindex test page with the old homepage sections, compressed the hero video, added a poster, and removed the Trends & Analysis card and quick link that sat beside Market Insights
+- Why: homepage prompt of the Astro migration
+- Expected impact: `/` can be served from the new site with the old homepage copy, minus the later request form and the approved Trends removals
+- Validation: `npm run build` 27 pages; `npm run check` 0 errors; official parity for `/` fails on headings, internalLinks, and mainText because the form is not built yet, mobile nav links stay in the HTML, and the Trends card and link were removed; after stripping those Trends text blocks, mainText matches the baseline
+- Actual results: not committed, not live
+- Follow-up: owner commit approval. Prompt 2.2 forms are now in Base.astro; official `/` parity still needs a separate run after the homepage commit.
+
+## Prompt 2.2 forms (2026-12-22)
+- Affected pages: every page that uses `Base.astro` except `/contact`; temporary `/component-test`; `/articles`, the 8 articles, `/education`, and the 15 education pages for parity
+- Files: `src/components/AppraisalRequestForm.astro`, `src/components/RenovationFinancingForm.astro`, `src/components/TaxAppealGuideForm.astro`, `src/scripts/forms.ts`, `src/layouts/Base.astro`, `src/pages/component-test.astro`, `astro.config.mjs`, `scripts/check-parity.mjs`, `docs/approved-differences.md`, `docs/approved-differences.json`
+- Change: added the four Formcarry forms, put the appraisal request form above the footer, and taught parity to ignore only the four approved expected differences
+- Why: Prompt 2.2 of the Astro migration
+- Expected impact: visitors can request an appraisal from the same pages as the old site; `/request`, `/contact`, and `/tax-appeals` still come later
+- Validation: `npm run build` 28 pages; `npm run check` 0 errors; official parity 25/25 for `/articles`, the 8 articles, `/education`, and the 15 education pages; mocked form tests sent no real Formcarry requests
+- Actual results: not live yet
+- Follow-up: record the commit SHA after push; `/request`, `/contact`, and `/tax-appeals` pages come later
+
 ## Open items (in order)
-1. Prompt 2.2 forms. Official education parity still fails on the missing appraisal request form and the always-present mobile nav links from Prompt 2.1.
+1. Homepage commit approval. Official `/` parity still needs a separate run after the homepage commit.
 2. Create staging branch when the first Tier 3 stage is needed
-3. Sitemap currently lists the noindex test homepage; fix in Prompt 5.1
+3. Prompt 5.1 sitemap work
 
 ## Known exceptions
-- Temporary noindex component test page is at `/` until the real homepage is built
 - 404 meta description is the old 137-character sentence
