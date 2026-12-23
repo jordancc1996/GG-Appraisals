@@ -35,6 +35,7 @@ Last updated: 2026-12-23. Main: 53ae245.
 | 2026-12-23 | Prompt 5.2 full test before launch | approved, no site fixes applied | 9296829 |
 | 2026-12-23 | Tax guide link, blog breadcrumbs, untrack docs/reports, launch checklist | checks passed | 882b6bd |
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
+| 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | pending push |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -135,6 +136,16 @@ Last updated: 2026-12-23. Main: 53ae245.
 - Validation: `npm run build` 52 pages. `npm run check` 0 errors. `npm run classes` 0 conflicts. `npm run parity` 51/51. Mocked tax error hid the guide link. Mocked tax success showed it. Homepage hero text and four buttons fit at 360, 375, 390 and 430. At 640 and 1440 the hero buttons keep `px-16`.
 - Actual results: committed after owner approval
 - Follow-up: Prompt 6.1 preview checks. `/appraisals` CLS on the preview host is measured after deploy and left unchanged.
+
+## Tax-appeals figures (2026-12-23)
+- Affected pages: `/tax-appeals`
+- Files: `src/pages/tax-appeals.astro`, `docs/content-review.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `AGENTS.md`, `CLAUDE.md`, `docs/SEO-STATUS.md`
+- Change: Success Statistics now show 75%+ and $2,000. The meta description says 75%+. The owner supplied these figures on 2026-12-23.
+- Why: owner approved the figure change
+- Expected impact: the page and description use the owner-supplied figures
+- Validation: `npm run build` 52 pages. `npm run check` 0 errors. `npm run classes` 0 conflicts. `npm run parity` 51/51. Built `/tax-appeals` shows 75%+ and $2,000. The meta description is 157 characters. Mocked tax error hid the guide link. Mocked tax success showed it. Homepage hero text and four buttons fit at 360, 375, 390 and 430. At 640 and 1440 the hero buttons keep 64px padding.
+- Actual results: committed after owner approval
+- Follow-up: Prompt 6.1 preview checks. `/appraisals` CLS is measured after deploy and left unchanged.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed

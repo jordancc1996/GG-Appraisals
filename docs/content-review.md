@@ -25,7 +25,7 @@ These notes list wording and fact problems found while copying the old pages. Th
 
 ## `/tax-appeals`
 
-- The meta description and Success Statistics card state a 75% success rate and $2,500 average annual savings. Neither figure has a source or date.
+- The owner supplied these figures on 2026-12-23: 75%+ success rate and $2,000 average annual savings.
 - The page says the firm files the appeal and provides representation. That is a service claim with no further detail.
 
 ## `/tools`
