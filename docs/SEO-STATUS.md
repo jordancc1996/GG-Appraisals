@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: eccdee5. `/pre-listing-appraisal` is live. Branch `date-of-death-appraisal` is waiting on preview approval.
+Last updated: 2026-12-23. Main: eccdee5. `/pre-listing-appraisal` is live. Branch `date-of-death-appraisal` has the approved preview follow-up and is ready to merge.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,7 +16,7 @@ Last updated: 2026-12-23. Main: eccdee5. `/pre-listing-appraisal` is live. Branc
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Date-of-death appraisal page on branch `date-of-death-appraisal`, waiting on preview approval. Do not merge until the owner approves.
+- Date-of-death appraisal page is approved. Merge after checks pass.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -211,18 +211,18 @@ Last updated: 2026-12-23. Main: eccdee5. `/pre-listing-appraisal` is live. Branc
 ## Date-of-death appraisal page (2026-12-23)
 - Affected pages: `/date-of-death-appraisal`, `/appraisals`, `/faq/do-you-provide-estate-settlement-appraisals`, `/articles/when-do-you-need-a-home-appraisal`, and every page footer
 - Files: `src/pages/date-of-death-appraisal.astro`, `src/pages/appraisals.astro`, `src/pages/faq/[slug].astro`, `src/components/Footer.astro`, `src/content/articles/when-do-you-need-a-home-appraisal.md`, `docs/knowledge/cannibalization-guard.md`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
-- Change: added `/date-of-death-appraisal` after a cannibalization check with outcome B. Footer Divorce & Estate Valuations is split into Divorce Appraisals and Date-of-Death Appraisals. The Estate Planning card, estate settlement FAQ, and estate article section link to the new page.
-- Why: owner asked for a date-of-death appraisal page for executors and heirs in the Philadelphia area
-- Expected impact: executors and heirs can find a dedicated date-of-death appraisal page. The page is not live until the owner approves the preview and the branch is merged.
-- Validation: `npm run build` 45 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 44 URLs; canonical `https://www.ggappraisals.com/date-of-death-appraisal`; 0 broken internal links; 0 glued links; page body 1,088 words; no sideways scrolling at 390px
-- Actual results: not merged
-- Follow-up: wait for owner preview approval. Do not merge until then.
+- Change: added `/date-of-death-appraisal` after a cannibalization check with outcome B. Footer Divorce & Estate Valuations is split into Divorce Appraisals and Date-of-Death Appraisals. The Estate Planning card, estate settlement FAQ, and estate article section link to the new page. After preview approval: tax copy is a short Tax Rules to Know section, a sixth card covers records for the attorney or accountant, and the timing sentence stays once in the steps and once in the questions.
+- Why: owner asked for a date-of-death appraisal page for executors and heirs in the Philadelphia area, then approved the preview with those follow-up changes
+- Expected impact: executors and heirs can find a dedicated date-of-death appraisal page.
+- Validation: `npm run build` 45 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 44 URLs; canonical `https://www.ggappraisals.com/date-of-death-appraisal`; 0 broken internal links; timing sentence appears twice
+- Actual results: not merged yet
+- Follow-up: merge to main, then live 200, no noindex, and 44 sitemap URLs.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
-4. Date-of-death appraisal page on branch `date-of-death-appraisal`. Waiting on preview approval. Do not merge until the owner approves.
+4. Merge the approved date-of-death appraisal page, then request indexing after the sitemap is submitted.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

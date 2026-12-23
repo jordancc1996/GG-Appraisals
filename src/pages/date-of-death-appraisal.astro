@@ -36,13 +36,17 @@ const whenYouNeed = [
     title: "Probate records",
     text: "Executors often keep a written value with the estate papers. The report records the property, the effective date, and the sales the appraiser used.",
   },
+  {
+    title: "Records for your attorney or accountant",
+    text: "The person handling the estate's paperwork may ask for a written value. The report gives them the figure, the date and the sales behind it.",
+  },
 ];
 
 const processSteps = [
   {
     step: 1,
     title: "Request",
-    text: "Send the property address, the date of death, and your contact details, or call (267) 632-3162. We confirm the timing in your quote.",
+    text: "Send the property address, the date of death, and your contact details, or call (267) 632-3162.",
   },
   {
     step: 2,
@@ -57,7 +61,7 @@ const processSteps = [
   {
     step: 4,
     title: "Report",
-    text: "You receive the written date-of-death appraisal. We confirm the timing in your quote.",
+    text: "You receive the written date-of-death appraisal.",
   },
 ];
 
@@ -73,7 +77,7 @@ const readyItems = [
 const faqs = [
   {
     q: "Can you appraise a home for a date years ago?",
-    a: "Yes. A date-of-death appraisal can look back to an earlier date. The appraiser uses sales and market conditions from around that date. Older dates can take more research. We confirm the timing in your quote.",
+    a: "Yes. A date-of-death appraisal can look back to an earlier date. The appraiser uses sales and market conditions from around that date. Older dates can take more research.",
   },
   {
     q: "What if the home has been renovated or sold since?",
@@ -218,45 +222,38 @@ const sourceLinkClass =
             ))
           }
         </div>
-        <div class="max-w-3xl mx-auto mt-12 space-y-4">
+        <div class="max-w-3xl mx-auto mt-16">
+        <h2 class="heading-lg mb-6 text-center">Tax Rules to Know</h2>
+        <div class="space-y-4">
           <p class="body-elegant text-muted-foreground">
-            The
             <a
               href="https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/inheritancetax/documents/rev-1502_inst.pdf"
               class={sourceLinkClass}
               target="_blank"
               rel="noopener noreferrer"
-            >
-              REV-1502 Schedule A instructions
-            </a>
-            {" "}say estates are required to report all real estate at the fair market value as of the date of death.
+            >Pennsylvania taxes an inherited home</a>{" "}on its fair market value on the date of death. The state accepts a certified appraisal as proof. It also accepts a sale price if the home sold within 15 months, or the county assessment adjusted by a state factor.
           </p>
           <p class="body-elegant text-muted-foreground">
-            The
             <a
               href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/inheritance-tax"
               class={sourceLinkClass}
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Pennsylvania inheritance tax page
-            </a>
-            {" "}says inheritance tax payments are due upon the death of the decedent and become delinquent nine months after the individual's death. If inheritance tax is paid within three months of the decedent's death, a 5 percent discount is allowed.
+            >The tax becomes overdue</a>{" "}nine months after the death. Paying within three months earns a 5 percent discount.
           </p>
           <p class="body-elegant text-muted-foreground">
+            For federal tax,{" "}
             <a
               href="https://www.irs.gov/publications/p523"
               class={sourceLinkClass}
               target="_blank"
               rel="noopener noreferrer"
-            >
-              IRS Publication 523
-            </a>
-            {" "}says that if you inherited your home from a decedent who died before or after 2010, your basis is the fair market value of the property on the date of the decedent's death, or the later alternate valuation date chosen by the personal representative of the estate. Other exceptions can apply.
+            >the starting value of an inherited home</a>{" "}is usually its value on the date of death. That affects the tax if the family sells later. Some exceptions apply.
           </p>
           <p class="body-elegant text-muted-foreground">
             Ask your estate attorney or accountant how these rules apply to you.
           </p>
+        </div>
         </div>
       </div>
     </section>

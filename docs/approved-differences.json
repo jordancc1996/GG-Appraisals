@@ -2285,6 +2285,11 @@
       "id": "date-of-death-appraisal-page",
       "path": "/date-of-death-appraisal",
       "summary": "New /date-of-death-appraisal page. Footer splits Divorce and Date-of-Death links. The Estate Planning card, estate settlement FAQ, and estate article section link to the new page."
+    },
+    {
+      "id": "date-of-death-preview-follow-up",
+      "path": "/date-of-death-appraisal",
+      "summary": "Tax Rules to Know replaces the four tax paragraphs. A sixth card covers records for the attorney or accountant. The timing sentence stays once in the steps and once in the questions."
     }
   ]
 }
