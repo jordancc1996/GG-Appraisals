@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 2c8e5da. Branch `pre-listing-appraisal` has owner-approved follow-up changes and is ready to merge after checks.
+Last updated: 2026-12-23. Main: 30c2d3b. `/pre-listing-appraisal` is live.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,7 +16,6 @@ Last updated: 2026-12-23. Main: 2c8e5da. Branch `pre-listing-appraisal` has owne
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Pre-listing appraisal page: owner approved the preview with follow-up copy, FAQ, and form changes. Merge after checks pass.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -54,7 +53,7 @@ Last updated: 2026-12-23. Main: 2c8e5da. Branch `pre-listing-appraisal` has owne
 | 2026-12-23 | Prompt 7.1 preview follow-up: tools cards, tax guide heading, contact description, push-check wording | merged | c78db92 |
 | 2026-12-23 | Merge wording-fixes to main | live checks passed | b4a41d8 |
 | 2026-12-23 | Record wording-fixes merge and live-site checks | docs only | 2c8e5da |
-| 2026-12-23 | Pre-listing appraisal page and approved preview follow-up | local checks passed; waiting to merge | pending |
+| 2026-12-23 | Pre-listing appraisal page and approved preview follow-up | live checks passed | 30c2d3b |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -203,13 +202,13 @@ Last updated: 2026-12-23. Main: 2c8e5da. Branch `pre-listing-appraisal` has owne
 - Why: owner asked for a pre-listing appraisal page for Philadelphia-area home sellers, then approved the preview with those follow-up changes
 - Expected impact: sellers can find a dedicated pre-listing appraisal page. The FAQ and forms name small mixed-use buildings the firm appraises.
 - Validation: `npm run build` 44 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; 0 glued links; FAQ description 144 characters; mocked form posts from `/request` and the footer form both sent Mixed-Use (storefront with apartments); 0 broken internal links
-- Actual results: not merged yet
-- Follow-up: merge to main, then confirm the live page, sitemap, and FAQ wording.
+- Actual results: merged to main as `30c2d3b`. Live `https://www.ggappraisals.com/pre-listing-appraisal` returns 200 with canonical `https://www.ggappraisals.com/pre-listing-appraisal` and robots `index, follow`. Live sitemap has 43 URLs and includes the new page. The property-types FAQ shows the new wording.
+- Follow-up: Search Console sitemap and indexing requests.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Merge the approved `/pre-listing-appraisal` branch, then confirm the live page, 43-URL sitemap, and FAQ wording.
+3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
