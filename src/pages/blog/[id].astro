@@ -1,0 +1,152 @@
+---
+import { getCollection } from "astro:content";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Clock from "@lucide/astro/icons/clock";
+import Calendar from "@lucide/astro/icons/calendar";
+import User from "@lucide/astro/icons/user";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import RelatedContent from "../../components/RelatedContent.astro";
+import ExternalResources from "../../components/ExternalResources.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
+import InternalLink from "../../components/InternalLink.astro";
+import { breadcrumbJsonLd, toWwwUrl } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { id: String(post.data.id) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const pagePath = `/blog/${post.data.id}`;
+const canonicalUrl = toWwwUrl(pagePath);
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Blog", href: "/blog" },
+  { label: post.data.title },
+];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    datePublished: post.data.isoDate,
+    author: {
+      "@type": "Organization",
+      name: "GG Appraisals",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "GG Appraisals",
+    },
+  },
+];
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.excerpt}
+  path={pagePath}
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <article>
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <a
+          href="/blogs"
+          class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-6 font-medium"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          Back to Blog
+        </a>
+
+        <header class="space-y-5">
+          <h1 class="heading-hero">{post.data.title}</h1>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <span class="inline-flex items-center gap-2">
+              <Calendar class="w-4 h-4" />
+              {post.data.date}
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <Clock class="w-4 h-4" />
+              {post.data.readTime}
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <User class="w-4 h-4" />
+              {post.data.author}
+            </span>
+          </div>
+        </header>
+
+        <div class="mt-8 bg-card border border-border/50 rounded-lg p-8 shadow-sm">
+          <p class="text-lg leading-relaxed text-foreground m-0">{post.data.content}</p>
+        </div>
+
+        <ShareButtons
+          url={canonicalUrl}
+          title={post.data.title}
+          excerpt={post.data.excerpt}
+        />
+
+        <div class="mt-12 p-6 bg-primary/5 rounded-lg border border-primary/20">
+          <h2 class="text-xl font-bold mb-2">Need a valuation for your next deal?</h2>
+          <p class="text-muted-foreground mb-4">
+            Get a fast, credible appraisal to support underwriting, refinancing, or an acquisition.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="/request"
+              class="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors font-medium"
+            >
+              Request Appraisal
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center px-6 py-3 border border-primary text-primary rounded-md hover:bg-primary/10 transition-colors font-medium"
+            >
+              Contact Us
+            </a>
+          </div>
+          <p class="mt-4 text-sm text-muted-foreground">
+            See our <InternalLink to="/market-insights">Market Insights</InternalLink> for additional context.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <ExternalResources title="Industry & Market Resources" />
+
+    <RelatedContent
+      title="You Might Also Like"
+      links={[
+        {
+          title: "Market Insights",
+          description:
+            "Current market data and indicators for Philadelphia and Pennsylvania.",
+          href: "/market-insights",
+        },
+        {
+          title: "FAQ",
+          description:
+            "Frequently asked questions about property appraisals and our services.",
+          href: "/faq",
+        },
+        {
+          title: "Appraisal Articles",
+          description:
+            "Educational articles about appraisals, valuations, and the appraisal process.",
+          href: "/articles",
+        },
+      ]}
+    />
+  </article>
+</Base>

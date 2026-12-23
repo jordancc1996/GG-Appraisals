@@ -1,0 +1,152 @@
+---
+import { getCollection } from "astro:content";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+
+const faqs = (await getCollection("faqs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const groupedFAQs: Array<[string, typeof faqs]> = [];
+const groupedMap = new Map<string, typeof faqs>();
+for (const faq of faqs) {
+  const category = faq.data.category || "General";
+  if (!groupedMap.has(category)) {
+    const list: typeof faqs = [];
+    groupedMap.set(category, list);
+    groupedFAQs.push([category, list]);
+  }
+  groupedMap.get(category)!.push(faq);
+}
+
+const description =
+  "Get answers about appraisal costs, turnaround times, preparation tips, and our service areas in PA. Find what you need to know before ordering.";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "FAQ" }];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.ggappraisals.com/faq#webpage",
+    name: "Frequently Asked Questions - GG Appraisals",
+    description:
+      "Find answers to common questions about residential appraisals, our service areas, turnaround times, pricing, and more.",
+    url: "https://www.ggappraisals.com/faq",
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": "https://www.ggappraisals.com/#website",
+      name: "GG Appraisals",
+      url: "https://www.ggappraisals.com",
+    },
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.data.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.data.answer,
+      },
+    })),
+  },
+];
+---
+
+<Base
+  title="Appraisal FAQs - Common Questions Answered"
+  description={description}
+  path="/faq"
+  ogImage="/og/og-faq.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <article>
+    <section class="section-padding bg-gradient-to-b from-background to-muted/20">
+      <div class="container-luxury max-w-4xl">
+        <div class="text-center mb-12">
+          <h1 class="heading-hero mb-4">Frequently Asked Questions</h1>
+          <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Get answers to the most common questions about our residential appraisal services,
+            process, and expertise.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          {
+            groupedFAQs.map(([category, categoryFaqs]) => (
+              <div class="bg-card rounded-lg shadow-sm border border-border/50 p-6">
+                <h2 class="text-2xl font-bold mb-6 text-foreground border-b border-border/50 pb-3">
+                  {category}
+                </h2>
+                <ul class="space-y-4">
+                  {categoryFaqs.map((faq) => (
+                    <li>
+                      <a
+                        href={`/faq/${faq.data.slug}`}
+                        class="group flex items-start gap-3 p-4 rounded-md hover:bg-muted/50 transition-colors"
+                      >
+                        <ChevronRight class="w-5 h-5 text-primary mt-0.5 group-hover:translate-x-1 transition-transform" />
+                        <span class="text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+                          {faq.data.question}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-12 p-6 bg-primary/5 rounded-lg border border-primary/20">
+          <h2 class="text-xl font-bold mb-2">Didn't find your answer?</h2>
+          <p class="text-muted-foreground mb-4">
+            We're here to help! Contact us directly for personalized assistance.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="tel:267-632-3162"
+              class="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors font-medium"
+            >
+              Call 267-632-3162
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center px-6 py-3 border border-primary text-primary rounded-md hover:bg-primary/10 transition-colors font-medium"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedContent
+      title="Learn More"
+      links={[
+        {
+          title: "Our Services",
+          description:
+            "Explore our comprehensive appraisal services including residential, divorce, and estate valuations.",
+          href: "/appraisals",
+        },
+        {
+          title: "Articles",
+          description:
+            "In-depth educational articles about property valuations and the appraisal process.",
+          href: "/articles",
+        },
+        {
+          title: "About Us",
+          description:
+            "Learn about our team of licensed appraisers and our commitment to accuracy and service.",
+          href: "/about",
+        },
+      ]}
+    />
+  </article>
+</Base>

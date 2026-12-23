@@ -19,7 +19,7 @@ Prompts 2.1 to 3.3 already include your approvals. Cursor builds, shows you the 
 | 1 | 2.1 Layout, header, footer, 404 | Done |
 | 2 | 2.2 Forms | Done |
 | 3 | 3.1 Articles | Done |
-| 4 | 3.2 FAQs and blog | Tables approved, not built |
+| 4 | 3.2 FAQs and blog | Done |
 | 5 | 3.3 Education pages | Done |
 | 6 | 4.1 Homepage | Done |
 | 7 | 4.2 Other main pages | To do |

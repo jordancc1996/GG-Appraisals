@@ -1,0 +1,160 @@
+---
+import { getCollection } from "astro:content";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import RelatedContent from "../../components/RelatedContent.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const faqs = await getCollection("faqs");
+  return faqs.map((faq) => ({
+    params: { slug: faq.data.slug },
+    props: { faq },
+  }));
+}
+
+const { faq } = Astro.props;
+const faqs = (await getCollection("faqs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const relatedFAQs = faqs
+  .filter(
+    (item) =>
+      item.data.category === faq.data.category && item.data.id !== faq.data.id,
+  )
+  .slice(0, 3);
+
+const pagePath = `/faq/${faq.data.slug}`;
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "FAQ", href: "/faq" },
+  { label: faq.data.question },
+];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: {
+      "@type": "Question",
+      name: faq.data.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.data.answer,
+      },
+    },
+  },
+];
+---
+
+<Base
+  title={faq.data.question}
+  description={faq.data.description}
+  path={pagePath}
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <article>
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <a
+          href="/faq"
+          class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-6 font-medium"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          Back to FAQs
+        </a>
+
+        {
+          faq.data.category && (
+            <div class="mb-4">
+              <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
+                {faq.data.category}
+              </span>
+            </div>
+          )
+        }
+
+        <h1 class="heading-hero mb-8">{faq.data.question}</h1>
+
+        <div class="prose prose-lg max-w-none">
+          <div class="bg-card border border-border/50 rounded-lg p-8 shadow-sm">
+            <p class="text-lg leading-relaxed text-foreground m-0">
+              {faq.data.answer}
+            </p>
+          </div>
+        </div>
+
+        {
+          relatedFAQs.length > 0 && (
+            <div class="mt-12">
+              <h2 class="text-2xl font-bold mb-6">Related Questions</h2>
+              <div class="space-y-4">
+                {relatedFAQs.map((relatedFaq) => (
+                  <a
+                    href={`/faq/${relatedFaq.data.slug}`}
+                    class="block p-6 bg-card border border-border/50 rounded-lg hover:border-primary/50 hover:shadow-md transition-all group"
+                  >
+                    <h3 class="text-lg font-semibold text-foreground group-hover:text-primary transition-colors mb-2">
+                      {relatedFaq.data.question}
+                    </h3>
+                    <p class="text-muted-foreground line-clamp-2">
+                      {relatedFaq.data.answer}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        <div class="mt-12 p-6 bg-primary/5 rounded-lg border border-primary/20">
+          <h2 class="text-xl font-bold mb-2">Still have questions?</h2>
+          <p class="text-muted-foreground mb-4">
+            Contact us for personalized assistance with your appraisal needs.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="tel:267-632-3162"
+              class="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors font-medium"
+            >
+              Call 267-632-3162
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center px-6 py-3 border border-primary text-primary rounded-md hover:bg-primary/10 transition-colors font-medium"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedContent
+      links={[
+        {
+          title: "Understanding Residential Appraisals",
+          description:
+            "Learn about the appraisal process, what appraisers look for, and how property values are determined.",
+          href: "/education",
+        },
+        {
+          title: "Property Tax Appeals",
+          description:
+            "Discover how accurate appraisals can support your property tax appeal and potentially lower your assessment.",
+          href: "/tax-appeals",
+        },
+        {
+          title: "Market Insights",
+          description:
+            "Stay informed about real estate trends and market conditions in Pennsylvania.",
+          href: "/market-insights",
+        },
+      ]}
+    />
+  </article>
+</Base>

@@ -219,6 +219,11 @@ function applyApprovedToCandidate(page, ids) {
       (href) => !isAllowedArticleShareLink(href, page.path),
     );
   }
+  if (ids.has("blog-share-links") && page.path.startsWith("/blog/")) {
+    next.externalLinks = next.externalLinks.filter(
+      (href) => !isAllowedArticleShareLink(href, page.path),
+    );
+  }
   if (
     ids.has("asset-filenames") &&
     next.ogImage &&

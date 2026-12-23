@@ -32,4 +32,32 @@ const education = defineCollection({
   }),
 });
 
-export const collections = { articles, education };
+const faqs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/faqs" }),
+  schema: z.object({
+    id: z.string(),
+    question: z.string(),
+    answer: z.string(),
+    slug: z.string(),
+    category: z.string(),
+    description: z.string(),
+    order: z.number(),
+  }),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    id: z.number(),
+    title: z.string(),
+    excerpt: z.string(),
+    content: z.string(),
+    date: z.string(),
+    isoDate: z.string(),
+    readTime: z.string(),
+    author: z.string(),
+    featured: z.boolean(),
+  }),
+});
+
+export const collections = { articles, education, faqs, blog };

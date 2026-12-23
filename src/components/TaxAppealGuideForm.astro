@@ -1,5 +1,6 @@
 ---
 import Download from "@lucide/astro/icons/download";
+import { cn } from "../lib/site";
 
 interface Props {
   idPrefix?: string;
@@ -11,8 +12,12 @@ const inputClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
 const errorClass = "text-sm font-medium text-destructive";
 const submitLabel = "Get Free Guide";
-const buttonClass =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full btn-luxury";
+const buttonClass = cn(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "bg-primary text-primary-foreground hover:bg-primary/90",
+  "h-10 px-4 py-2",
+  "w-full btn-luxury",
+);
 const emailId = `${idPrefix}-email`;
 ---
 

@@ -10,12 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "classes": "node scripts/check-class-conflicts.mjs",
     "parity": "node scripts/check-parity.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@lucide/astro": "^1.95.0",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

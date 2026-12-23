@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: 2db0935.
+Last updated: 2026-12-22. Main: 2abdf8c.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -29,6 +29,7 @@ Last updated: 2026-12-22. Main: 2db0935.
 | 2026-12-22 | Education listing and 15 education pages | pushed | 803a3c8 |
 | 2026-12-22 | Prompt 2.2 forms and approved parity differences | pushed | 69d1a0f |
 | 2026-12-22 | Homepage and approved Trends removals | pushed | 2db0935 |
+| 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -60,9 +61,29 @@ Last updated: 2026-12-22. Main: 2db0935.
 - Actual results: not live yet
 - Follow-up: `/request`, `/contact`, and `/tax-appeals` pages come later
 
+## Prompt 3.2 FAQs and blog (2026-12-22)
+- Affected pages: `/faq`, the 10 `/faq/` pages, `/blogs`, and `/blog/2` to `/blog/6`
+- Files: `src/content.config.ts`, `src/content/faqs/`, `src/content/blog/`, `src/pages/faq.astro`, `src/pages/faq/`, `src/pages/blogs.astro`, `src/pages/blog/`, `src/assets/market-insights-hero-bg.jpg`, `scripts/check-parity.mjs`, `docs/approved-differences.md`, `docs/approved-differences.json`
+- Change: copied the old FAQ and investment blog pages into Astro, wrote complete FAQ meta descriptions, replaced missing blog card images with empty panels, and applied the approved Trends, FAQ-card, and share-link decisions
+- Why: Prompt 3.2 of the Astro migration
+- Expected impact: these URLs can be served from the new site with the old copy, plus the approved differences
+- Validation: `npm run build` 45 pages; `npm run check` 0 errors; official parity 43/43
+- Actual results: committed with the class-conflict fixes
+- Follow-up: Prompt 4.2
+
+## Class conflicts (2026-12-22)
+- Affected pages: every page that uses the shared form, card, button, or internal-link classes
+- Files: `src/lib/site.ts`, `src/components/AppraisalRequestForm.astro`, `src/components/RenovationFinancingForm.astro`, `src/components/TaxAppealGuideForm.astro`, `scripts/check-class-conflicts.mjs`, `package.json`
+- Change: `cn()` and `mergeTw()` now use tailwind-merge, matching the old site. Footer submit keeps `text-lg`. Notes keep `min-h-[100px]`. `/blogs` keeps `bg-background` and `h-auto`. `/education` card titles keep `text-xl`. Old HTML kept both `shadow-sm` and `shadow-elegant`.
+- Why: the new forms kept both conflicting classes, so the wrong size won
+- Expected impact: forms and cards render at the old sizes
+- Validation: `npm run build` 45 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; official parity 43/43
+- Actual results: footer submit computed size 18px; notes min-height 100px on old and new
+- Follow-up: run `npm run classes` after later page builds
+
 ## Open items (in order)
-1. Prompt 3.2 FAQs and blog
-2. Create staging branch when the first Tier 3 stage is needed
+1. Create staging branch when the first Tier 3 stage is needed
+2. Prompt 4.2 other main pages
 3. Prompt 5.1 sitemap work
 
 ## Known exceptions
