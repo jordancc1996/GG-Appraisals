@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: b4a41d8.
+Last updated: 2026-12-23. Main: 2c8e5da. Branch `pre-listing-appraisal` is waiting on preview approval.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,7 +16,7 @@ Last updated: 2026-12-23. Main: b4a41d8.
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Pre-listing appraisal page, waiting on preview approval after the cannibalization check.
+- Pre-listing appraisal page on branch `pre-listing-appraisal`, waiting on preview approval. Do not merge until the owner approves.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -53,6 +53,7 @@ Last updated: 2026-12-23. Main: b4a41d8.
 | 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | checks passed; waiting for preview approval | 5e0f735 |
 | 2026-12-23 | Prompt 7.1 preview follow-up: tools cards, tax guide heading, contact description, push-check wording | merged | c78db92 |
 | 2026-12-23 | Merge wording-fixes to main | live checks passed | b4a41d8 |
+| 2026-12-23 | Record wording-fixes merge and live-site checks | docs only | 2c8e5da |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -194,10 +195,20 @@ Last updated: 2026-12-23. Main: b4a41d8.
 - Actual results: merged to main as `b4a41d8`. Live `https://www.ggappraisals.com/sitemap-0.xml` has 42 URLs. `/blogs` returns 308 to `/articles`. `/tax-appeals` does not mention representation.
 - Follow-up: Search Console sitemap and indexing requests.
 
+## Pre-listing appraisal page (2026-12-23)
+- Affected pages: `/pre-listing-appraisal`, `/appraisals`, `/articles/when-do-you-need-a-home-appraisal`, and every page footer
+- Files: `src/pages/pre-listing-appraisal.astro`, `src/pages/appraisals.astro`, `src/components/Footer.astro`, `src/content/articles/when-do-you-need-a-home-appraisal.md`, `docs/knowledge/cannibalization-guard.md`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: added `/pre-listing-appraisal` after a cannibalization check with outcome B. Footer Pre-Listing Appraisals, the Buying or Selling Your Home card, and one article mention now link to the new page.
+- Why: owner asked for a pre-listing appraisal page for Philadelphia-area home sellers
+- Expected impact: sellers can find a dedicated pre-listing appraisal page. The page is not live until the owner approves the preview and the branch is merged.
+- Validation: `npm run build` 44 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 43 URLs; canonical `https://www.ggappraisals.com/pre-listing-appraisal`; 0 broken internal links; no sideways scrolling at 390px
+- Actual results: not merged
+- Follow-up: wait for owner preview approval. Do not merge until then.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Pre-listing appraisal page on branch `pre-listing-appraisal`. Do not merge until the owner approves the preview.
+3. Pre-listing appraisal page on branch `pre-listing-appraisal`. Waiting on preview approval. Do not merge until the owner approves.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

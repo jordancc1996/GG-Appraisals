@@ -269,7 +269,16 @@ const description =
                       </div>
                     </div>
                   </div>
-                  <p class="body-elegant text-muted-foreground">{scenario.description}</p>
+                  <p class="body-elegant text-muted-foreground">
+                    {scenario.title === "Buying or Selling Your Home" ? (
+                      <>
+                        Whether you're a seller pricing your home or a buyer confirming fair market value, our{" "}
+                        <InternalLink to="/pre-listing-appraisal">pre-listing appraisals</InternalLink> give you confidence and competitive advantage.
+                      </>
+                    ) : (
+                      scenario.description
+                    )}
+                  </p>
                 </CardHeader>
 
                 <CardContent>

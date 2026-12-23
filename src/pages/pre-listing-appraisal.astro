@@ -1,0 +1,354 @@
+---
+import House from "@lucide/astro/icons/house";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Phone from "@lucide/astro/icons/phone";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import servicesHeroBg from "../assets/services-hero-bg.jpg";
+
+const whenItHelps = [
+  {
+    title: "Selling without an agent",
+    text: "If you are listing the home yourself, you may not have an agent to suggest a price. A licensed appraisal gives you a written value you can use when you set the asking price.",
+  },
+  {
+    title: "An unusual home",
+    text: "A unique layout, a mixed-use building, or a home with features that nearby sales do not share can be hard to price from a quick comparison. An appraisal looks at the property itself and the sales that are most similar.",
+  },
+  {
+    title: "Few similar recent sales",
+    text: "When few similar homes have sold nearby, a short list of asking prices can mislead you. The appraiser searches for the best available sales and explains how they compare with your home.",
+  },
+  {
+    title: "A recent renovation",
+    text: "A new kitchen, bath, or addition may change what a buyer will pay. The appraisal records those updates and considers how the market treats them.",
+  },
+  {
+    title: "An inherited home",
+    text: "Heirs often need a clear value before they list. An appraisal gives the family one documented figure to use in that conversation.",
+  },
+  {
+    title: "Sellers who disagree on price",
+    text: "Co-owners sometimes start with different numbers. A written appraisal gives both sides the same facts before the home is listed.",
+  },
+];
+
+const processSteps = [
+  {
+    step: 1,
+    title: "Request",
+    text: "Send the property address and your contact details, or call (267) 632-3162. We confirm the price in the quote and schedule the inspection.",
+  },
+  {
+    step: 2,
+    title: "Inspection",
+    text: "A licensed appraiser visits the home, notes its condition, size, and updates, and takes the measurements and photos the report needs. You may be present to provide access.",
+  },
+  {
+    step: 3,
+    title: "Market analysis",
+    text: "The appraiser compares your home with recent sales and current listings, then adjusts for differences that affect value. Location, size, condition, and updates are typical points of comparison.",
+  },
+  {
+    step: 4,
+    title: "Report",
+    text: "You receive the written appraisal. Most reports take 2-3 days.",
+  },
+];
+
+const readyItems = [
+  "The property address and the best way to reach you",
+  "A list of renovations, with dates if you have them",
+  "Surveys, permits, or prior appraisals if you have them",
+  "Access to the interior, attic, basement, and garage on the inspection day",
+  "Notes on features a buyer would ask about, such as a finished basement or a new roof",
+];
+
+const faqs = [
+  {
+    q: "What is a pre-listing appraisal?",
+    a: "A pre-listing appraisal is an independent opinion of value prepared before you list the home. A licensed appraiser inspects the property and compares it with recent sales. Sellers use the written report when they choose an asking price.",
+  },
+  {
+    q: "Do I need one if I already have an agent?",
+    a: "Not always. Some sellers still want a licensed appraisal when the home is unusual, recent sales are thin, or the owners do not agree on price. The appraisal does not replace the agent's marketing work.",
+  },
+  {
+    q: "How long does the report take?",
+    a: "Most reports take 2-3 days. We confirm timing with the quote if the assignment needs more research.",
+  },
+  {
+    q: "Will the buyer's lender use my appraisal?",
+    a: "Normally no. A buyer's lender will usually order its own appraisal. Your pre-listing appraisal is for your pricing decision. The two reports can differ if the market or the home has changed.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "We confirm the price in the quote. The fee depends on the property and the assignment. Call (267) 632-3162 if you want that quote.",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Our Appraisals",
+    description: "Residential appraisals for sales, estates, divorce, refinancing, and tax appeals.",
+    href: "/appraisals",
+  },
+  {
+    title: "Request an Appraisal",
+    description: "Send the property details and we will follow up with a quote.",
+    href: "/request",
+  },
+  {
+    title: "When You Need an Appraisal",
+    description: "Common situations that call for a professional home appraisal.",
+    href: "/articles/when-do-you-need-a-home-appraisal",
+  },
+];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Appraisals", href: "/appraisals" },
+  { label: "Pre-Listing Appraisal" },
+];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.ggappraisals.com/pre-listing-appraisal#service",
+    name: "Pre-Listing Appraisal in Philadelphia",
+    serviceType: "Pre-Listing Appraisal",
+    url: "https://www.ggappraisals.com/pre-listing-appraisal",
+    description:
+      "Get a pre-listing appraisal before you sell your Philadelphia area home. A licensed appraiser gives you an independent opinion of value to help set your price.",
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Philadelphia County" },
+      { "@type": "AdministrativeArea", name: "Montgomery County" },
+      { "@type": "AdministrativeArea", name: "Delaware County" },
+      { "@type": "AdministrativeArea", name: "Chester County" },
+      { "@type": "AdministrativeArea", name: "Bucks County" },
+    ],
+  },
+];
+
+const description =
+  "Get a pre-listing appraisal before you sell your Philadelphia area home. A licensed appraiser gives you an independent opinion of value to help set your price.";
+---
+
+<Base
+  title="Pre-Listing Appraisal in Philadelphia"
+  description={description}
+  path="/pre-listing-appraisal"
+  ogImage="/og/og-appraisals.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={servicesHeroBg} />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Pre-Listing Appraisal in Philadelphia</h1>
+          <p class="body-lg text-white/90 mb-8">
+            A pre-listing appraisal is an independent opinion of value for a homeowner who plans to sell.
+            GG Appraisals prepares these reports for sellers in Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/request">
+              <Button class="btn-luxury">Request an Appraisal</Button>
+            </a>
+            <a href="tel:2676323162" class="inline-flex items-center gap-2 text-white underline decoration-white/50 hover:decoration-white">
+              <Phone class="w-5 h-5" />
+              (267) 632-3162
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">When a Pre-Listing Appraisal Helps</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            Sellers use a pre-listing appraisal when they want a licensed value before the home goes on the market.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            whenItHelps.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="heading-lg mb-6 text-center">Pre-Listing Appraisal and an Agent's Market Analysis</h2>
+          <p class="body-lg text-muted-foreground mb-8">
+            An agent's comparative market analysis and a licensed appraisal both look at recent sales. They are not the same assignment.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-background">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="p-4 font-semibold">Question</th>
+                  <th class="p-4 font-semibold">Pre-listing appraisal</th>
+                  <th class="p-4 font-semibold">Agent comparative market analysis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td class="p-4">Who prepares it</td>
+                  <td class="p-4">A licensed appraiser</td>
+                  <td class="p-4">A real estate agent</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Purpose</td>
+                  <td class="p-4">An independent opinion of value</td>
+                  <td class="p-4">A pricing opinion to help market the home</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Inspection</td>
+                  <td class="p-4">The appraiser inspects the home</td>
+                  <td class="p-4">The agent usually visits the home</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Written report</td>
+                  <td class="p-4">A formal appraisal report</td>
+                  <td class="p-4">A sales comparison prepared for the listing</td>
+                </tr>
+                <tr>
+                  <td class="p-4">Use for the seller</td>
+                  <td class="p-4">A documented value before listing</td>
+                  <td class="p-4">A suggested list price and marketing plan</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">How a Pre-Listing Appraisal Works</h2>
+          <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
+            The work runs from your request to the written report. Most reports take 2-3 days.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {
+            processSteps.map((step) => (
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+                  {step.step}
+                </div>
+                <h3 class="heading-md mb-3">{step.title}</h3>
+                <p class="body-elegant text-sm">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 class="heading-lg mb-6">What to Have Ready</h2>
+            <p class="body-elegant mb-6">
+              A little preparation helps the inspection go smoothly and gives the appraiser the facts that affect value.
+            </p>
+            <div class="space-y-4">
+              {
+                readyItems.map((item) => (
+                  <div class="flex items-start space-x-3">
+                    <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <span>{item}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <h2 class="heading-lg mb-6">What a Pre-Listing Appraisal Cannot Do</h2>
+            <p class="body-elegant mb-4">
+              A pre-listing appraisal does not guarantee a sale price. Buyers, competing listings, and the condition of the home on the day of sale can all affect the final number.
+            </p>
+            <p class="body-elegant mb-4">
+              A buyer's lender will normally order its own appraisal. The lender's appraiser works for the lender, not for the seller.
+            </p>
+            <p class="body-elegant">
+              The report is also not a home inspection. It estimates value. It does not replace a buyer's inspection of the roof, systems, or structure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-8 text-center">Questions Sellers Ask</h2>
+        <div class="space-y-8">
+          {
+            faqs.map((item) => (
+              <div>
+                <h3 class="heading-md mb-3">{item.q}</h3>
+                <p class="body-elegant text-muted-foreground">{item.a}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="body-elegant mt-10">
+          GG Appraisals serves Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          We also prepare <InternalLink to="/appraisals">residential appraisals</InternalLink> for divorce, estates, refinancing, and tax appeals.
+          Some sellers first ask <InternalLink to="/articles/when-do-you-need-a-home-appraisal">when a home appraisal is useful</InternalLink>.
+          When you are ready to list, <InternalLink to="/request">request an appraisal</InternalLink>
+          or call <a href="tel:2676323162" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">(267) 632-3162</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>

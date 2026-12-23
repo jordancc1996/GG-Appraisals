@@ -2261,6 +2261,11 @@
       "old": "Call (267) 632-3162 or call us to schedule your appraisal. Serving Philadelphia, Montgomery, and Delaware counties with fast turnaround.",
       "new": "Call (267) 632-3162 to schedule your appraisal. Serving Philadelphia, Montgomery, and Delaware counties. Most reports are completed in 2-3 days.",
       "summary": "The /contact meta description no longer repeats or call us. It is 144 characters and uses the 2-3 day report time already stated on the page."
+    },
+    {
+      "id": "pre-listing-appraisal-page",
+      "path": "/pre-listing-appraisal",
+      "summary": "New /pre-listing-appraisal page. Footer Pre-Listing Appraisals, the Buying or Selling Your Home card on /appraisals, and one mention in when-do-you-need-a-home-appraisal link to it."
     }
   ]
 }
