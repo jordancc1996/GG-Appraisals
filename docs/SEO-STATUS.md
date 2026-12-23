@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: pending Prompt 2.1 push.
+Last updated: 2026-12-22. Main: 2e7939b.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -24,7 +24,7 @@ Last updated: 2026-12-22. Main: pending Prompt 2.1 push.
 | Date | Change | Result | PR / SHA |
 |---|---|---|---|
 | 2026-12-22 | Prompt 1.1 Astro scaffold | pushed | 7469403 |
-| 2026-12-22 | Prompt 2.1 layout, header, footer, 404 | approved, committing | pending |
+| 2026-12-22 | Prompt 2.1 layout, header, footer, 404 | pushed | 2e7939b |
 
 ## Open items (in order)
 1. Prompt 2.2 forms
