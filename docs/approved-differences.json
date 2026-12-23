@@ -2209,6 +2209,12 @@
       "old": "Getting a HELOC with bad credit is 100% possible, though it presents unique challenges.",
       "new": "Getting a HELOC with bad credit is sometimes possible, though it presents unique challenges.",
       "summary": "The HELOC article first sentence says getting a HELOC with bad credit is sometimes possible instead of 100% possible."
+    },
+    {
+      "id": "tax-appeals-appraisal-only",
+      "path": "/tax-appeals",
+      "field": "mainText",
+      "summary": "/tax-appeals says GG Appraisals provides the appraisal only. It does not file appeals or represent owners."
     }
   ]
 }
