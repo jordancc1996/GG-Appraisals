@@ -1,7 +1,7 @@
 # Cannibalization guard
 
 Site: https://www.ggappraisals.com
-Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. 42 URLs before `/pre-listing-appraisal`. After publication the sitemap is expected to list 43 URLs.
+Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/date-of-death-appraisal` the live sitemap lists 44 URLs.
 
 ## Synonym groups
 
@@ -51,6 +51,7 @@ Default CBI groups do not apply to this site.
 | https://www.ggappraisals.com/faq/what-information-needed-for-appraisal | information, appraisal |
 | https://www.ggappraisals.com/faq/what-types-of-properties-do-you-appraise | properties, appraise |
 | https://www.ggappraisals.com/market-insights | market, insights |
+| https://www.ggappraisals.com/date-of-death-appraisal | date-of-death, appraisal |
 | https://www.ggappraisals.com/pre-listing-appraisal | pre-listing, appraisal |
 | https://www.ggappraisals.com/privacy | privacy |
 | https://www.ggappraisals.com/request | request |
@@ -66,6 +67,7 @@ Default CBI groups do not apply to this site.
 - `/tax-appeals`: Why Appeal Your Property Tax Assessment?; Our Tax Appeal Process; When Should You Consider a Tax Appeal?
 - `/market-insights`: What Shapes Philadelphia Home Values; What Moves Home Values
 - `/education/how-properties-sold`: How Are Real Estate Properties Sold. H3 Phase 1: Pre-Listing (Seller's Preparation)
+- `/date-of-death-appraisal`: When You Need a Date-of-Death Appraisal; Tax Rules to Know; How a Past Date Works; Date-of-Death Appraisal and a Current-Value Appraisal; How a Date-of-Death Appraisal Works; What to Have Ready; What a Date-of-Death Appraisal Cannot Do; Questions Families Ask
 
 ## Keyword ownership
 
@@ -76,7 +78,7 @@ Default CBI groups do not apply to this site.
 | `/articles/preparing-your-home-for-an-appraisal` | preparing your home for an appraisal | appraisal preparation | pre-listing appraisal |
 | `/tax-appeals` | property tax appeals | tax appeal appraisal | pre-listing appraisal |
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
-| `/date-of-death-appraisal` (pending preview approval) | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
+| `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -96,4 +98,4 @@ Default CBI groups do not apply to this site.
 4. H2 hidden risk: no existing H2 is "date-of-death appraisal". The when-do-you-need article has H3 Estate Planning and Probate. Option D: proceed with minor overlap and link the article to the new page.
 5. Safe slug: `/date-of-death-appraisal`. Specificity token date-of-death. No adjective, year, or stop word. Three words.
 6. Keyword ownership: primary date-of-death appraisal. Secondary: date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal. Forbidden: estate settlement appraisals, home appraisals, when do you need a home appraisal.
-7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. Waiting on preview approval. Do not merge until the owner approves.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.
