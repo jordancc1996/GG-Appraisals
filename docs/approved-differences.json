@@ -2266,6 +2266,20 @@
       "id": "pre-listing-appraisal-page",
       "path": "/pre-listing-appraisal",
       "summary": "New /pre-listing-appraisal page. Footer Pre-Listing Appraisals, the Buying or Selling Your Home card on /appraisals, and one mention in when-do-you-need-a-home-appraisal link to it."
+    },
+    {
+      "id": "pre-listing-preview-follow-up",
+      "path": "/pre-listing-appraisal",
+      "summary": "Unusual home copy says a storefront with apartments above. The request-an-appraisal link no longer runs into the next word."
+    },
+    {
+      "id": "faq-property-types-mixed-use",
+      "path": "/faq/what-types-of-properties-do-you-appraise",
+      "summary": "The property-types FAQ drops exclusively, adds small mixed-use buildings such as a storefront with apartments above, and uses the approved meta description."
+    },
+    {
+      "id": "form-mixed-use-property-type",
+      "summary": "Both appraisal request forms add Mixed-Use (storefront with apartments) just before Other."
     }
   ]
 }

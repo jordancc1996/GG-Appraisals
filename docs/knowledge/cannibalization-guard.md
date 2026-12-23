@@ -1,7 +1,7 @@
 # Cannibalization guard
 
 Site: https://www.ggappraisals.com
-Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. 42 URLs.
+Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. 42 URLs before `/pre-listing-appraisal`. After publication the sitemap is expected to list 43 URLs.
 
 ## Synonym groups
 
@@ -51,6 +51,7 @@ Default CBI groups do not apply to this site.
 | https://www.ggappraisals.com/faq/what-information-needed-for-appraisal | information, appraisal |
 | https://www.ggappraisals.com/faq/what-types-of-properties-do-you-appraise | properties, appraise |
 | https://www.ggappraisals.com/market-insights | market, insights |
+| https://www.ggappraisals.com/pre-listing-appraisal | pre-listing, appraisal |
 | https://www.ggappraisals.com/privacy | privacy |
 | https://www.ggappraisals.com/request | request |
 | https://www.ggappraisals.com/tax-appeals | tax, appeals |
@@ -74,7 +75,7 @@ Default CBI groups do not apply to this site.
 | `/articles/when-do-you-need-a-home-appraisal` | when do you need a home appraisal | home appraisal scenarios | pre-listing appraisal |
 | `/articles/preparing-your-home-for-an-appraisal` | preparing your home for an appraisal | appraisal preparation | pre-listing appraisal |
 | `/tax-appeals` | property tax appeals | tax appeal appraisal | pre-listing appraisal |
-| `/pre-listing-appraisal` (pending preview approval) | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
+| `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -84,4 +85,4 @@ Default CBI groups do not apply to this site.
 4. H2 hidden risk: no existing H2 is "pre-listing appraisal". The when-do-you-need article has H3 Home Sale Preparation. Option D: proceed with minor overlap and link the article to the new page.
 5. Safe slug: `/pre-listing-appraisal`. Specificity token pre-listing. No adjective, year, or stop word. Two words.
 6. Keyword ownership: primary pre-listing appraisal. Secondary: pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value. Forbidden: home appraisals, when do you need a home appraisal, preparing your home for an appraisal.
-7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.
