@@ -11,11 +11,11 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Match the old gg-cred-craft site unless a change is logged in docs/approved-differences.md
 - Canonical host is www, no trailing slash
 - Phone (267) 632-3162
-- Report turnaround is 2-3 days. GG Appraisals is the fastest in our industry market area. Reply-time lines that say 24 hours stay.
+- Report turnaround is 2-3 days. Estate timing is confirmed in the quote. Reply-time lines that say 24 hours stay.
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Prompt 7.1 items 2-9.
+- Prompt 7.1 wording-fixes preview approval. Do not merge to main until the owner approves.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -40,6 +40,7 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
 | 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
 | 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | 300dc25 |
+| 2026-12-23 | Prompt 7.1 topic 1 revision: 2-3 days, estate quote timing, no fastest or rush report claims | in progress on wording-fixes | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages

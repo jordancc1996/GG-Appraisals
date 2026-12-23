@@ -32,7 +32,6 @@ Standard timeframes for Pennsylvania residential appraisals:
 - Scheduling contact: Within 24-48 hours of order
 - Inspection scheduling: 3-5 days from initial contact
 - Report delivery: 2-3 days
-- We are the fastest in our industry market area
 
 ### Step 2: Pre-Inspection Preparation
 
