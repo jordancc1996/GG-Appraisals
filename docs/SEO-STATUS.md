@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: c6350c6.
+Last updated: 2026-12-22. Main: 69d1a0f.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -27,6 +27,7 @@ Last updated: 2026-12-22. Main: c6350c6.
 | 2026-12-22 | Prompt 2.1 layout, header, footer, 404 | pushed | 2e7939b |
 | 2026-12-22 | Prompt 3.1 articles collection, listing, and 8 article pages | pushed | f522b89 |
 | 2026-12-22 | Education listing and 15 education pages | pushed | 803a3c8 |
+| 2026-12-22 | Prompt 2.2 forms and approved parity differences | pushed | 69d1a0f |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -56,7 +57,7 @@ Last updated: 2026-12-22. Main: c6350c6.
 - Expected impact: visitors can request an appraisal from the same pages as the old site; `/request`, `/contact`, and `/tax-appeals` still come later
 - Validation: `npm run build` 28 pages; `npm run check` 0 errors; official parity 25/25 for `/articles`, the 8 articles, `/education`, and the 15 education pages; mocked form tests sent no real Formcarry requests
 - Actual results: not live yet
-- Follow-up: record the commit SHA after push; `/request`, `/contact`, and `/tax-appeals` pages come later
+- Follow-up: `/request`, `/contact`, and `/tax-appeals` pages come later
 
 ## Open items (in order)
 1. Homepage commit approval. Official `/` parity still needs a separate run after the homepage commit.
