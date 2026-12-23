@@ -50,3 +50,4 @@ These differences from the old gg-cred-craft site are approved. `scripts/check-p
 36. `/education/risk-management-101`, `/education/risk-management-example` and `/education/site-visit` are removed. Those URLs permanently redirect to `/education`. Their cards and empty sections are removed from `/education`.
 37. `/tools` keeps its URL. The title is "Appraisal Resources for Pennsylvania Homeowners". The H1 is "Appraisal Resources". The two Coming Soon cards are removed. The other four cards name the page each link opens. Header and footer labels are "Appraisal Resources".
 38. The homepage Sarah M. quote is removed. A "Request an Appraisal" box with one sentence and a button to `/request` sits in its place.
+39. The footer copyright year is the current year at build time, instead of a hardcoded 2025.

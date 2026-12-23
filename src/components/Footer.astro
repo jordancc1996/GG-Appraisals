@@ -10,6 +10,7 @@ const { currentPath } = Astro.props;
 
 const linkClass = "text-primary-foreground/80 hover:text-primary-foreground transition-colors";
 const bottomLinkClass = "text-primary-foreground/60 hover:text-primary-foreground transition-colors";
+const year = new Date().getFullYear();
 ---
 
 <footer class="bg-primary text-primary-foreground">
@@ -129,7 +130,7 @@ const bottomLinkClass = "text-primary-foreground/60 hover:text-primary-foregroun
     <div class="border-t border-primary-foreground/20 mt-12 pt-8">
       <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
         <p class="text-primary-foreground/60 text-sm">
-          © 2025 GG Appraisals. All rights reserved.
+          © {year} GG Appraisals. All rights reserved.
         </p>
         <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-sm">
           <a href="/about" class:list={[bottomLinkClass, currentPath === "/about" && "active"]} aria-current={currentPath === "/about" ? "page" : undefined}>About</a>

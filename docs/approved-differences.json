@@ -2233,6 +2233,10 @@
       "id": "homepage-request-box",
       "path": "/",
       "summary": "The homepage Sarah M. quote is removed. A Request an Appraisal box with one sentence and a button to /request sits in its place."
+    },
+    {
+      "id": "footer-current-year",
+      "summary": "The footer copyright year is the current year at build time, instead of a hardcoded 2025."
     }
   ]
 }
