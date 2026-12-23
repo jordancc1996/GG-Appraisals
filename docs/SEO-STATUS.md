@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved with follow-up copy changes; merge pending checks.
+Last updated: 2026-12-23. Main: b4a41d8.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,7 +16,7 @@ Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved 
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Prompt 7.1 wording-fixes merge to main after the approved preview follow-up changes.
+- Pre-listing appraisal page, waiting on preview approval after the cannibalization check.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -51,6 +51,8 @@ Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved 
 | 2026-12-23 | Prompt 7.1 topic 8: homepage request box replaces Sarah M. quote | checks passed; waiting for preview approval | 1ffee1b |
 | 2026-12-23 | Prompt 7.1 topic 9: footer current year | checks passed; waiting for preview approval | 0fe5326 |
 | 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | checks passed; waiting for preview approval | 5e0f735 |
+| 2026-12-23 | Prompt 7.1 preview follow-up: tools cards, tax guide heading, contact description, push-check wording | merged | c78db92 |
+| 2026-12-23 | Merge wording-fixes to main | live checks passed | b4a41d8 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -189,13 +191,13 @@ Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved 
 - Why: owner approved all Prompt 7.1 answers
 - Expected impact: public copy matches the approved wording, and removed URLs redirect in one step
 - Validation: `npm run build` 43 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 42 URLs; 0 broken internal links; 0 internal links to a redirect; every path redirect goes to a real page in one step; no remaining `24-hour` report claims, `Coming Soon`, `Sarah M` or `representation`; changed meta descriptions are 140 to 160 characters
-- Actual results: owner approved the preview with follow-up changes to `/tools`, `/tax-appeals`, `/contact`, and the AGENTS.md / CLAUDE.md push-check wording.
-- Follow-up: merge to main after build, check and classes pass, then run the live checks.
+- Actual results: merged to main as `b4a41d8`. Live `https://www.ggappraisals.com/sitemap-0.xml` has 42 URLs. `/blogs` returns 308 to `/articles`. `/tax-appeals` does not mention representation.
+- Follow-up: Search Console sitemap and indexing requests.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Merge wording-fixes to main after the approved preview follow-up, then confirm the live sitemap, `/blogs` redirect and `/tax-appeals` copy.
+3. Pre-listing appraisal page on branch `pre-listing-appraisal`. Do not merge until the owner approves the preview.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
