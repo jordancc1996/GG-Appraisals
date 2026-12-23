@@ -1,0 +1,154 @@
+---
+import { getCollection } from "astro:content";
+import Calendar from "@lucide/astro/icons/calendar";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardDescription from "../components/ui/CardDescription.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import Button from "../components/Button.astro";
+import ExternalResources from "../components/ExternalResources.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+
+const articles = (await getCollection("articles")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const description =
+  "Explore articles on property valuations, HELOCs, tax appeals, and the appraisal process. Written by licensed PA appraisers with real-world insights.";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Articles" }];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Articles - GG Appraisals",
+  description:
+    "Educational articles about residential property appraisals, valuations, and real estate insights in Pennsylvania.",
+  url: "https://www.ggappraisals.com/articles",
+  publisher: {
+    "@type": "LocalBusiness",
+    name: "GG Appraisals",
+    telephone: "(267) 632-3162",
+  },
+  },
+];
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+---
+
+<Base
+  title="Home Appraisal Articles & Guides"
+  description={description}
+  path="/articles"
+  ogImage="/og/og-articles.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="relative py-20 bg-gradient-to-br from-background via-background to-primary/5">
+      <div class="container-luxury">
+        <div class="max-w-3xl mx-auto text-center">
+          <h1 class="heading-xl mb-6">Appraisal Articles</h1>
+          <p class="body-lg text-muted-foreground">
+            Educational content about residential property appraisals, valuations, and the appraisal process in Pennsylvania.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-luxury">
+      <div class="container-luxury">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {
+            articles.map((article) => {
+              const cardTitle = article.data.listTitle ?? article.data.title;
+              return (
+                <Card class="card-luxury group hover:shadow-lg transition-all duration-300 overflow-hidden">
+                  <div class="relative h-48 overflow-hidden">
+                    <img
+                      src={article.data.image.src}
+                      alt={cardTitle}
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div class="absolute top-4 left-4">
+                      <span class="inline-block px-3 py-1 text-xs font-semibold text-white bg-primary/90 backdrop-blur-sm uppercase tracking-wider rounded-sm">
+                        {article.data.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <CardHeader>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs text-muted-foreground">{article.data.readTime}</span>
+                    </div>
+                    <CardTitle class="heading-sm group-hover:text-primary transition-colors">
+                      {cardTitle}
+                    </CardTitle>
+                    <CardDescription class="body-base">
+                      {article.data.excerpt}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+                        <Calendar size={16} />
+                        <span>{formatDate(article.data.date)}</span>
+                      </div>
+                      <a href={`/articles/${article.id}`}>
+                        <Button variant="ghost" size="sm" class="group-hover:text-primary">
+                          Read More
+                          <ArrowRight size={16} class="ml-2 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <ExternalResources />
+
+    <RelatedContent
+      title="Explore More Resources"
+      links={[
+        {
+          title: "Education Center",
+          description:
+            "Learn real estate fundamentals, valuation metrics, and investment strategies through our comprehensive guides.",
+          href: "/education",
+        },
+        {
+          title: "Market Insights",
+          description:
+            "Stay informed with the latest real estate market data and trends for Philadelphia and Pennsylvania.",
+          href: "/market-insights",
+        },
+        {
+          title: "Request Appraisal",
+          description:
+            "Ready to get started? Request a professional property appraisal with fast 24-48 hour turnaround.",
+          href: "/request",
+        },
+      ]}
+    />
+  </div>
+</Base>

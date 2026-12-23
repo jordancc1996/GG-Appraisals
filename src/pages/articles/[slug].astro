@@ -1,0 +1,181 @@
+---
+import { getCollection, render } from "astro:content";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Calendar from "@lucide/astro/icons/calendar";
+import Clock from "@lucide/astro/icons/clock";
+import User from "@lucide/astro/icons/user";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Button from "../../components/Button.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
+import { breadcrumbJsonLd, toWwwUrl } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const articles = (await getCollection("articles")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const related = articles.filter((item) => item.id !== article.id).slice(0, 4);
+
+const pagePath = `/articles/${article.id}`;
+const canonicalUrl = toWwwUrl(pagePath);
+const imageUrl = toWwwUrl(article.data.image.src);
+const isoDate = article.data.date.toISOString().slice(0, 10);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Articles", href: "/articles" },
+  { label: article.data.title },
+];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.data.title,
+  author: {
+    "@type": "Organization",
+    name: "GG Appraisals",
+  },
+  datePublished: isoDate,
+  publisher: {
+    "@type": "Organization",
+    name: "GG Appraisals",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.ggappraisals.com/og-image.png",
+    },
+  },
+  description: article.data.description,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": canonicalUrl,
+  },
+  image: imageUrl,
+  },
+];
+---
+
+<Base
+  title={article.data.title}
+  description={article.data.description}
+  path={pagePath}
+  ogImage={article.data.image.src}
+  ogImageAlt={article.data.imageAlt}
+  schema={schema}
+  ogType="article"
+  articlePublishedTime={isoDate}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen bg-luxury-cream">
+    <div class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <div class="mb-8">
+          <Button variant="ghost" href="/market-insights" class="group">
+            <ArrowLeft class="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
+            Back to Market Insights
+          </Button>
+        </div>
+
+        <div class="relative h-96 rounded-sm overflow-hidden mb-8">
+          <img
+            src={article.data.image.src}
+            alt={article.data.imageAlt}
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="mb-8">
+          <h1 class="heading-xl mb-6">{article.data.title}</h1>
+
+          <div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground mb-6">
+            <div class="flex items-center gap-2">
+              <Calendar class="w-4 h-4" />
+              <span>{formatDate(article.data.date)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Clock class="w-4 h-4" />
+              <span>{article.data.readTime}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <User class="w-4 h-4" />
+              <span>{article.data.author}</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="bg-background rounded-sm shadow-elegant">
+          <div class="max-w-[800px] mx-auto px-8 py-12">
+            <div class="article-content">
+              <Content />
+            </div>
+
+            <ShareButtons
+              url={canonicalUrl}
+              title={article.data.title}
+              excerpt={article.data.category}
+            />
+
+            <section class="mt-12 pt-8 border-t border-border">
+              <h3 class="text-xl font-semibold mb-6 text-foreground">Related Articles</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {
+                  related.map((relatedPost) => (
+                    <a
+                      href={`/articles/${relatedPost.id}`}
+                      class="group flex gap-4 p-4 rounded-lg bg-luxury-cream hover:bg-accent/10 transition-colors"
+                    >
+                      <img
+                        src={relatedPost.data.image.src}
+                        alt={relatedPost.data.title}
+                        class="w-20 h-20 object-cover rounded-md flex-shrink-0"
+                      />
+                      <div class="flex flex-col justify-center min-w-0">
+                        <h4 class="font-medium text-sm line-clamp-2 group-hover:text-primary transition-colors">
+                          {relatedPost.data.title}
+                        </h4>
+                        <span class="text-xs text-muted-foreground mt-1">{relatedPost.data.readTime}</span>
+                      </div>
+                    </a>
+                  ))
+                }
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <div class="mt-12 text-center bg-background p-8 rounded-sm shadow-elegant">
+          <h3 class="heading-md mb-4">Need Professional Market Analysis?</h3>
+          <p class="body-elegant mb-6 max-w-2xl mx-auto">
+            Our licensed appraisers provide detailed market analysis and comparative market analysis (CMA)
+            reports tailored to your specific property and investment goals.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="btn-luxury">Contact Our Team</a>
+            <a href="/request" class="btn-luxury-outline">Request Analysis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

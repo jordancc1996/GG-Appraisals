@@ -1,6 +1,6 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
-import { mergeTw, SITE_ORIGIN } from "../lib/site";
+import { breadcrumbJsonLd, mergeTw } from "../lib/site";
 
 interface Crumb {
   label: string;
@@ -9,23 +9,13 @@ interface Crumb {
 
 interface Props {
   items: Crumb[];
+  includeJsonLd?: boolean;
 }
 
-const { items } = Astro.props;
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: items.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.label,
-    ...(item.href && { item: `${SITE_ORIGIN}${item.href}` }),
-  })),
-};
+const { items, includeJsonLd = true } = Astro.props;
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+{includeJsonLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd(items))} />}
 
 <div class="container-luxury py-4">
   <nav aria-label="breadcrumb">

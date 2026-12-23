@@ -1,5 +1,18 @@
 export const SITE_ORIGIN = "https://www.ggappraisals.com";
 
+export function breadcrumbJsonLd(items: Array<{ label: string; href?: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      ...(item.href && { item: `${SITE_ORIGIN}${item.href}` }),
+    })),
+  };
+}
+
 export function toWwwUrl(input: string): string {
   try {
     if (input.startsWith("http://") || input.startsWith("https://")) {

@@ -5,4 +5,4 @@ URLS: never change an existing URL without a 301 redirect and my approval.
 CANONICALS: never build one from Astro.url.pathname. With build.format "file" it ends in .html. Pass the path in explicitly.
 PROCESS: (1) Show evidence first and wait for approval, unless the prompt says I already approved. (2) Run every check before committing. (3) Show real command output, not claims. After a push, show that git rev-parse HEAD matches git rev-parse origin/main. (4) Run one dev server at a time. Stop others and clear node_modules/.vite and .astro first. (5) Update AGENTS.md and CLAUDE.md in the same commit.
 NEW CONTENT: the target keyword goes in the title, meta title, meta description, URL and first sentence. Meta descriptions are 140 to 160 characters.
-CURRENT: Prompt 2.1 is in place. Shared layout, header, footer and 404 exist. `/` is a temporary noindex component test page.
+CURRENT: Prompt 3.1 is in place. The 8 articles, `/articles` and `/articles/[slug]` exist. `/` is a temporary noindex component test page.
