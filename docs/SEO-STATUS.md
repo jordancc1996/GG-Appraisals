@@ -13,7 +13,7 @@ Last updated: 2026-12-23. Main: 882b6bd.
 - Phone (267) 632-3162
 
 ## Waiting on
-- Preview URL for Prompt 6.1 checks.
+- Prompt 6.1 preview checks on https://gg-appraisals-m74b.vercel.app after this commit deploys.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -34,6 +34,7 @@ Last updated: 2026-12-23. Main: 882b6bd.
 | 2026-12-23 | Prompt 5.1 redirects, robots.txt, and sitemap checks | pushed | c990de3 |
 | 2026-12-23 | Prompt 5.2 full test before launch | approved, no site fixes applied | 9296829 |
 | 2026-12-23 | Tax guide link, blog breadcrumbs, untrack docs/reports, launch checklist | checks passed | 882b6bd |
+| 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | pending push |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -125,9 +126,19 @@ Last updated: 2026-12-23. Main: 882b6bd.
 - Actual results: committed after owner approval
 - Follow-up: Prompt 6.1 preview checks after the owner sends the preview URL
 
+## Preview fixes (2026-12-23)
+- Affected pages: `/tax-appeals`, `/`
+- Files: `src/components/TaxAppealGuideForm.astro`, `src/pages/index.astro`, `vercel.json`, `docs/approved-differences.md`, `docs/approved-differences.json`, `AGENTS.md`, `CLAUDE.md`, `docs/SEO-STATUS.md`
+- Change: the tax guide link sits in a plain hidden wrapper so it stays hidden after an error. Homepage hero buttons use `px-8 sm:px-16`. The preview host `gg-appraisals-m74b.vercel.app` sends `X-Robots-Tag: noindex`.
+- Why: owner approved these fixes
+- Expected impact: the guide link shows only after success, hero buttons fit on a narrow phone, and the preview host is not indexed
+- Validation: `npm run build` 52 pages. `npm run check` 0 errors. `npm run classes` 0 conflicts. `npm run parity` 51/51. Mocked tax error hid the guide link. Mocked tax success showed it. Homepage hero text and four buttons fit at 360, 375, 390 and 430. At 640 and 1440 the hero buttons keep `px-16`.
+- Actual results: committed after owner approval
+- Follow-up: Prompt 6.1 preview checks. `/appraisals` CLS on the preview host is measured after deploy and left unchanged.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
-2. Prompt 6.1 preview checks, after the owner sends the preview URL
+2. Prompt 6.1 preview checks on https://gg-appraisals-m74b.vercel.app
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

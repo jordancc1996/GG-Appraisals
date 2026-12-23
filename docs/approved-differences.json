@@ -1810,6 +1810,10 @@
     {
       "id": "blog-breadcrumb-blogs",
       "summary": "On /blog/2 through /blog/6, the breadcrumb label stays Blog. The visible breadcrumb link and the BreadcrumbList JSON-LD item point to /blogs instead of /blog."
+    },
+    {
+      "id": "homepage-hero-button-padding",
+      "summary": "On /, the four hero buttons use px-8 sm:px-16 instead of px-16, so the labels fit on a narrow phone. At 640px and wider the padding stays px-16."
     }
   ]
 }

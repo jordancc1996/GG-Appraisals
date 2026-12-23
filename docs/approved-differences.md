@@ -40,3 +40,4 @@ These differences from the old gg-cred-craft site are approved. `scripts/check-p
 26. On `/tax-appeals`, the guide form includes the screen-reader label "Email address" and the link text "Open the guide".
 27. On `/tax-appeals`, the guide form includes the link `https://phillytaxappeals.com/philadelphia-property-tax-appeal`.
 28. On `/blog/2`, `/blog/3`, `/blog/4`, `/blog/5` and `/blog/6`, the breadcrumb label stays "Blog". The visible breadcrumb link and the BreadcrumbList JSON-LD item now point to `/blogs` instead of `/blog`.
+29. On `/`, the four hero buttons use `px-8 sm:px-16` instead of `px-16`, so the labels fit on a narrow phone. At 640px and wider the padding stays `px-16`.
