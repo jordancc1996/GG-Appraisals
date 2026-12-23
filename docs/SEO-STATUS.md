@@ -39,7 +39,7 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
 | 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
-| 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | pending |
+| 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | 300dc25 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
