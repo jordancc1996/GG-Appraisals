@@ -1,6 +1,6 @@
 ---
 description: Mandatory 7-step SEO cannibalization check before any article or research page is published
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Cannibalization Guard (Always On)

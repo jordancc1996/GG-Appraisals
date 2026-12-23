@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 765b52d.
+Last updated: 2026-12-23. Main: 102aeab.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -13,7 +13,8 @@ Last updated: 2026-12-23. Main: 765b52d.
 - Phone (267) 632-3162
 
 ## Waiting on
-- Prompt 6.1 preview checks on https://gg-appraisals-m74b.vercel.app after this commit deploys.
+- Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
+- Prompt 7.1 wording fixes, about a week after launch.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -36,6 +37,7 @@ Last updated: 2026-12-23. Main: 765b52d.
 | 2026-12-23 | Tax guide link, blog breadcrumbs, untrack docs/reports, launch checklist | checks passed | 882b6bd |
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
+| 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | pending push |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -147,9 +149,20 @@ Last updated: 2026-12-23. Main: 765b52d.
 - Actual results: committed after owner approval
 - Follow-up: Prompt 6.1 preview checks. `/appraisals` CLS is measured after deploy and left unchanged.
 
+## Prompt 6.2 live check (2026-12-23)
+- Affected pages: all 51 public pages on https://www.ggappraisals.com
+- Files: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/astro-migration.mdc`, `.cursor/rules/cannibalization-guard.mdc`, `.cursor/rules/ai-writing-style.mdc`, `docs/SEO-STATUS.md`
+- Change: live checks passed. The migration is marked finished and gg-cred-craft is retired. The migration rule file is deleted. Writing and cannibalization rules are always applied again. `design.mdc` stays off.
+- Why: Prompt 6.2 after the domain move
+- Expected impact: the live Astro site is the public site, and later writing follows the restored rules
+- Validation: 51/51 pages returned 200 with Astro `/_astro/` assets matching the local build. Apex HTTPS and HTTP www reached `https://www.ggappraisals.com`. vercel.json redirects returned 308 to the right destination in one hop. robots.txt and sitemap-index.xml returned 200. The sitemap has 51 URLs. The 51 pages have no noindex. The Ahrefs script returned 200.
+- Actual results: live on https://www.ggappraisals.com
+- Follow-up: Search Console sitemap and indexing requests. Prompt 7.1 after about a week.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
-2. Prompt 6.1 preview checks on https://gg-appraisals-m74b.vercel.app
+2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
+3. Prompt 7.1 wording fixes, about a week after launch
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

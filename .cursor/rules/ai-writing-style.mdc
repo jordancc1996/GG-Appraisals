@@ -1,6 +1,6 @@
 ---
 description: Writing rules for AI-generated content (Wikipedia-style, neutral prose)
-alwaysApply: false
+alwaysApply: true
 ---
 
 # AI Content Writing Rules
