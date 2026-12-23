@@ -31,6 +31,7 @@ Last updated: 2026-12-23. Main: 807a0c5.
 | 2026-12-22 | Homepage and approved Trends removals | pushed | 2db0935 |
 | 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | c6f5deb |
 | 2026-12-23 | Prompt 4.2 other main pages, approved form differences, and form spacing | pushed | 807a0c5 |
+| 2026-12-23 | Prompt 5.1 redirects, robots.txt, and sitemap checks | pushed | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -92,9 +93,19 @@ Last updated: 2026-12-23. Main: 807a0c5.
 - Actual results: committed with the approved form differences and the form spacing fix
 - Follow-up: Prompt 5.1 redirects and sitemap
 
+## Prompt 5.1 redirects and sitemap (2026-12-23)
+- Affected pages: all 51 indexable pages, plus `robots.txt` and `vercel.json`
+- Files: `vercel.json`, `public/robots.txt`
+- Change: added the approved permanent redirects, security headers without `X-Robots-Tag`, and a robots.txt that points to `https://www.ggappraisals.com/sitemap-index.xml`
+- Why: Prompt 5.1 of the Astro migration
+- Expected impact: old URLs reach the current pages, and the sitemap lists the 51 canonical URLs
+- Validation: `vercel.json` parsed; 16 redirects; every destination exists in dist; no redirect source is a built page; sitemap 51 URLs matching canonicals; 51 unique titles and descriptions; JSON-LD parsed with ISO dates and www URLs; `npm run build` 52 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; official parity 51/51
+- Actual results: committed after owner approval
+- Follow-up: Prompt 5.2 full test
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
-2. Prompt 5.1 redirects and sitemap
+2. Prompt 5.2 full test
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

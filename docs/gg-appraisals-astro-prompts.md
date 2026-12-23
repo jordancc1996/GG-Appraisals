@@ -23,7 +23,7 @@ Prompts 2.1 to 3.3 already include your approvals. Cursor builds, shows you the 
 | 5 | 3.3 Education pages | Done |
 | 6 | 4.1 Homepage | Done |
 | 7 | 4.2 Other main pages | Done |
-| 8 | 5.1 Redirects and sitemap | To do |
+| 8 | 5.1 Redirects and sitemap | Done |
 | 9 | 5.2 Full test | To do |
 | 10 | 6.1 Preview | To do |
 | 11 | 6.2 Live check | To do |
