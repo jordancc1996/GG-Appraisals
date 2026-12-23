@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 102aeab.
+Last updated: 2026-12-23. Main: 729c1cc.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -37,7 +37,7 @@ Last updated: 2026-12-23. Main: 102aeab.
 | 2026-12-23 | Tax guide link, blog breadcrumbs, untrack docs/reports, launch checklist | checks passed | 882b6bd |
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
-| 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | pending push |
+| 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
