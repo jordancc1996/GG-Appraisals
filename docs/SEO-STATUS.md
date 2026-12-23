@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: 5e0f735, waiting for preview approval.
+Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: preview approved with follow-up copy changes; merge pending checks.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,7 +16,7 @@ Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: 5e0f735, waiting 
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Prompt 7.1 wording-fixes preview approval. Do not merge to main until the owner approves.
+- Prompt 7.1 wording-fixes merge to main after the approved preview follow-up changes.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -189,13 +189,13 @@ Last updated: 2026-12-23. Main: 6620d7a. Branch wording-fixes: 5e0f735, waiting 
 - Why: owner approved all Prompt 7.1 answers
 - Expected impact: public copy matches the approved wording, and removed URLs redirect in one step
 - Validation: `npm run build` 43 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; sitemap 42 URLs; 0 broken internal links; 0 internal links to a redirect; every path redirect goes to a real page in one step; no remaining `24-hour` report claims, `Coming Soon`, `Sarah M` or `representation`; changed meta descriptions are 140 to 160 characters
-- Actual results: not merged. Waiting for preview approval.
-- Follow-up: owner reviews the Vercel preview. Do not merge to main until the owner approves.
+- Actual results: owner approved the preview with follow-up changes to `/tools`, `/tax-appeals`, `/contact`, and the AGENTS.md / CLAUDE.md push-check wording.
+- Follow-up: merge to main after build, check and classes pass, then run the live checks.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Prompt 7.1 wording-fixes preview approval. Do not merge to main until the owner approves. Branch `wording-fixes`, last SHA after the 10 topic commits: 5e0f735.
+3. Merge wording-fixes to main after the approved preview follow-up, then confirm the live sitemap, `/blogs` redirect and `/tax-appeals` copy.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

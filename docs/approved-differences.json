@@ -2241,6 +2241,26 @@
     {
       "id": "pmi-ask-servicer-first",
       "summary": "On /appraisals and when-do-you-need-a-home-appraisal, PMI copy no longer says lender-approved or promises that our appraisal removes PMI. Homeowners are told to ask their loan servicer first."
+    },
+    {
+      "id": "tools-two-column-cards",
+      "path": "/tools",
+      "summary": "The four /tools cards sit two per row on desktop. The intro and card text use the owner-approved wording."
+    },
+    {
+      "id": "tax-guide-get-your-free-guide",
+      "path": "/tax-appeals",
+      "old": "Download Your Free Guide",
+      "new": "Get Your Free Guide",
+      "summary": "The tax-appeals guide form heading is Get Your Free Guide."
+    },
+    {
+      "id": "contact-description-no-repeated-call",
+      "path": "/contact",
+      "field": "description",
+      "old": "Call (267) 632-3162 or call us to schedule your appraisal. Serving Philadelphia, Montgomery, and Delaware counties with fast turnaround.",
+      "new": "Call (267) 632-3162 to schedule your appraisal. Serving Philadelphia, Montgomery, and Delaware counties. Most reports are completed in 2-3 days.",
+      "summary": "The /contact meta description no longer repeats or call us. It is 144 characters and uses the 2-3 day report time already stated on the page."
     }
   ]
 }
