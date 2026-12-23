@@ -38,4 +38,5 @@ These differences from the old gg-cred-craft site are approved. `scripts/check-p
 24. On `/contact`, the renovation form uses a native project type dropdown. The page text includes the options Fix & Flip, Rental Property Rehab, Primary Residence Renovation, and Other.
 25. On `/request`, the request form uses native property type and appraisal purpose dropdowns. The page text includes those option labels.
 26. On `/tax-appeals`, the guide form includes the screen-reader label "Email address" and the link text "Open the guide".
-27. On `/tax-appeals`, the guide form includes the link `https://philly-tax-appeal-guide.lovable.app/`.
+27. On `/tax-appeals`, the guide form includes the link `https://phillytaxappeals.com/philadelphia-property-tax-appeal`.
+28. On `/blog/2`, `/blog/3`, `/blog/4`, `/blog/5` and `/blog/6`, the breadcrumb label stays "Blog". The visible breadcrumb link and the BreadcrumbList JSON-LD item now point to `/blogs` instead of `/blog`.

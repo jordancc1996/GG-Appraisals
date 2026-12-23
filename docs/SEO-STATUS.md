@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: c990de3.
+Last updated: 2026-12-23. Main: 9296829.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -13,7 +13,7 @@ Last updated: 2026-12-23. Main: c990de3.
 - Phone (267) 632-3162
 
 ## Waiting on
-- none
+- Preview URL for Prompt 6.1 checks.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -32,6 +32,8 @@ Last updated: 2026-12-23. Main: c990de3.
 | 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | c6f5deb |
 | 2026-12-23 | Prompt 4.2 other main pages, approved form differences, and form spacing | pushed | 807a0c5 |
 | 2026-12-23 | Prompt 5.1 redirects, robots.txt, and sitemap checks | pushed | c990de3 |
+| 2026-12-23 | Prompt 5.2 full test before launch | approved, no site fixes applied | 9296829 |
+| 2026-12-23 | Tax guide link, blog breadcrumbs, untrack docs/reports, launch checklist | checks passed | pending push |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -103,9 +105,29 @@ Last updated: 2026-12-23. Main: c990de3.
 - Actual results: committed after owner approval
 - Follow-up: Prompt 5.2 full test
 
+## Prompt 5.2 full test (2026-12-23)
+- Affected pages: all 51 indexable pages, plus 404
+- Files: none changed on the site. Audit only.
+- Change: ran the pre-launch checks and reported results. No fixes applied.
+- Why: Prompt 5.2 of the Astro migration
+- Expected impact: launch blockers are listed before any Vercel preview
+- Validation: clean `npm ci` and build; 52 HTML files; check 0 errors; classes 0 conflicts; parity 51/51. Failures: blog breadcrumbs link to `/blog`; tax guide URL returns 404; some external links block automated checks; accessibility issues match the old site; tracked homepage report files contain personal computer paths
+- Actual results: owner approved the report. No site fixes were applied.
+- Follow-up: remaining can-wait items were left unchanged. Redirects still need a Vercel preview.
+
+## Approved launch fixes (2026-12-23)
+- Affected pages: `/tax-appeals`, `/blog/2`, `/blog/3`, `/blog/4`, `/blog/5`, `/blog/6`
+- Files: `src/components/TaxAppealGuideForm.astro`, `src/pages/blog/[id].astro`, `docs/approved-differences.md`, `docs/approved-differences.json`, `.gitignore`, `docs/launch-checklist.md`, `AGENTS.md`, `CLAUDE.md`, `docs/SEO-STATUS.md`
+- Change: the tax guide link now points to `https://phillytaxappeals.com/philadelphia-property-tax-appeal`. Blog breadcrumbs keep the label Blog and now point to `/blogs`. `docs/reports/` is removed from git and ignored. The launch checklist is written.
+- Why: owner approved these fixes after Prompt 5.2
+- Expected impact: the guide link opens a live page, and blog breadcrumbs no longer point at the `/blog` redirect
+- Validation: new tax URL returned 200. `npm run build` 52 pages. `npm run check` 0 errors. `npm run classes` 0 conflicts. `npm run parity` 51/51. Built HTML has 0 internal links to a redirect. Tracked files have 0 personal computer paths. `docs/reports/` still has 190 local files.
+- Actual results: committed after owner approval
+- Follow-up: Prompt 6.1 preview checks after the owner sends the preview URL
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
-2. Prompt 5.2 full test
+2. Prompt 6.1 preview checks, after the owner sends the preview URL
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

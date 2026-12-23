@@ -846,7 +846,6 @@
         "/tax-appeals",
         "/request",
         "/",
-        "/blog",
         "/blogs",
         "/request",
         "/contact",
@@ -1065,7 +1064,6 @@
         "/tax-appeals",
         "/request",
         "/",
-        "/blog",
         "/blogs",
         "/request",
         "/contact",
@@ -1284,7 +1282,6 @@
         "/tax-appeals",
         "/request",
         "/",
-        "/blog",
         "/blogs",
         "/request",
         "/contact",
@@ -1503,7 +1500,6 @@
         "/tax-appeals",
         "/request",
         "/",
-        "/blog",
         "/blogs",
         "/request",
         "/contact",
@@ -1722,7 +1718,6 @@
         "/tax-appeals",
         "/request",
         "/",
-        "/blog",
         "/blogs",
         "/request",
         "/contact",
@@ -1801,7 +1796,7 @@
         "https://www.realtor.com/realestateandhomes-search/Philadelphia_PA"
       ],
       "new": [
-        "https://philly-tax-appeal-guide.lovable.app/",
+        "https://phillytaxappeals.com/philadelphia-property-tax-appeal",
         "tel:267-632-3162",
         "https://www.inquirer.com/real-estate/",
         "https://www.bizjournals.com/philadelphia/news/real-estate",
@@ -1810,7 +1805,11 @@
         "https://www.nar.realtor/research-and-statistics",
         "https://www.realtor.com/realestateandhomes-search/Philadelphia_PA"
       ],
-      "summary": "On /tax-appeals, the guide form includes the link https://philly-tax-appeal-guide.lovable.app/."
+      "summary": "On /tax-appeals, the guide form includes the link https://phillytaxappeals.com/philadelphia-property-tax-appeal."
+    },
+    {
+      "id": "blog-breadcrumb-blogs",
+      "summary": "On /blog/2 through /blog/6, the breadcrumb label stays Blog. The visible breadcrumb link and the BreadcrumbList JSON-LD item point to /blogs instead of /blog."
     }
   ]
 }
