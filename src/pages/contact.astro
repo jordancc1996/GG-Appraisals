@@ -1,0 +1,270 @@
+---
+import Phone from "@lucide/astro/icons/phone";
+import MapPin from "@lucide/astro/icons/map-pin";
+import MessageCircle from "@lucide/astro/icons/message-circle";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import RenovationFinancingForm from "../components/RenovationFinancingForm.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import contactHeroBg from "../assets/contact-hero-bg.jpg";
+
+const contactMethods = [
+  {
+    icon: "phone",
+    title: "Phone",
+    primary: "(267) 632-3162",
+    secondary: "Call for immediate assistance",
+    description:
+      "Speak directly with our appraisal team for questions about your property valuation needs.",
+  },
+  {
+    icon: "message",
+    title: "Request Form",
+    primary: "Online Appraisal Request",
+    secondary: "Fastest way to get started",
+    description:
+      "Complete our streamlined form to request your property appraisal and receive a quote.",
+  },
+];
+
+const serviceAreas = [
+  {
+    state: "Pennsylvania",
+    counties: ["Philadelphia County", "Montgomery County", "Delaware County"],
+    coverage: "Greater Philadelphia metropolitan area",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Request Appraisal",
+    description:
+      "Ready to get started? Fill out our appraisal request form for a quick quote and fast turnaround.",
+    href: "/request",
+  },
+  {
+    title: "Our Appraisals",
+    description:
+      "Learn about our comprehensive appraisal services including residential, divorce, and estate valuations.",
+    href: "/appraisals",
+  },
+  {
+    title: "Market Insights",
+    description:
+      "Stay informed with the latest real estate market trends and property valuation insights.",
+    href: "/market-insights",
+  },
+];
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Contact" }];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": "https://www.ggappraisals.com/contact#webpage",
+    name: "Contact GG Appraisals - Property Appraisal Services in PA",
+    description: "Contact GG Appraisals for professional property appraisal services in Pennsylvania.",
+    url: "https://www.ggappraisals.com/contact",
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": "https://www.ggappraisals.com/#website",
+      name: "GG Appraisals",
+      url: "https://www.ggappraisals.com",
+    },
+    mainEntity: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      image: "https://www.ggappraisals.com/og-image.png",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Philadelphia County" },
+        { "@type": "AdministrativeArea", name: "Montgomery County" },
+        { "@type": "AdministrativeArea", name: "Delaware County" },
+        { "@type": "AdministrativeArea", name: "Chester County" },
+        { "@type": "AdministrativeArea", name: "Bucks County" },
+      ],
+    },
+  },
+];
+
+const description =
+  "Call (267) 632-3162 or call us to schedule your appraisal. Serving Philadelphia, Montgomery, and Delaware counties with fast turnaround.";
+---
+
+<Base
+  title="Contact Us - Get Your PA Home Appraisal"
+  description={description}
+  path="/contact"
+  ogImage="/og/og-contact.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={contactHeroBg} />
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Contact GG Appraisals</h1>
+          <p class="body-lg text-white/90 mb-8">
+            Ready to get your property appraised? Contact our professional team today.
+            We're here to answer your questions and provide expert guidance on all
+            your appraisal needs.
+          </p>
+          <a href="/request">
+            <Button class="btn-luxury">Request Appraisal Now</Button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          {
+            contactMethods.map((method) => (
+              <Card class="border-0 shadow-elegant text-center">
+                <CardHeader>
+                  {method.icon === "phone" && (
+                    <Phone class="w-12 h-12 text-primary mx-auto mb-4" />
+                  )}
+                  {method.icon === "message" && (
+                    <MessageCircle class="w-12 h-12 text-primary mx-auto mb-4" />
+                  )}
+                  <CardTitle class="heading-md">{method.title}</CardTitle>
+                </CardHeader>
+                <CardContent class="space-y-3">
+                  <p class="text-lg font-semibold">{method.primary}</p>
+                  <p class="text-sm text-muted-foreground">{method.secondary}</p>
+                  <p class="body-elegant">{method.description}</p>
+                  {method.title === "Request Form" && (
+                    <a href="/request">
+                      <Button class="btn-luxury-outline mt-4">Get Started</Button>
+                    </a>
+                  )}
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div class="space-y-8">
+            <Card class="border-0 shadow-elegant">
+              <CardHeader>
+                <CardTitle class="heading-md flex items-center space-x-3">
+                  <MapPin class="w-6 h-6 text-primary" />
+                  <span>Service Areas</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-6">
+                {
+                  serviceAreas.map((area) => (
+                    <div>
+                      <h4 class="font-semibold text-lg mb-2">{area.state}</h4>
+                      <p class="text-muted-foreground mb-2">{area.coverage}</p>
+                      <div class="space-y-1">
+                        {area.counties.map((county) => (
+                          <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-primary rounded-full"></div>
+                            <span class="text-sm">{county}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </CardContent>
+            </Card>
+          </div>
+
+          <div class="space-y-8">
+            <Card class="border-0 shadow-elegant">
+              <CardHeader>
+                <CardTitle class="heading-md">Professional Information</CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-6">
+                <div>
+                  <h4 class="font-semibold mb-2">Licensing & Credentials</h4>
+                  <p class="body-elegant">
+                    Licensed residential appraisers in Pennsylvania.
+                    All appraisals comply with USPAP (Uniform Standards of Professional
+                    Appraisal Practice) guidelines.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold mb-2">Insurance Coverage</h4>
+                  <p class="body-elegant">
+                    Fully insured with comprehensive professional liability and
+                    errors & omissions coverage for your peace of mind.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold mb-2">Professional Associations</h4>
+                  <p class="body-elegant">
+                    Active members of professional appraisal organizations,
+                    maintaining continuing education requirements and industry standards.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card class="border-0 shadow-elegant bg-luxury-cream">
+              <CardHeader>
+                <CardTitle class="heading-md">Common Questions</CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-4">
+                <div>
+                  <h4 class="font-semibold mb-1">How long does an appraisal take?</h4>
+                  <p class="body-elegant text-sm">
+                    Most residential appraisals are completed within 2-3 business days
+                    from the inspection date.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold mb-1">Do you offer rush services?</h4>
+                  <p class="body-elegant text-sm">
+                    Yes, expedited services are available for time-sensitive transactions.
+                    Contact us for rush pricing and availability.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold mb-1">What payment methods do you accept?</h4>
+                  <p class="body-elegant text-sm">
+                    We accept all major credit cards, checks, and electronic transfers.
+                    Payment is due upon delivery of the completed appraisal report.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RenovationFinancingForm />
+
+    <RelatedContent links={relatedLinks} title="Next Steps" />
+  </div>
+</Base>

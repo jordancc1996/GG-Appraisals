@@ -10,6 +10,7 @@ import Button from "../components/Button.astro";
 import RelatedContent from "../components/RelatedContent.astro";
 import InternalLink from "../components/InternalLink.astro";
 import ExternalResources from "../components/ExternalResources.astro";
+import HeroBackground from "../components/HeroBackground.astro";
 import { breadcrumbJsonLd } from "../lib/site";
 import marketInsightsHeroBg from "../assets/market-insights-hero-bg.jpg";
 
@@ -72,10 +73,8 @@ const schema = [
   <Breadcrumb items={crumbs} includeJsonLd={false} />
 
   <div class="min-h-screen">
-    <section
-      class="section-padding relative bg-cover bg-center bg-no-repeat"
-      style={`background-image: url(${marketInsightsHeroBg.src})`}
-    >
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={marketInsightsHeroBg} />
       <div class="absolute inset-0 bg-black/40"></div>
       <div class="container-luxury relative z-10">
         <div class="text-center mb-12">

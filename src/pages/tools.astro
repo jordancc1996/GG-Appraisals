@@ -1,0 +1,150 @@
+---
+import House from "@lucide/astro/icons/house";
+import Calculator from "@lucide/astro/icons/calculator";
+import TrendingUp from "@lucide/astro/icons/trending-up";
+import DollarSign from "@lucide/astro/icons/dollar-sign";
+import ChartColumn from "@lucide/astro/icons/chart-column";
+import FileText from "@lucide/astro/icons/file-text";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardDescription from "../components/ui/CardDescription.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import Button from "../components/Button.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+
+const tools = [
+  {
+    title: "Property Value Estimator",
+    description:
+      "Get an instant estimate of your property's current market value based on comparable sales and market trends.",
+    icon: "house",
+    status: "coming-soon",
+  },
+  {
+    title: "Cap Rate Calculator",
+    description:
+      "Calculate the capitalization rate for investment properties to evaluate potential returns.",
+    icon: "calculator",
+    link: "/education/cap-rate",
+    status: "available",
+  },
+  {
+    title: "Market Trend Analyzer",
+    description:
+      "Analyze real estate market trends in your area with historical data and projections.",
+    icon: "trending",
+    link: "/market-insights",
+    status: "available",
+  },
+  {
+    title: "Appraisal Cost Estimator",
+    description:
+      "Estimate the cost of a professional appraisal based on property type and complexity.",
+    icon: "dollar",
+    status: "coming-soon",
+  },
+  {
+    title: "Tax Appeal ROI Calculator",
+    description:
+      "Calculate the potential savings from a property tax appeal based on your current assessment.",
+    icon: "chart",
+    link: "/tax-appeals",
+    status: "available",
+  },
+  {
+    title: "Appraisal Report Guide",
+    description:
+      "Interactive guide to understanding your appraisal report and what each section means.",
+    icon: "file",
+    link: "/education",
+    status: "available",
+  },
+];
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Tools" }];
+
+const description =
+  "Use free calculators for cap rates, tax appeal ROI, and market trends. Interactive tools to help you understand property values before your appraisal.";
+---
+
+<Base
+  title="Free Appraisal Tools & Calculators"
+  description={description}
+  path="/tools"
+  ogImage="/og/og-tools.jpg"
+  schema={breadcrumbJsonLd(crumbs)}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <section class="relative py-20 bg-gradient-to-b from-primary/5 to-background">
+    <div class="container-luxury text-center">
+      <h1 class="heading-xl mb-6">Appraisal Tools & Calculators</h1>
+      <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+        Free tools to help you understand property values, analyze investments, and make informed real estate decisions.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-luxury">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          tools.map((tool) => (
+            <Card class="group hover:shadow-lg transition-shadow duration-300">
+              <CardHeader>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="p-3 rounded-lg bg-primary/10 text-primary">
+                    {tool.icon === "house" && <House class="h-6 w-6" />}
+                    {tool.icon === "calculator" && <Calculator class="h-6 w-6" />}
+                    {tool.icon === "trending" && <TrendingUp class="h-6 w-6" />}
+                    {tool.icon === "dollar" && <DollarSign class="h-6 w-6" />}
+                    {tool.icon === "chart" && <ChartColumn class="h-6 w-6" />}
+                    {tool.icon === "file" && <FileText class="h-6 w-6" />}
+                  </div>
+                  {tool.status === "coming-soon" && (
+                    <span class="text-xs font-medium px-2 py-1 rounded-full bg-muted text-muted-foreground">
+                      Coming Soon
+                    </span>
+                  )}
+                </div>
+                <CardTitle class="heading-sm">{tool.title}</CardTitle>
+                <CardDescription>{tool.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {tool.status === "available" && tool.link ? (
+                  <a href={tool.link}>
+                    <Button
+                      variant="outline"
+                      class="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                    >
+                      Use Tool
+                    </Button>
+                  </a>
+                ) : (
+                  <Button variant="outline" class="w-full" disabled>
+                    Coming Soon
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-muted/50">
+    <div class="container-luxury text-center">
+      <h2 class="heading-lg mb-4">Need a Professional Appraisal?</h2>
+      <p class="text-muted-foreground mb-8 max-w-xl mx-auto">
+        While our tools provide helpful estimates, nothing replaces a certified appraisal from a licensed professional.
+      </p>
+      <a href="/request">
+        <Button class="btn-luxury">Request an Appraisal</Button>
+      </a>
+    </div>
+  </section>
+</Base>

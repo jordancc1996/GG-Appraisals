@@ -50,20 +50,22 @@ const emailId = `${idPrefix}-email`;
             data-submit-label={submitLabel}
             data-sending-label="Sending..."
           >
-            <input type="hidden" name="form_type" value="Philadelphia Tax Appeal Guide Download" />
-            <input type="hidden" name="page" value="Tax Appeals" />
-            <label class="sr-only" for={emailId}>Email address</label>
-            <input
-              class={inputClass}
-              type="email"
-              placeholder="Enter your email address"
-              name="email"
-              id={emailId}
-              required
-              aria-invalid="false"
-              aria-describedby={`${emailId}-error`}
-            />
-            <p class={errorClass} id={`${emailId}-error`} data-error-for="email" hidden></p>
+            <div>
+              <input type="hidden" name="form_type" value="Philadelphia Tax Appeal Guide Download" />
+              <input type="hidden" name="page" value="Tax Appeals" />
+              <label class="sr-only" for={emailId}>Email address</label>
+              <input
+                class={inputClass}
+                type="email"
+                placeholder="Enter your email address"
+                name="email"
+                id={emailId}
+                required
+                aria-invalid="false"
+                aria-describedby={`${emailId}-error`}
+              />
+              <p class={errorClass} id={`${emailId}-error`} data-error-for="email" hidden></p>
+            </div>
 
             <div class="rounded-md border p-4 text-left" data-form-status aria-live="polite" hidden>
               <p class="text-sm font-semibold" data-form-status-title></p>

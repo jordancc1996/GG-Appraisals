@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: 2abdf8c.
+Last updated: 2026-12-22. Main: c6f5deb.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -29,7 +29,8 @@ Last updated: 2026-12-22. Main: 2abdf8c.
 | 2026-12-22 | Education listing and 15 education pages | pushed | 803a3c8 |
 | 2026-12-22 | Prompt 2.2 forms and approved parity differences | pushed | 69d1a0f |
 | 2026-12-22 | Homepage and approved Trends removals | pushed | 2db0935 |
-| 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | pending |
+| 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | c6f5deb |
+| 2026-12-23 | Prompt 4.2 other main pages, approved form differences, and form spacing | pushed | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -81,10 +82,19 @@ Last updated: 2026-12-22. Main: 2abdf8c.
 - Actual results: footer submit computed size 18px; notes min-height 100px on old and new
 - Follow-up: run `npm run classes` after later page builds
 
+## Prompt 4.2 other main pages (2026-12-22)
+- Affected pages: `/about`, `/appraisals`, `/contact`, `/request`, `/tax-appeals`, `/tools`, `/market-insights`, `/privacy`; hero images on `/education`, `/articles`, the 8 articles, and `/blogs`
+- Files: `src/pages/about.astro`, `src/pages/appraisals.astro`, `src/pages/contact.astro`, `src/pages/request.astro`, `src/pages/tax-appeals.astro`, `src/pages/tools.astro`, `src/pages/market-insights.astro`, `src/pages/privacy.astro`, `src/components/HeroBackground.astro`, `src/assets/about-hero-house.jpg`, `src/assets/contact-hero-bg.jpg`, `src/assets/request-hero-bg.jpg`, `src/pages/education.astro`, `src/pages/blogs.astro`, `src/pages/articles.astro`, `src/pages/articles/[slug].astro`, `src/components/RenovationFinancingForm.astro`, `src/pages/component-test.astro` (deleted), `astro.config.mjs`, `docs/content-review.md`, `docs/approved-differences.md`, `docs/approved-differences.json`
+- Change: copied the eight remaining main pages from the old site, served photo heroes as responsive WebP, pointed the `/tools` Market Trend Analyzer card at `/market-insights`, and deleted `/component-test`
+- Why: Prompt 4.2 of the Astro migration
+- Expected impact: these URLs can be served from the new site with the old copy, plus the approved `/tools` link change
+- Validation: `npm run build` 52 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; official parity 51/51 after the exact approved form differences
+- Actual results: committed with the approved form differences and the form spacing fix
+- Follow-up: Prompt 5.1 redirects and sitemap
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
-2. Prompt 4.2 other main pages
-3. Prompt 5.1 sitemap work
+2. Prompt 5.1 redirects and sitemap
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

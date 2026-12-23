@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+}
+
+const { src } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt=""
+  widths={[390, 768, 1280, 1440, 1920]}
+  sizes="100vw"
+  format="webp"
+  quality={46}
+  priority
+  class="absolute inset-0 h-full w-full object-cover object-center"
+/>

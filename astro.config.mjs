@@ -15,8 +15,6 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap({
-      filter: (page) => !page.includes("/component-test"),
-    }),
+    sitemap(),
   ],
 });

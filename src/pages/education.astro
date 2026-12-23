@@ -11,6 +11,7 @@ import Card from "../components/ui/Card.astro";
 import CardHeader from "../components/ui/CardHeader.astro";
 import CardTitle from "../components/ui/CardTitle.astro";
 import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
 import { breadcrumbJsonLd } from "../lib/site";
 import educationHeroBg from "../assets/services-hero-bg.jpg";
 
@@ -77,10 +78,8 @@ const dueDiligence = [
   <Breadcrumb items={crumbs} includeJsonLd={false} />
 
   <article>
-    <section
-      class="relative py-20 bg-cover bg-center"
-      style={`background-image: url(${educationHeroBg.src})`}
-    >
+    <section class="relative py-20 bg-cover bg-center">
+      <HeroBackground src={educationHeroBg} />
       <div class="absolute inset-0 bg-black/60"></div>
       <div class="container-luxury relative z-10">
         <div class="max-w-3xl">

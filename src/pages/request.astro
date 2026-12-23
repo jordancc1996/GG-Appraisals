@@ -1,0 +1,171 @@
+---
+import Clock from "@lucide/astro/icons/clock";
+import Shield from "@lucide/astro/icons/shield";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import AppraisalRequestForm from "../components/AppraisalRequestForm.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import requestHeroBg from "../assets/request-hero-bg.jpg";
+
+const relatedLinks = [
+  {
+    title: "Our Appraisals",
+    description:
+      "Explore all of our appraisal services including residential, divorce, estate, and pre-listing valuations.",
+    href: "/appraisals",
+  },
+  {
+    title: "Contact Us",
+    description:
+      "Have questions before requesting? Get in touch with our team for personalized assistance.",
+    href: "/contact",
+  },
+  {
+    title: "About Our Process",
+    description:
+      "Learn about our streamlined appraisal process and what to expect from start to finish.",
+    href: "/about",
+  },
+];
+
+const benefits = [
+  {
+    icon: "clock",
+    title: "Fast Turnaround",
+    description: "Most appraisals completed in 2-3 business days",
+  },
+  {
+    icon: "shield",
+    title: "Licensed & Insured",
+    description: "Fully licensed appraisers with comprehensive coverage",
+  },
+  {
+    icon: "check",
+    title: "Accurate Valuations",
+    description: "Thorough analysis using latest market data",
+  },
+];
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Request Appraisal" }];
+
+const description =
+  "Submit your appraisal request online and get a quote within 24 hours. Professional inspections scheduled at your convenience with 2-3 day report delivery.";
+---
+
+<Base
+  title="Request a Home Appraisal - Fast PA Service"
+  description={description}
+  path="/request"
+  ogImage="/og/og-request.jpg"
+  schema={breadcrumbJsonLd(crumbs)}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={requestHeroBg} />
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Request Your Professional Appraisal</h1>
+          <p class="body-lg text-white/90 mb-8">
+            Complete the form below to request your property appraisal. We'll contact you
+            within 24 hours to discuss your needs and schedule the inspection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2">
+            <AppraisalRequestForm
+              idPrefix="request-appraisal"
+              variant="request"
+              sendingLabel="Submitting Request..."
+            />
+          </div>
+
+          <div class="space-y-8">
+            <Card class="border-0 shadow-elegant">
+              <CardHeader>
+                <CardTitle class="heading-md">Why Choose GG Appraisals</CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-6">
+                {
+                  benefits.map((benefit) => (
+                    <div class="flex items-start space-x-4">
+                      {benefit.icon === "clock" && (
+                        <Clock class="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                      )}
+                      {benefit.icon === "shield" && (
+                        <Shield class="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                      )}
+                      {benefit.icon === "check" && (
+                        <CircleCheckBig class="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                      )}
+                      <div>
+                        <h4 class="font-semibold mb-1">{benefit.title}</h4>
+                        <p class="body-elegant text-sm">{benefit.description}</p>
+                      </div>
+                    </div>
+                  ))
+                }
+              </CardContent>
+            </Card>
+
+            <Card class="border-0 shadow-elegant">
+              <CardHeader>
+                <CardTitle class="heading-md">What Happens Next?</CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold">
+                    1
+                  </div>
+                  <span class="text-sm">We review your request within 24 hours</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold">
+                    2
+                  </div>
+                  <span class="text-sm">Schedule property inspection at your convenience</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold">
+                    3
+                  </div>
+                  <span class="text-sm">Receive detailed appraisal report in 2-3 days</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card class="border-0 shadow-elegant bg-luxury-cream">
+              <CardHeader>
+                <CardTitle class="heading-md">Need Help?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="body-elegant mb-4">
+                  Have questions about our services? Contact us directly:
+                </p>
+                <div class="space-y-2 text-sm">
+                  <p><strong>Phone:</strong> (267) 632-3162</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>
