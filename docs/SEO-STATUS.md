@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 807a0c5.
+Last updated: 2026-12-23. Main: c990de3.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -31,7 +31,7 @@ Last updated: 2026-12-23. Main: 807a0c5.
 | 2026-12-22 | Homepage and approved Trends removals | pushed | 2db0935 |
 | 2026-12-22 | Prompt 3.2 FAQs and blog, plus Tailwind class-conflict fixes | pushed | c6f5deb |
 | 2026-12-23 | Prompt 4.2 other main pages, approved form differences, and form spacing | pushed | 807a0c5 |
-| 2026-12-23 | Prompt 5.1 redirects, robots.txt, and sitemap checks | pushed | pending |
+| 2026-12-23 | Prompt 5.1 redirects, robots.txt, and sitemap checks | pushed | c990de3 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
