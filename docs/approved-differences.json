@@ -2201,6 +2201,14 @@
       "path": "/market-insights",
       "field": "mainText",
       "summary": "/market-insights no longer shows unsourced market figures or outlook claims. The title is Philadelphia Home Values Explained. Cards and links that promised market data or statistics now describe home-value commentary."
+    },
+    {
+      "id": "heloc-sometimes-possible",
+      "path": "/articles/getting-heloc-with-bad-credit",
+      "field": "mainText",
+      "old": "Getting a HELOC with bad credit is 100% possible, though it presents unique challenges.",
+      "new": "Getting a HELOC with bad credit is sometimes possible, though it presents unique challenges.",
+      "summary": "The HELOC article first sentence says getting a HELOC with bad credit is sometimes possible instead of 100% possible."
     }
   ]
 }

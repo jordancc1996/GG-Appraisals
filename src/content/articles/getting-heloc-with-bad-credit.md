@@ -12,7 +12,7 @@ imageAlt: "Understanding Home Equity Lines of Credit and Bad Credit"
 order: 7
 ---
 <div class="article-content-heloc">
-<p class="lead-text">Getting a HELOC with bad credit is 100% possible, though it presents unique challenges. This comprehensive guide explains the requirements, strategies, and alternatives for securing a Home Equity Line of Credit even with a low credit score.</p>
+<p class="lead-text">Getting a HELOC with bad credit is sometimes possible, though it presents unique challenges. This comprehensive guide explains the requirements, strategies, and alternatives for securing a Home Equity Line of Credit even with a low credit score.</p>
 
 <h2>Common Reasons for HELOCs</h2>
 <p>Understanding why borrowers pursue HELOCs helps contextualize the importance of this financial tool:</p>
