@@ -140,7 +140,7 @@ Licensed Pennsylvania appraisers provide:
 - **Accuracy:** Thorough analysis of market data and conditions
 - **Documentation:** Detailed reports supporting the valuation
 - **Objectivity:** Unbiased third-party assessment
-- **Fast Turnaround:** 24-hour service available for urgent needs
+- **Fast Turnaround:** Most reports are completed in 2-3 days
 
 ### When NOT to Get an Appraisal
 

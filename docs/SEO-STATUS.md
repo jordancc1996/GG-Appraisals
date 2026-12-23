@@ -11,10 +11,11 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Match the old gg-cred-craft site unless a change is logged in docs/approved-differences.md
 - Canonical host is www, no trailing slash
 - Phone (267) 632-3162
+- Report turnaround is 2-3 days. GG Appraisals is the fastest in our industry market area. Reply-time lines that say 24 hours stay.
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
-- Prompt 7.1 wording fixes, about a week after launch.
+- Prompt 7.1 items 2-9.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -38,6 +39,7 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Guide-link hidden wrapper, homepage hero button padding, preview noindex | checks passed | 53ae245 |
 | 2026-12-23 | Tax-appeals figures 75%+ and $2,000 | checks passed | 765b52d |
 | 2026-12-23 | Prompt 6.2 live check; migration finished; gg-cred-craft retired | live checks passed | 729c1cc |
+| 2026-12-23 | Prompt 7.1 item 1: 2-3 day turnaround and fastest in industry market area | local checks passed; not pushed | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -159,10 +161,20 @@ Last updated: 2026-12-23. Main: 729c1cc.
 - Actual results: live on https://www.ggappraisals.com
 - Follow-up: Search Console sitemap and indexing requests. Prompt 7.1 after about a week.
 
+## Prompt 7.1 item 1 turnaround (2026-12-23)
+- Affected pages: `/`, `/appraisals`, `/request`, `/contact`, `/tax-appeals`, `/blogs`, `/market-insights`, `/articles`, `/articles/the-appraisal-process-what-to-expect`, `/articles/when-do-you-need-a-home-appraisal`, `/faq/how-long-does-residential-appraisal-take`, `/faq/what-information-needed-for-appraisal`, `/faq/difference-between-appraisal-and-inspection`, `/faq/can-i-be-present-during-appraisal`, `/education/choose-market-part-2`, `/education/modeling`, `/education/understanding-real-estate`, `/education/how-properties-sold`
+- Files: those page and content files, `docs/approved-differences.md`, `docs/approved-differences.json`, `AGENTS.md`, `CLAUDE.md`, `docs/SEO-STATUS.md`
+- Change: report turnaround claims now say 2-3 days. Primary turnaround statements say GG Appraisals is the fastest in our industry market area. Reply-time 24-hour lines stay. Scheduling contact within 24-48 hours of order stays. Buyer inspection 24-48 hours before closing stays.
+- Why: owner answer to Prompt 7.1 item 1
+- Expected impact: the site no longer promises a 24-hour or 24-48 hour report
+- Validation: `npm run build` 52 pages; `npm run check` 0 errors; classes 0 conflicts; parity 51/51
+- Actual results: not pushed
+- Follow-up: owner answers for Prompt 7.1 items 2-9. Push after approval.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Prompt 7.1 wording fixes, about a week after launch
+3. Prompt 7.1 items 2-9, waiting on owner answers
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
