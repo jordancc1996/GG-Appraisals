@@ -49,7 +49,8 @@ Last updated: 2026-12-23. Main: 729c1cc.
 | 2026-12-23 | Prompt 7.1 topic 6: 3 thin education pages removed | in progress on wording-fixes | 919dcf1 |
 | 2026-12-23 | Prompt 7.1 topic 7: /tools renamed Appraisal Resources | in progress on wording-fixes | 31e74ca |
 | 2026-12-23 | Prompt 7.1 topic 8: homepage request box replaces Sarah M. quote | in progress on wording-fixes | 1ffee1b |
-| 2026-12-23 | Prompt 7.1 topic 9: footer current year | in progress on wording-fixes | pending |
+| 2026-12-23 | Prompt 7.1 topic 9: footer current year | in progress on wording-fixes | 0fe5326 |
+| 2026-12-23 | Prompt 7.1 topic 10: PMI wording asks servicer first | in progress on wording-fixes | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages

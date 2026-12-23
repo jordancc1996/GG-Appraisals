@@ -2237,6 +2237,10 @@
     {
       "id": "footer-current-year",
       "summary": "The footer copyright year is the current year at build time, instead of a hardcoded 2025."
+    },
+    {
+      "id": "pmi-ask-servicer-first",
+      "summary": "On /appraisals and when-do-you-need-a-home-appraisal, PMI copy no longer says lender-approved or promises that our appraisal removes PMI. Homeowners are told to ask their loan servicer first."
     }
   ]
 }
