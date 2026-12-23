@@ -58,12 +58,11 @@ Property tax appeals in Pennsylvania have specific deadlines and procedures that
 
 #### Divorce Settlements
 
-Dividing marital property requires accurate valuations:
+Dividing marital property requires accurate valuations. A [divorce appraisal](/divorce-appraisal) gives both spouses and their attorneys an independent opinion of value. Families use that figure for:
 
 - Establishes fair market value for asset division
 - Helps determine buyout amounts
 - Provides neutral third-party valuation
-- Accepted by courts and attorneys
 
 #### Estate Planning and Probate
 

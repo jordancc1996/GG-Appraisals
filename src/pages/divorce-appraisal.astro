@@ -1,0 +1,366 @@
+---
+import House from "@lucide/astro/icons/house";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Phone from "@lucide/astro/icons/phone";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import servicesHeroBg from "../assets/services-hero-bg.jpg";
+
+const whenItHelps = [
+  {
+    title: "One spouse keeping the home",
+    text: "When one spouse may keep the home, both sides often need the same written value before they talk about a buyout. The appraisal gives that shared figure.",
+  },
+  {
+    title: "Selling and splitting the proceeds",
+    text: "If the home will be sold, a written value helps both spouses plan around the likely sale price. The report records the home and the sales used.",
+  },
+  {
+    title: "Spouses who disagree on value",
+    text: "Spouses sometimes start with different numbers. A licensed appraisal gives both sides the same facts to review with their attorneys.",
+  },
+  {
+    title: "Mediation",
+    text: "A mediator may ask for one independent value so the conversation starts from a written figure, not from two informal estimates.",
+  },
+  {
+    title: "A home owned before the marriage",
+    text: "A home owned before the marriage can still need a written value. The appraisal records the property. It does not decide how the home is treated.",
+  },
+  {
+    title: "Rental or second properties",
+    text: "A rental or second home can be part of the same discussion. Each property can be appraised on its own, with the same written report for both sides.",
+  },
+];
+
+const processSteps = [
+  {
+    step: 1,
+    title: "Request",
+    text: "Send the property address, the valuation date if one is set, and your contact details, or call (267) 632-3162.",
+  },
+  {
+    step: 2,
+    title: "Inspection",
+    text: "A licensed appraiser visits the home when access is available. Both spouses may arrange access. The appraiser does not take sides.",
+  },
+  {
+    step: 3,
+    title: "Market analysis",
+    text: "The appraiser compares the home with sales from around the valuation date, then adjusts for differences that affect value.",
+  },
+  {
+    step: 4,
+    title: "Report",
+    text: "Both sides receive the written divorce appraisal. Most reports take 2-3 days. A past date may take longer.",
+  },
+];
+
+const readyItems = [
+  "The property address",
+  "The valuation date, if your attorney has named one",
+  "Access to the home",
+  "Contact details for both spouses or their attorneys",
+  "A list of renovations, with dates if you have them",
+  "Any prior appraisal or survey",
+];
+
+const faqs = [
+  {
+    q: "What if my spouse won't allow access?",
+    a: "The appraiser needs access to inspect the home. If access is refused, tell us and speak with your attorney. We do not take sides, and we do not enter a home without permission.",
+  },
+  {
+    q: "Can you appraise the home as of our separation date?",
+    a: "Yes, if that is the date you ask us to use. A past date uses sales and market conditions from around that date. Your attorney decides which date to use. A past date may take longer.",
+  },
+  {
+    q: "Who usually orders a divorce appraisal?",
+    a: "A spouse, both spouses, or an attorney may request one. The report is a written opinion of value for both sides to review.",
+  },
+  {
+    q: "Should we share one appraisal or hire two?",
+    a: "Some spouses share one appraiser. Others each hire their own. The table above compares those two paths. Your attorneys can help you choose.",
+  },
+  {
+    q: "Do I need to be there for the inspection?",
+    a: "Someone needs to provide access. Either spouse may be present. The appraiser inspects the home and does not take sides.",
+  },
+  {
+    q: "How long does the report take?",
+    a: "Most reports take 2-3 days. A past date may take longer.",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Our Appraisals",
+    description: "Residential appraisals for sales, estates, divorce, refinancing, and tax appeals.",
+    href: "/appraisals",
+  },
+  {
+    title: "Request an Appraisal",
+    description: "Send the property details and we will follow up with a quote.",
+    href: "/request",
+  },
+  {
+    title: "When You Need an Appraisal",
+    description: "Common situations that call for a professional home appraisal.",
+    href: "/articles/when-do-you-need-a-home-appraisal",
+  },
+];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Appraisals", href: "/appraisals" },
+  { label: "Divorce Appraisal" },
+];
+
+const description =
+  "Get a divorce appraisal for a Philadelphia area home. A licensed appraiser gives both spouses and their attorneys an independent opinion of value.";
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.ggappraisals.com/divorce-appraisal#service",
+    name: "Divorce Appraisal in Philadelphia",
+    serviceType: "Divorce Appraisal",
+    url: "https://www.ggappraisals.com/divorce-appraisal",
+    description,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Philadelphia County" },
+      { "@type": "AdministrativeArea", name: "Montgomery County" },
+      { "@type": "AdministrativeArea", name: "Delaware County" },
+      { "@type": "AdministrativeArea", name: "Chester County" },
+      { "@type": "AdministrativeArea", name: "Bucks County" },
+    ],
+  },
+];
+---
+
+<Base
+  title="Divorce Appraisal in Philadelphia"
+  description={description}
+  path="/divorce-appraisal"
+  ogImage="/og/og-appraisals.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={servicesHeroBg} />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Divorce Appraisal in Philadelphia</h1>
+          <p class="body-lg text-white/90 mb-8">
+            A divorce appraisal is an independent value for the home.
+            GG Appraisals prepares these reports for spouses, attorneys, and mediators in Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/request">
+              <Button class="btn-luxury">Request an Appraisal</Button>
+            </a>
+            <a href="tel:2676323162" class="inline-flex items-center gap-2 text-white underline decoration-white/50 hover:decoration-white">
+              <Phone class="w-5 h-5" />
+              (267) 632-3162
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">When a Divorce Appraisal Helps</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            Both spouses often need one written value before they decide what to do with the home.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            whenItHelps.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="heading-lg mb-6 text-center">One Appraisal or Two</h2>
+          <p class="body-lg text-muted-foreground mb-8">
+            Some spouses share one appraiser. Others each hire their own. Both paths can produce a written opinion of value.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-background">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="p-4 font-semibold">Question</th>
+                  <th class="p-4 font-semibold">One shared appraisal</th>
+                  <th class="p-4 font-semibold">Each side hires an appraiser</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td class="p-4">Who orders it</td>
+                  <td class="p-4">Both spouses, or one attorney for both sides</td>
+                  <td class="p-4">Each spouse or each attorney</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">The report</td>
+                  <td class="p-4">One written value for both sides to review</td>
+                  <td class="p-4">Two written values, which may differ</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Access</td>
+                  <td class="p-4">One inspection, if access is available</td>
+                  <td class="p-4">Each appraiser needs access</td>
+                </tr>
+                <tr>
+                  <td class="p-4">The appraiser's role</td>
+                  <td class="p-4">Independent. The appraiser does not take sides</td>
+                  <td class="p-4">Each appraiser is independent and does not take sides</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">Choosing the Valuation Date</h2>
+        <p class="body-lg text-muted-foreground mb-6">
+          A divorce appraisal can use today's date, the date of separation, or another date. Your attorney decides which date to use.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+          A current date uses recent sales and the home as it stands now. A past date uses sales and market conditions from around that earlier day.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          Tell us the date when you request the appraisal. If the date is not set yet, we can wait until your attorney names it.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">How a Divorce Appraisal Works</h2>
+          <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
+            The work runs from your request to the written report. Most reports take 2-3 days. A past date may take longer.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {
+            processSteps.map((step) => (
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+                  {step.step}
+                </div>
+                <h3 class="heading-md mb-3">{step.title}</h3>
+                <p class="body-elegant text-sm">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 class="heading-lg mb-6">What to Have Ready</h2>
+            <p class="body-elegant mb-6">
+              These items help the appraiser prepare a written value that both sides can review.
+            </p>
+            <div class="space-y-4">
+              {
+                readyItems.map((item) => (
+                  <div class="flex items-start space-x-3">
+                    <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <span>{item}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <h2 class="heading-lg mb-6">What a Divorce Appraisal Cannot Do</h2>
+            <p class="body-elegant mb-4">
+              A divorce appraisal does not decide who gets the home. It is a written opinion of value.
+            </p>
+            <p class="body-elegant mb-4">
+              It is not legal advice. Questions about the divorce itself belong with your attorney.
+            </p>
+            <p class="body-elegant">
+              The appraiser does not take sides. The same report is for both spouses and their attorneys.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-8 text-center">Questions Spouses Ask</h2>
+        <div class="space-y-8">
+          {
+            faqs.map((item) => (
+              <div>
+                <h3 class="heading-md mb-3">{item.q}</h3>
+                <p class="body-elegant text-muted-foreground">{item.a}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="body-elegant mt-10">
+          GG Appraisals serves Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          We also prepare <InternalLink to="/appraisals">residential appraisals</InternalLink> for sales, estates, refinancing, and tax appeals.
+          When you are ready, <InternalLink to="/request">request an appraisal</InternalLink> or call <a href="tel:2676323162" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">(267) 632-3162</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>

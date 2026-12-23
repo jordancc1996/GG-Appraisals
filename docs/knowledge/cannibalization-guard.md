@@ -5,7 +5,7 @@ Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23
 
 ## Synonym groups
 
-appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | date-of-death ≈ date of death ≈ retrospective | estate ≈ estate-settlement ≈ probate | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
+appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | date-of-death ≈ date of death ≈ retrospective | estate ≈ estate-settlement ≈ probate | divorce ≈ marital ≈ separation | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
 
 Default CBI groups do not apply to this site.
 
@@ -79,6 +79,7 @@ Default CBI groups do not apply to this site.
 | `/tax-appeals` | property tax appeals | tax appeal appraisal | pre-listing appraisal |
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
 | `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
+| `/divorce-appraisal` (pending preview approval) | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -99,3 +100,13 @@ Default CBI groups do not apply to this site.
 5. Safe slug: `/date-of-death-appraisal`. Specificity token date-of-death. No adjective, year, or stop word. Three words.
 6. Keyword ownership: primary date-of-death appraisal. Secondary: date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal. Forbidden: estate settlement appraisals, home appraisals, when do you need a home appraisal.
 7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.
+
+## Check: divorce appraisal (2026-12-23)
+
+1. Topic: Divorce Appraisal in Philadelphia. Audience: spouses and divorce attorneys in the Philadelphia area. Angle: an independent opinion of value that both spouses and their attorneys can review.
+2. Slug collision: no existing slug contains divorce. Closest slugs are `/appraisals` and `/articles/when-do-you-need-a-home-appraisal`.
+3. Overlap scores: `/articles/when-do-you-need-a-home-appraisal` 50; `/appraisals` 48; `/date-of-death-appraisal` 28; `/pre-listing-appraisal` 22. No score over 60.
+4. H2 hidden risk: no existing H2 is "divorce appraisal". The when-do-you-need article has H3 Divorce Settlements. Option D: proceed with minor overlap and link the article to the new page.
+5. Safe slug: `/divorce-appraisal`. Specificity token divorce. No adjective, year, or stop word. Two words.
+6. Keyword ownership: primary divorce appraisal. Secondary: divorce appraisal Philadelphia, marital home appraisal, independent opinion of value. Forbidden: home appraisals, when do you need a home appraisal, date-of-death appraisal.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. Waiting on preview approval. Do not merge until the owner approves.
