@@ -1,10 +1,8 @@
 ---
-import House from "@lucide/astro/icons/house";
-import Calculator from "@lucide/astro/icons/calculator";
 import TrendingUp from "@lucide/astro/icons/trending-up";
-import DollarSign from "@lucide/astro/icons/dollar-sign";
 import ChartColumn from "@lucide/astro/icons/chart-column";
 import FileText from "@lucide/astro/icons/file-text";
+import BookOpen from "@lucide/astro/icons/book-open";
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import Card from "../components/ui/Card.astro";
@@ -15,63 +13,49 @@ import CardContent from "../components/ui/CardContent.astro";
 import Button from "../components/Button.astro";
 import { breadcrumbJsonLd } from "../lib/site";
 
-const tools = [
+const resources = [
   {
-    title: "Property Value Estimator",
+    title: "Cap Rate Guide",
     description:
-      "Get an instant estimate of your property's current market value based on comparable sales and market trends.",
-    icon: "house",
-    status: "coming-soon",
-  },
-  {
-    title: "Cap Rate Calculator",
-    description:
-      "Calculate the capitalization rate for investment properties to evaluate potential returns.",
-    icon: "calculator",
+      "Opens the education page that explains the cap rate formula for investment properties.",
+    icon: "book",
     link: "/education/cap-rate",
-    status: "available",
+    cta: "Open Guide",
   },
   {
-    title: "Market Trend Analyzer",
+    title: "Philadelphia Home Values",
     description:
-      "Analyze real estate market trends in your area with historical data and projections.",
+      "Opens the page that explains what moves Philadelphia home values and how an appraisal measures them.",
     icon: "trending",
     link: "/market-insights",
-    status: "available",
+    cta: "Read More",
   },
   {
-    title: "Appraisal Cost Estimator",
+    title: "Tax Appeal Appraisals",
     description:
-      "Estimate the cost of a professional appraisal based on property type and complexity.",
-    icon: "dollar",
-    status: "coming-soon",
-  },
-  {
-    title: "Tax Appeal ROI Calculator",
-    description:
-      "Calculate the potential savings from a property tax appeal based on your current assessment.",
+      "Opens the page about appraisals that support property tax appeals in Pennsylvania.",
     icon: "chart",
     link: "/tax-appeals",
-    status: "available",
+    cta: "Read More",
   },
   {
-    title: "Appraisal Report Guide",
+    title: "Education Center",
     description:
-      "Interactive guide to understanding your appraisal report and what each section means.",
+      "Opens the education listing of appraisal and valuation guides.",
     icon: "file",
     link: "/education",
-    status: "available",
+    cta: "Open Education",
   },
 ];
 
-const crumbs = [{ label: "Home", href: "/" }, { label: "Tools" }];
+const crumbs = [{ label: "Home", href: "/" }, { label: "Appraisal Resources" }];
 
 const description =
-  "Use free calculators for cap rates, tax appeal ROI, and market trends. Interactive tools to help you understand property values before your appraisal.";
+  "Find GG Appraisals guides to cap rates, property tax appeals, market conditions, and home appraisals in Pennsylvania. Request an appraisal when you need one.";
 ---
 
 <Base
-  title="Free Appraisal Tools & Calculators"
+  title="Appraisal Resources for Pennsylvania Homeowners"
   description={description}
   path="/tools"
   ogImage="/og/og-tools.jpg"
@@ -81,9 +65,9 @@ const description =
 
   <section class="relative py-20 bg-gradient-to-b from-primary/5 to-background">
     <div class="container-luxury text-center">
-      <h1 class="heading-xl mb-6">Appraisal Tools & Calculators</h1>
+      <h1 class="heading-xl mb-6">Appraisal Resources</h1>
       <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
-        Free tools to help you understand property values, analyze investments, and make informed real estate decisions.
+        Appraisal Resources lists GG Appraisals guides to cap rates, property tax appeals, market conditions, and home appraisals in Pennsylvania.
       </p>
     </div>
   </section>
@@ -92,42 +76,29 @@ const description =
     <div class="container-luxury">
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {
-          tools.map((tool) => (
+          resources.map((resource) => (
             <Card class="group hover:shadow-lg transition-shadow duration-300">
               <CardHeader>
                 <div class="flex items-center justify-between mb-2">
                   <div class="p-3 rounded-lg bg-primary/10 text-primary">
-                    {tool.icon === "house" && <House class="h-6 w-6" />}
-                    {tool.icon === "calculator" && <Calculator class="h-6 w-6" />}
-                    {tool.icon === "trending" && <TrendingUp class="h-6 w-6" />}
-                    {tool.icon === "dollar" && <DollarSign class="h-6 w-6" />}
-                    {tool.icon === "chart" && <ChartColumn class="h-6 w-6" />}
-                    {tool.icon === "file" && <FileText class="h-6 w-6" />}
+                    {resource.icon === "book" && <BookOpen class="h-6 w-6" />}
+                    {resource.icon === "trending" && <TrendingUp class="h-6 w-6" />}
+                    {resource.icon === "chart" && <ChartColumn class="h-6 w-6" />}
+                    {resource.icon === "file" && <FileText class="h-6 w-6" />}
                   </div>
-                  {tool.status === "coming-soon" && (
-                    <span class="text-xs font-medium px-2 py-1 rounded-full bg-muted text-muted-foreground">
-                      Coming Soon
-                    </span>
-                  )}
                 </div>
-                <CardTitle class="heading-sm">{tool.title}</CardTitle>
-                <CardDescription>{tool.description}</CardDescription>
+                <CardTitle class="heading-sm">{resource.title}</CardTitle>
+                <CardDescription>{resource.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                {tool.status === "available" && tool.link ? (
-                  <a href={tool.link}>
-                    <Button
-                      variant="outline"
-                      class="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                    >
-                      Use Tool
-                    </Button>
-                  </a>
-                ) : (
-                  <Button variant="outline" class="w-full" disabled>
-                    Coming Soon
+                <a href={resource.link}>
+                  <Button
+                    variant="outline"
+                    class="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                  >
+                    {resource.cta}
                   </Button>
-                )}
+                </a>
               </CardContent>
             </Card>
           ))
@@ -140,7 +111,7 @@ const description =
     <div class="container-luxury text-center">
       <h2 class="heading-lg mb-4">Need a Professional Appraisal?</h2>
       <p class="text-muted-foreground mb-8 max-w-xl mx-auto">
-        While our tools provide helpful estimates, nothing replaces a certified appraisal from a licensed professional.
+        These pages explain appraisal topics. A licensed appraisal is the documented valuation for a specific property.
       </p>
       <a href="/request">
         <Button class="btn-luxury">Request an Appraisal</Button>

@@ -2223,6 +2223,11 @@
     {
       "id": "education-thin-pages-removed",
       "summary": "/education/risk-management-101, /education/risk-management-example and /education/site-visit are removed and permanently redirect to /education."
+    },
+    {
+      "id": "tools-appraisal-resources",
+      "path": "/tools",
+      "summary": "/tools keeps its URL. Title is Appraisal Resources for Pennsylvania Homeowners. Coming Soon cards are removed. Remaining cards describe the pages they open. Header and footer labels are Appraisal Resources."
     }
   ]
 }
