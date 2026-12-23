@@ -11,6 +11,14 @@
     {
       "id": "breadcrumb-real-titles",
       "summary": "Breadcrumbs on article, FAQ and blog pages show the real page title instead of \"Article\", \"FAQ Answer\" or \"Blog Post\"."
+    },
+    {
+      "id": "footer-trends-link-removed",
+      "summary": "The footer \"Trends & Analysis\" link is removed, because the footer already links to Market Insights."
+    },
+    {
+      "id": "share-status-line",
+      "summary": "Share-to-ChatGPT and Share-to-Claude show a status line instead of the old pop-up."
     }
   ]
 }

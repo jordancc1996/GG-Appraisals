@@ -1,0 +1,145 @@
+---
+import Phone from "@lucide/astro/icons/phone";
+import MapPin from "@lucide/astro/icons/map-pin";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const linkClass = "text-primary-foreground/80 hover:text-primary-foreground transition-colors";
+const bottomLinkClass = "text-primary-foreground/60 hover:text-primary-foreground transition-colors";
+---
+
+<footer class="bg-primary text-primary-foreground">
+  <div class="container-luxury section-padding">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="space-y-6">
+        <a
+          href="/"
+          class:list={["inline-block", currentPath === "/" && "active"]}
+          aria-current={currentPath === "/" ? "page" : undefined}
+        >
+          <h3 class="heading-md font-bold hover:text-primary-foreground/80 transition-colors">
+            GG Appraisals
+          </h3>
+        </a>
+        <p class="body-elegant text-primary-foreground/80">
+          Professional residential appraisals in Pennsylvania.
+          Trusted by homeowners, real estate professionals, and investors for
+          fast, accurate property valuations.
+        </p>
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <Phone size={18} class="text-primary-foreground/60" />
+            <a href="tel:267-632-3162" class="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+              (267) 632-3162
+            </a>
+          </div>
+          <div class="flex items-start space-x-3">
+            <MapPin size={18} class="text-primary-foreground/60 mt-1" />
+            <div class="text-primary-foreground/80">
+              <p>Pennsylvania</p>
+              <p class="text-sm">Licensed Appraiser</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <h4 class="text-xl font-semibold">Our Services</h4>
+        <nav class="flex flex-col space-y-3">
+          <a href="/appraisals" class={linkClass}>Residential Appraisals</a>
+          <a href="/appraisals" class={linkClass}>Divorce & Estate Valuations</a>
+          <a href="/appraisals" class={linkClass}>Pre-Listing Appraisals</a>
+          <a href="/tax-appeals" class={linkClass}>Property Tax Appeals</a>
+          <a href="/request" class={linkClass}>Request Appraisal</a>
+        </nav>
+      </div>
+
+      <div class="space-y-6">
+        <h4 class="text-xl font-semibold">Resources</h4>
+        <nav class="flex flex-col space-y-3">
+          <a href="/articles" class={linkClass}>Articles</a>
+          <a href="/education" class={linkClass}>Education Center</a>
+          <a href="/market-insights" class={linkClass}>Market Insights</a>
+          <a href="/blogs" class={linkClass}>Investment Blog</a>
+          <a href="/faq" class={linkClass}>FAQ</a>
+          <a href="/tools" class={linkClass}>Tools & Calculators</a>
+        </nav>
+
+        <div class="pt-2">
+          <h5 class="text-sm font-semibold text-primary-foreground/90">
+            External real estate resources
+          </h5>
+          <div class="mt-3 flex flex-col space-y-3">
+            <a
+              href="https://www.inquirer.com/real-estate/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              Philadelphia Inquirer Real Estate
+            </a>
+            <a
+              href="https://www.bizjournals.com/philadelphia/news/real-estate"
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              Philadelphia Business Journal (Real Estate)
+            </a>
+            <a href="https://www.inman.com/" target="_blank" rel="noopener noreferrer" class={linkClass}>
+              Inman (National Real Estate News)
+            </a>
+            <a href="https://www.housingwire.com/" target="_blank" rel="noopener noreferrer" class={linkClass}>
+              HousingWire
+            </a>
+            <a
+              href="https://www.nar.realtor/research-and-statistics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              National Association of Realtors (Research)
+            </a>
+            <a
+              href="https://www.realtor.com/realestateandhomes-search/Philadelphia_PA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              Realtor.com — Philadelphia Listings
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <h4 class="text-xl font-semibold">Company</h4>
+        <nav class="flex flex-col space-y-3">
+          <a href="/" class:list={[linkClass, currentPath === "/" && "active"]} aria-current={currentPath === "/" ? "page" : undefined}>Home</a>
+          <a href="/about" class:list={[linkClass, currentPath === "/about" && "active"]} aria-current={currentPath === "/about" ? "page" : undefined}>About Us</a>
+          <a href="/contact" class:list={[linkClass, currentPath === "/contact" && "active"]} aria-current={currentPath === "/contact" ? "page" : undefined}>Contact</a>
+          <a href="/privacy" class:list={[linkClass, currentPath === "/privacy" && "active"]} aria-current={currentPath === "/privacy" ? "page" : undefined}>Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="border-t border-primary-foreground/20 mt-12 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <p class="text-primary-foreground/60 text-sm">
+          © 2025 GG Appraisals. All rights reserved.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-sm">
+          <a href="/about" class:list={[bottomLinkClass, currentPath === "/about" && "active"]} aria-current={currentPath === "/about" ? "page" : undefined}>About</a>
+          <a href="/appraisals" class:list={[bottomLinkClass, currentPath === "/appraisals" && "active"]} aria-current={currentPath === "/appraisals" ? "page" : undefined}>Services</a>
+          <a href="/contact" class:list={[bottomLinkClass, currentPath === "/contact" && "active"]} aria-current={currentPath === "/contact" ? "page" : undefined}>Contact</a>
+          <a href="/privacy" class:list={[bottomLinkClass, currentPath === "/privacy" && "active"]} aria-current={currentPath === "/privacy" ? "page" : undefined}>Privacy</a>
+          <span class="text-primary-foreground/60">Licensed & Insured</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

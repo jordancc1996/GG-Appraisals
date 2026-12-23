@@ -1,0 +1,13 @@
+---
+import { mergeTw } from "../../lib/site";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class={mergeTw("rounded-lg border bg-card text-card-foreground shadow-sm", className)}>
+  <slot />
+</div>

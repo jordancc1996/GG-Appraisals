@@ -1,0 +1,239 @@
+---
+import Menu from "@lucide/astro/icons/menu";
+import X from "@lucide/astro/icons/x";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navItems = [
+  { name: "About", path: "/about" },
+  { name: "Appraisals", path: "/appraisals" },
+  { name: "Articles", path: "/articles" },
+  { name: "Market Insights", path: "/market-insights" },
+  { name: "Investment Blog", path: "/blogs" },
+  { name: "Education", path: "/education" },
+  { name: "Tools", path: "/tools" },
+  { name: "Tax Appeals", path: "/tax-appeals" },
+  { name: "Request Appraisal", path: "/request" },
+];
+
+const hasDarkHero = currentPath === "/";
+const showTransparent = hasDarkHero;
+
+function isExactMatch(path: string) {
+  return currentPath === path;
+}
+
+function isParentActive(path: string) {
+  return currentPath === path || currentPath.startsWith(`${path}/`);
+}
+
+const headerClass = showTransparent
+  ? "fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent backdrop-blur-sm"
+  : "fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-sm border-b border-border";
+
+const logoClass = showTransparent
+  ? "text-xl font-bold whitespace-nowrap transition-colors duration-300 text-white drop-shadow-md"
+  : "text-xl font-bold whitespace-nowrap transition-colors duration-300 text-primary";
+
+const menuButtonClass = showTransparent
+  ? "lg:hidden p-2 transition-colors duration-300 text-white drop-shadow-md"
+  : "lg:hidden p-2 transition-colors duration-300 text-foreground";
+
+function desktopLinkClass(path: string) {
+  const active = isParentActive(path);
+  if (showTransparent) {
+    return `text-base font-semibold whitespace-nowrap transition-colors duration-300 hover:opacity-80 px-1 text-white hover:text-white drop-shadow-md ${active ? "text-white" : ""}`;
+  }
+  return `text-base font-semibold whitespace-nowrap transition-colors duration-300 hover:opacity-80 px-1 text-foreground ${active ? "text-primary" : ""}`;
+}
+
+function mobileLinkClass() {
+  return showTransparent
+    ? "text-left px-4 py-2 text-base transition-colors text-white hover:text-white/80"
+    : "text-left px-4 py-2 text-base transition-colors text-foreground hover:text-primary";
+}
+
+const mobilePanelClass = showTransparent
+  ? "lg:hidden py-4 border-t transition-colors duration-300 border-white/20 bg-black/70 backdrop-blur-md"
+  : "lg:hidden py-4 border-t transition-colors duration-300 border-border bg-background";
+---
+
+<header
+  class={headerClass}
+  data-header
+  data-dark-hero={hasDarkHero ? "true" : "false"}
+>
+  <div class="container-luxury">
+    <div class="flex items-center justify-between h-16">
+      <a
+        href="/"
+        class:list={["flex items-center space-x-2 flex-shrink-0", currentPath === "/" && "active"]}
+        aria-current={currentPath === "/" ? "page" : undefined}
+      >
+        <span class={logoClass} data-header-logo>GG Appraisals</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-10" aria-label="Primary">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.path}
+              class={desktopLinkClass(item.path)}
+              data-nav-link
+              data-nav-path={item.path}
+              aria-current={isExactMatch(item.path) ? "page" : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </nav>
+
+      <button
+        class={menuButtonClass}
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-button
+        data-header-menu-button
+      >
+        <span data-menu-icon-open>
+          <Menu size={24} />
+        </span>
+        <span data-menu-icon-close hidden>
+          <X size={24} />
+        </span>
+      </button>
+    </div>
+
+    <div
+      id="mobile-menu"
+      class={mobilePanelClass}
+      data-mobile-menu
+      hidden
+    >
+      <nav class="flex flex-col space-y-3" aria-label="Mobile">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.path}
+              class={mobileLinkClass()}
+              data-mobile-link
+              aria-current={isExactMatch(item.path) ? "page" : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <noscript>
+      <style>
+        [data-mobile-menu][hidden] {
+          display: block !important;
+        }
+      </style>
+    </noscript>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  const menuButton = document.querySelector("[data-menu-button]");
+  const mobileMenu = document.querySelector("[data-mobile-menu]");
+  const openIcon = document.querySelector("[data-menu-icon-open]");
+  const closeIcon = document.querySelector("[data-menu-icon-close]");
+  const logo = document.querySelector("[data-header-logo]");
+  const navLinks = document.querySelectorAll("[data-nav-link]");
+  const mobileLinks = document.querySelectorAll("[data-mobile-link]");
+
+  const transparentHeader =
+    "fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent backdrop-blur-sm";
+  const solidHeader =
+    "fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-sm border-b border-border";
+  const transparentLogo =
+    "text-xl font-bold whitespace-nowrap transition-colors duration-300 text-white drop-shadow-md";
+  const solidLogo =
+    "text-xl font-bold whitespace-nowrap transition-colors duration-300 text-primary";
+  const transparentButton =
+    "lg:hidden p-2 transition-colors duration-300 text-white drop-shadow-md";
+  const solidButton = "lg:hidden p-2 transition-colors duration-300 text-foreground";
+  const transparentPanel =
+    "lg:hidden py-4 border-t transition-colors duration-300 border-white/20 bg-black/70 backdrop-blur-md";
+  const solidPanel =
+    "lg:hidden py-4 border-t transition-colors duration-300 border-border bg-background";
+
+  function isParentActive(path: string, currentPath: string) {
+    return currentPath === path || currentPath.startsWith(`${path}/`);
+  }
+
+  function applyHeaderState(scrolled: boolean) {
+    if (!(header instanceof HTMLElement)) return;
+    const currentPath = window.location.pathname.replace(/\.html$/, "") || "/";
+    const transparent = header.dataset.darkHero === "true" && !scrolled;
+
+    header.className = transparent ? transparentHeader : solidHeader;
+    if (logo instanceof HTMLElement) {
+      logo.className = transparent ? transparentLogo : solidLogo;
+    }
+    if (menuButton instanceof HTMLElement) {
+      menuButton.className = transparent ? transparentButton : solidButton;
+    }
+    if (mobileMenu instanceof HTMLElement) {
+      mobileMenu.className = transparent ? transparentPanel : solidPanel;
+    }
+
+    navLinks.forEach((link) => {
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const path = link.dataset.navPath || "";
+      const active = isParentActive(path, currentPath === "" ? "/" : currentPath);
+      link.className = transparent
+        ? `text-base font-semibold whitespace-nowrap transition-colors duration-300 hover:opacity-80 px-1 text-white hover:text-white drop-shadow-md ${active ? "text-white" : ""}`
+        : `text-base font-semibold whitespace-nowrap transition-colors duration-300 hover:opacity-80 px-1 text-foreground ${active ? "text-primary" : ""}`;
+    });
+
+    mobileLinks.forEach((link) => {
+      if (!(link instanceof HTMLAnchorElement)) return;
+      link.className = transparent
+        ? "text-left px-4 py-2 text-base transition-colors text-white hover:text-white/80"
+        : "text-left px-4 py-2 text-base transition-colors text-foreground hover:text-primary";
+    });
+  }
+
+  function setMenuOpen(open: boolean) {
+    if (!(menuButton instanceof HTMLButtonElement) || !(mobileMenu instanceof HTMLElement)) return;
+    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileMenu.hidden = !open;
+    if (openIcon instanceof HTMLElement) openIcon.hidden = open;
+    if (closeIcon instanceof HTMLElement) closeIcon.hidden = !open;
+  }
+
+  if (header instanceof HTMLElement && header.dataset.darkHero === "true") {
+    applyHeaderState(window.scrollY > 100);
+    window.addEventListener(
+      "scroll",
+      () => {
+        applyHeaderState(window.scrollY > 100);
+      },
+      { passive: true },
+    );
+  }
+
+  menuButton?.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    setMenuOpen(open);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+</script>

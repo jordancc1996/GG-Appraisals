@@ -1,0 +1,65 @@
+---
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { mergeTw, SITE_ORIGIN } from "../lib/site";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.label,
+    ...(item.href && { item: `${SITE_ORIGIN}${item.href}` }),
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<div class="container-luxury py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5">
+      {
+        items.map((item, index) => (
+          <div class="flex items-center">
+            <li class="inline-flex items-center gap-1.5">
+              {index === items.length - 1 ? (
+                <span
+                  role="link"
+                  aria-disabled="true"
+                  aria-current="page"
+                  class={mergeTw("font-normal text-foreground", "text-muted-foreground")}
+                >
+                  {item.label}
+                </span>
+              ) : (
+                <a
+                  href={item.href || "/"}
+                  class="transition-colors hover:text-foreground hover:text-primary transition-colors"
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+            {index < items.length - 1 && (
+              <li role="presentation" aria-hidden="true" class="[&>svg]:size-3.5">
+                <ChevronRight class="h-4 w-4" />
+              </li>
+            )}
+          </div>
+        ))
+      }
+    </ol>
+  </nav>
+</div>

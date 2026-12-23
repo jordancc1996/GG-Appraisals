@@ -1,16 +1,106 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import InternalLink from "../components/InternalLink.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import ExternalResources from "../components/ExternalResources.astro";
+import ShareButtons from "../components/ShareButtons.astro";
+import Button from "../components/Button.astro";
+import Badge from "../components/Badge.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardDescription from "../components/ui/CardDescription.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import CardFooter from "../components/ui/CardFooter.astro";
+
+const description =
+  "Component test page for GG Appraisals. This temporary page shows the shared layout, header, footer, and cards before the real pages are built.";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GG Appraisals</title>
-  </head>
-  <body>
-    <h1 class="heading-xl">GG Appraisals</h1>
-    <a class="btn-luxury" href="/request">Request Appraisal</a>
-  </body>
-</html>
+<Base
+  title="Component Test"
+  description={description}
+  path="/"
+  noindex={true}
+>
+  <section class="relative min-h-screen flex items-center justify-center bg-luxury-charcoal text-white">
+    <div class="container-luxury text-center">
+      <h1 class="heading-xl mb-6">GG Appraisals</h1>
+      <p class="body-lg mb-8">Temporary component test page. The real homepage comes later.</p>
+      <Button class="btn-luxury" href="/request">Request Appraisal</Button>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-luxury space-y-8">
+      <p class="body-elegant">
+        Read more on the <InternalLink to="/about">About</InternalLink> page.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <Badge>Default</Badge>
+        <Badge variant="secondary">Secondary</Badge>
+        <Badge variant="outline">Outline</Badge>
+        <Badge variant="destructive">Destructive</Badge>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <Button>Default</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="link">Link</Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Card title</CardTitle>
+          <CardDescription>Card description text.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p class="body-elegant">Card content for the shared card component.</p>
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline">Card action</Button>
+        </CardFooter>
+      </Card>
+
+      <ShareButtons
+        url="https://www.ggappraisals.com/"
+        title="Component Test"
+        excerpt="Temporary component test page for GG Appraisals."
+      />
+    </div>
+  </section>
+
+  <RelatedContent
+    title="Related Pages"
+    links={[
+      {
+        title: "Our Appraisals",
+        description: "Explore residential appraisal services.",
+        href: "/appraisals",
+      },
+      {
+        title: "Request Appraisal",
+        description: "Get started with a professional property appraisal.",
+        href: "/request",
+      },
+      {
+        title: "Contact Us",
+        description: "Get in touch with licensed appraisers in Pennsylvania.",
+        href: "/contact",
+      },
+    ]}
+  />
+
+  <ExternalResources />
+
+  <Breadcrumb
+    items={[
+      { label: "Home", href: "/" },
+      { label: "Component Test" },
+    ]}
+  />
+</Base>

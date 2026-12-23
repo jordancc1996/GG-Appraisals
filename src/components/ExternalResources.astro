@@ -1,0 +1,50 @@
+---
+import ExternalLink from "@lucide/astro/icons/external-link";
+
+interface Resource {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  title?: string;
+  resources?: Resource[];
+}
+
+const defaultResources: Resource[] = [
+  { title: "Philadelphia Inquirer Real Estate", href: "https://www.inquirer.com/real-estate/" },
+  { title: "Philadelphia Business Journal — Real Estate", href: "https://www.bizjournals.com/philadelphia/news/real-estate" },
+  { title: "Inman (National Real Estate News)", href: "https://www.inman.com/" },
+  { title: "HousingWire", href: "https://www.housingwire.com/" },
+  { title: "NAR Research & Statistics", href: "https://www.nar.realtor/research-and-statistics" },
+  { title: "Realtor.com — Philadelphia", href: "https://www.realtor.com/realestateandhomes-search/Philadelphia_PA" },
+];
+
+const { title = "External Real Estate Resources", resources = defaultResources } = Astro.props;
+---
+
+<section class="bg-background py-10">
+  <div class="container-luxury">
+    <h2 class="text-xl font-semibold mb-4">{title}</h2>
+    <p class="text-muted-foreground mb-6">
+      Authoritative industry publications and data sources for market news, research, and listings.
+    </p>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3">
+      {
+        resources.map((resource) => (
+          <li>
+            <a
+              href={resource.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium"
+            >
+              {resource.title}
+              <ExternalLink class="w-4 h-4 flex-shrink-0" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

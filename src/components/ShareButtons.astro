@@ -1,0 +1,196 @@
+---
+import MessageCircle from "@lucide/astro/icons/message-circle";
+import Share2 from "@lucide/astro/icons/share-2";
+import Check from "@lucide/astro/icons/check";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import Bot from "@lucide/astro/icons/bot";
+
+interface Props {
+  url: string;
+  title: string;
+  excerpt: string;
+}
+
+const { url, title, excerpt } = Astro.props;
+
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const encodedExcerpt = encodeURIComponent(excerpt);
+
+const socialClass =
+  "inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-card border border-border text-foreground transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2";
+---
+
+<div class="mt-12 pt-8 border-t border-border" data-share-buttons data-share-url={url} data-share-title={title} data-share-excerpt={excerpt}>
+  <div class="mb-8">
+    <h3 class="flex items-center gap-2 text-lg font-semibold text-foreground mb-4">
+      <Share2 class="w-5 h-5" />
+      Share this article
+    </h3>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]`}
+        aria-label="Share on Facebook"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook w-5 h-5">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">Facebook</span>
+      </a>
+      <a
+        href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#000000] hover:text-white hover:border-[#000000]`}
+        aria-label="Share on X (Twitter)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter w-5 h-5">
+          <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">X</span>
+      </a>
+      <a
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]`}
+        aria-label="Share on LinkedIn"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin w-5 h-5">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect width="4" height="12" x="2" y="9"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">LinkedIn</span>
+      </a>
+      <a
+        href={`https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#FF4500] hover:text-white hover:border-[#FF4500]`}
+        aria-label="Share on Reddit"
+      >
+        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+          <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"></path>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">Reddit</span>
+      </a>
+      <a
+        href={`https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedExcerpt}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#E60023] hover:text-white hover:border-[#E60023]`}
+        aria-label="Share on Pinterest"
+      >
+        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+          <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">Pinterest</span>
+      </a>
+      <a
+        href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${socialClass} hover:bg-[#25D366] hover:text-white hover:border-[#25D366]`}
+        aria-label="Share on WhatsApp"
+      >
+        <MessageCircle class="w-5 h-5" />
+        <span class="hidden sm:inline text-sm font-medium">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="flex items-center gap-2 text-lg font-semibold text-foreground mb-4">
+      <Sparkles class="w-5 h-5" />
+      Discuss with AI
+    </h3>
+    <div class="flex flex-wrap gap-3">
+      <button
+        type="button"
+        class={`${socialClass} hover:bg-[#10A37F] hover:text-white hover:border-[#10A37F]`}
+        aria-label="Copy prompt for ChatGPT"
+        data-ai-share="chatgpt"
+      >
+        <span data-ai-icon-default>
+          <Bot class="w-5 h-5" />
+        </span>
+        <span data-ai-icon-copied hidden>
+          <Check class="w-5 h-5" />
+        </span>
+        <span class="hidden sm:inline text-sm font-medium" data-ai-label>Share to ChatGPT</span>
+        <span class="sm:hidden text-sm font-medium" data-ai-label-mobile></span>
+      </button>
+
+      <button
+        type="button"
+        class={`${socialClass} hover:bg-[#D97757] hover:text-white hover:border-[#D97757]`}
+        aria-label="Copy prompt for Claude"
+        data-ai-share="claude"
+      >
+        <span data-ai-icon-default>
+          <Sparkles class="w-5 h-5" />
+        </span>
+        <span data-ai-icon-copied hidden>
+          <Check class="w-5 h-5" />
+        </span>
+        <span class="hidden sm:inline text-sm font-medium" data-ai-label>Share to Claude</span>
+        <span class="sm:hidden text-sm font-medium" data-ai-label-mobile></span>
+      </button>
+    </div>
+    <p class="mt-3 text-sm text-muted-foreground">
+      Copy a formatted prompt to discuss this article with AI assistants.
+    </p>
+    <p class="mt-2 text-sm text-muted-foreground" data-share-status aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  const roots = document.querySelectorAll("[data-share-buttons]");
+
+  roots.forEach((root) => {
+    if (!(root instanceof HTMLElement)) return;
+    const url = root.dataset.shareUrl || "";
+    const title = root.dataset.shareTitle || "";
+    const excerpt = root.dataset.shareExcerpt || "";
+    const status = root.querySelector("[data-share-status]");
+
+    root.querySelectorAll("[data-ai-share]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (!(button instanceof HTMLButtonElement)) return;
+        const platform = button.dataset.aiShare === "claude" ? "claude" : "chatgpt";
+        const prompt =
+          platform === "chatgpt"
+            ? `I just read this article and would love your thoughts on it:\n\nTitle: "${title}"\n\nExcerpt: "${excerpt}"\n\nURL: ${url}\n\nCan you summarize the key points and provide your main takeaways?`
+            : `I'd like you to analyze this article I just read:\n\nTitle: "${title}"\n\nExcerpt: "${excerpt}"\n\nURL: ${url}\n\nPlease provide a concise summary and highlight the most important takeaways.`;
+
+        const label = button.querySelector("[data-ai-label]");
+        const mobileLabel = button.querySelector("[data-ai-label-mobile]");
+        const defaultIcon = button.querySelector("[data-ai-icon-default]");
+        const copiedIcon = button.querySelector("[data-ai-icon-copied]");
+        const originalLabel = platform === "chatgpt" ? "Share to ChatGPT" : "Share to Claude";
+
+        try {
+          await navigator.clipboard.writeText(prompt);
+          if (label) label.textContent = "Copied!";
+          if (mobileLabel) mobileLabel.textContent = "✓";
+          if (defaultIcon instanceof HTMLElement) defaultIcon.hidden = true;
+          if (copiedIcon instanceof HTMLElement) copiedIcon.hidden = false;
+          if (status) status.textContent = "Copied!";
+          window.setTimeout(() => {
+            if (label) label.textContent = originalLabel;
+            if (mobileLabel) mobileLabel.textContent = "";
+            if (defaultIcon instanceof HTMLElement) defaultIcon.hidden = false;
+            if (copiedIcon instanceof HTMLElement) copiedIcon.hidden = true;
+            if (status) status.textContent = "";
+          }, 2000);
+        } catch {
+          if (status) status.textContent = "Failed to copy. Please try again.";
+        }
+      });
+    });
+  });
+</script>
