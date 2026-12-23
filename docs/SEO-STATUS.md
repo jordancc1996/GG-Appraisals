@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 30c2d3b. `/pre-listing-appraisal` is live.
+Last updated: 2026-12-23. Main: eccdee5. `/pre-listing-appraisal` is live. Branch `date-of-death-appraisal` has the approved preview follow-up and is ready to merge.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -16,6 +16,7 @@ Last updated: 2026-12-23. Main: 30c2d3b. `/pre-listing-appraisal` is live.
 
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
+- Date-of-death appraisal page is approved. Merge after checks pass.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -54,6 +55,8 @@ Last updated: 2026-12-23. Main: 30c2d3b. `/pre-listing-appraisal` is live.
 | 2026-12-23 | Merge wording-fixes to main | live checks passed | b4a41d8 |
 | 2026-12-23 | Record wording-fixes merge and live-site checks | docs only | 2c8e5da |
 | 2026-12-23 | Pre-listing appraisal page and approved preview follow-up | live checks passed | 30c2d3b |
+| 2026-12-23 | Record the pre-listing appraisal merge and live-site checks | docs only | eccdee5 |
+| 2026-12-23 | Date-of-death appraisal page | local checks pending; waiting for preview approval | pending |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -205,10 +208,21 @@ Last updated: 2026-12-23. Main: 30c2d3b. `/pre-listing-appraisal` is live.
 - Actual results: merged to main as `30c2d3b`. Live `https://www.ggappraisals.com/pre-listing-appraisal` returns 200 with canonical `https://www.ggappraisals.com/pre-listing-appraisal` and robots `index, follow`. Live sitemap has 43 URLs and includes the new page. The property-types FAQ shows the new wording.
 - Follow-up: Search Console sitemap and indexing requests.
 
+## Date-of-death appraisal page (2026-12-23)
+- Affected pages: `/date-of-death-appraisal`, `/appraisals`, `/faq/do-you-provide-estate-settlement-appraisals`, `/articles/when-do-you-need-a-home-appraisal`, and every page footer
+- Files: `src/pages/date-of-death-appraisal.astro`, `src/pages/appraisals.astro`, `src/pages/faq/[slug].astro`, `src/components/Footer.astro`, `src/content/articles/when-do-you-need-a-home-appraisal.md`, `docs/knowledge/cannibalization-guard.md`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: added `/date-of-death-appraisal` after a cannibalization check with outcome B. Footer Divorce & Estate Valuations is split into Divorce Appraisals and Date-of-Death Appraisals. The Estate Planning card, estate settlement FAQ, and estate article section link to the new page. After preview approval: tax copy is a short Tax Rules to Know section, a sixth card covers records for the attorney or accountant, and the timing sentence stays once in the steps and once in the questions.
+- Why: owner asked for a date-of-death appraisal page for executors and heirs in the Philadelphia area, then approved the preview with those follow-up changes
+- Expected impact: executors and heirs can find a dedicated date-of-death appraisal page.
+- Validation: `npm run build` 45 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 44 URLs; canonical `https://www.ggappraisals.com/date-of-death-appraisal`; 0 broken internal links; timing sentence appears twice
+- Actual results: not merged yet
+- Follow-up: merge to main, then live 200, no noindex, and 44 sitemap URLs.
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
+4. Merge the approved date-of-death appraisal page, then request indexing after the sitemap is submitted.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

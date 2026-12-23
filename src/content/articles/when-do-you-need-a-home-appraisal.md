@@ -67,7 +67,7 @@ Dividing marital property requires accurate valuations:
 
 #### Estate Planning and Probate
 
-Settling estates requires professional valuations for:
+Settling estates requires professional valuations. A [date-of-death appraisal](/date-of-death-appraisal) records the home's value on the day the owner died. Executors and heirs use that figure for:
 
 - Establishing value for estate tax purposes
 - Fair distribution among heirs
