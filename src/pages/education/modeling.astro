@@ -1,0 +1,183 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import EducationDetail from "../../components/EducationDetail.astro";
+import InternalLink from "../../components/InternalLink.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+const description =
+  "Understand the sales comparison, cost, and income approaches to valuation. Step-by-step guide with adjustment factors for PA residential properties.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "Modeling" },
+];
+---
+
+<Base
+  title="Property Valuation Methods & Models"
+  description={description}
+  path="/education/modeling"
+  schema={[breadcrumbJsonLd(crumbs)]}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  <EducationDetail title="Property Valuation Methods & Models">
+    <div class="space-y-8">
+      <section>
+        <h2 class="heading-md mb-4">Property Valuation Modeling</h2>
+        <p class="body-text mb-6">
+          Valuation modeling is the systematic process of analyzing property data to determine accurate market value. While professional appraisers use sophisticated methodologies, understanding the basics helps property owners and buyers make informed decisions.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Sales Comparison Model</h3>
+        <p class="body-text mb-4">
+          The most widely used method for residential properties, this model compares your property to recently sold similar homes in the area.
+        </p>
+        <div class="bg-luxury-cream p-6 rounded-lg space-y-4">
+          <h4 class="font-semibold text-lg mb-3">Step-by-Step Process:</h4>
+          <ol class="list-decimal pl-6 space-y-3 body-text">
+            <li><strong>Identify Comparable Sales:</strong> Find 3-5 recently sold properties similar in size, age, condition, and location (ideally within 1 mile and sold within 6 months)</li>
+            <li><strong>Analyze Key Features:</strong> Compare square footage, bedroom/bathroom count, lot size, condition, updates, and special features</li>
+            <li><strong>Make Adjustments:</strong> Add value for features your property has that comps lack; subtract for features comps have that your property doesn't</li>
+            <li><strong>Calculate Adjusted Values:</strong> Apply adjustments to each comparable's sale price</li>
+            <li><strong>Reconcile:</strong> Weight the adjusted values to arrive at a final value estimate</li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Common Adjustment Factors</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Size Adjustments</h4>
+            <p class="body-text mb-2">
+              Calculate dollars per square foot based on comparable sales, then multiply by the square footage difference. In Pennsylvania markets, this typically ranges from $50-$150 per square foot depending on location and quality.
+            </p>
+            <div class="bg-background/50 p-4 rounded border border-border">
+              <p class="font-mono text-sm">
+                Example: If comps average $100/sq ft and your home has 200 sq ft more,<br/>
+                Adjustment = +$20,000
+              </p>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Condition Adjustments</h4>
+            <p class="body-text">
+              Account for differences in overall condition, ranging from poor to excellent. Major renovations, updated systems, or deferred maintenance significantly impact value. Typical adjustments range from 5-20% of property value.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Location Adjustments</h4>
+            <p class="body-text">
+              Even within the same neighborhood, location differences matter. Corner lots, cul-de-sacs, busy streets, scenic views, and proximity to amenities or nuisances all affect value.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Cost Approach Model</h3>
+        <p class="body-text mb-4">
+          This method estimates the cost to rebuild the property from scratch, minus depreciation, plus land value. Particularly useful for newer homes or unique properties with few comparables.
+        </p>
+        <div class="space-y-3">
+          <div class="bg-background/50 p-4 rounded border border-border">
+            <p class="font-semibold mb-2">Formula:</p>
+            <p class="font-mono text-sm">
+              Property Value = (Replacement Cost - Depreciation) + Land Value
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Components:</h4>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li><strong>Replacement Cost:</strong> Current cost to build the structure using modern materials and standards</li>
+              <li><strong>Depreciation:</strong> Loss in value due to physical deterioration, functional obsolescence, and external factors</li>
+              <li><strong>Land Value:</strong> Estimated through comparable land sales in the area</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Income Approach Basics</h3>
+        <p class="body-text mb-4">
+          While primarily used for investment properties, understanding this approach is valuable for evaluating potential rental income.
+        </p>
+        <div class="bg-luxury-cream p-6 rounded-lg">
+          <h4 class="font-semibold text-lg mb-3">Key Concepts:</h4>
+          <div class="space-y-3 body-text">
+            <div>
+              <p class="font-semibold">Gross Rent Multiplier (GRM):</p>
+              <p>Property Value = Gross Annual Rent × GRM</p>
+              <p class="text-sm text-muted-foreground mt-1">GRM is derived from comparable rental properties in the market</p>
+            </div>
+            <div>
+              <p class="font-semibold">Capitalization Rate (Cap Rate):</p>
+              <p>Property Value = Net Operating Income ÷ Cap Rate</p>
+              <p class="text-sm text-muted-foreground mt-1">More sophisticated method accounting for operating expenses</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Advanced Modeling Considerations</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Market Trend Analysis</h4>
+            <p class="body-text">
+              Analyze historical price trends in the area. Are values appreciating, stable, or declining? Factor in seasonal variations and broader economic indicators affecting the Pennsylvania housing market.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Time Adjustments</h4>
+            <p class="body-text">
+              In rapidly changing markets, adjust older comparable sales for market appreciation or depreciation. Pennsylvania markets typically see 3-5% annual appreciation in stable periods.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Quality of Construction</h4>
+            <p class="body-text">
+              Consider building materials, craftsmanship, and architectural style. Custom homes and high-quality construction command premium values over standard construction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Common Modeling Pitfalls to Avoid</h3>
+        <div class="space-y-3 body-text">
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Using Inappropriate Comparables:</strong> Ensure comps are truly similar in location, size, and features</li>
+            <li><strong>Overadjusting:</strong> Excessive adjustments may indicate the comparable isn't appropriate</li>
+            <li><strong>Ignoring Market Conditions:</strong> Current market dynamics must be factored into the analysis</li>
+            <li><strong>Relying on Outdated Data:</strong> Use the most recent sales available, preferably within 6 months</li>
+            <li><strong>Overlooking External Factors:</strong> Zoning changes, new development, or economic shifts can impact values</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">When to Rely on Professional Modeling</h3>
+        <p class="body-text mb-4">
+          While basic modeling helps understand property values, professional appraisals are essential for:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 body-text">
+          <li>Mortgage lending and refinancing decisions</li>
+          <li>Legal proceedings such as divorce or estate settlements</li>
+          <li>Tax appeals and assessment challenges</li>
+          <li>Properties with unique characteristics or limited comparables</li>
+          <li>Situations requiring unbiased, third-party validation</li>
+        </ul>
+        <div class="bg-primary/10 p-4 rounded-lg mt-4">
+          <p class="body-text">
+            <strong>Professional Advantage:</strong> Licensed appraisers have access to comprehensive databases, specialized training, and experience that ensure <InternalLink to="/">accurate valuations</InternalLink> meeting industry standards. For professional residential property valuations with 24-hour turnaround, contact our certified team.
+          </p>
+        </div>
+      </section>
+    </div>
+  </EducationDetail>
+</Base>

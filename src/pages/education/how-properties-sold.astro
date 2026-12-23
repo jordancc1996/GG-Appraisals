@@ -1,0 +1,301 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import EducationDetail from "../../components/EducationDetail.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+const description =
+  "Follow the complete PA home sale process from listing to closing. Covers pricing, offers, inspections, appraisals, and what to expect at settlement.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "How Properties Sold" },
+];
+---
+
+<Base
+  title="Home Sale Process - PA Buyer & Seller Guide"
+  description={description}
+  path="/education/how-properties-sold"
+  schema={[breadcrumbJsonLd(crumbs)]}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  <EducationDetail title="Home Sale Process - PA Buyer & Seller Guide">
+    <div class="space-y-8">
+      <section>
+        <h2 class="heading-md mb-4">How Are Real Estate Properties Sold</h2>
+        <p class="body-text mb-6">
+          Understanding the property sale process is essential whether you're buying or selling. This comprehensive guide walks through every stage of a typical residential real estate transaction in Pennsylvania.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Complete Sales Process Timeline</h3>
+        <div class="space-y-4">
+          <div class="bg-luxury-cream p-4 rounded-lg">
+            <h4 class="font-semibold mb-2">Typical Timeline: 30-60 Days</h4>
+            <p class="body-text text-sm">
+              From listing to closing, most Pennsylvania residential transactions complete within 4-8 weeks, though this varies based on financing, inspections, and negotiations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 1: Pre-Listing (Seller's Preparation)</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">1. Property Preparation</h4>
+            <p class="body-text mb-3">
+              Sellers typically invest time and money to maximize appeal and value:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li>Repairs and maintenance (fixing obvious defects)</li>
+              <li>Cosmetic improvements (fresh paint, landscaping)</li>
+              <li>Deep cleaning and decluttering</li>
+              <li>Home staging to showcase the property's potential</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">2. Pricing Strategy</h4>
+            <p class="body-text mb-3">
+              Critical step involving:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li>Comparative Market Analysis (CMA) by real estate agent</li>
+              <li>Review of recent comparable sales</li>
+              <li>Assessment of current market conditions</li>
+              <li>Strategic pricing to attract buyers while maximizing value</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">3. Hiring Professionals</h4>
+            <p class="body-text mb-3">
+              Most sellers engage:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li><strong>Real Estate Agent:</strong> Markets property, handles negotiations (typical commission: 5-6% split between buyer and seller agents)</li>
+              <li><strong>Attorney:</strong> Required in Pennsylvania for preparing documents and handling closing</li>
+              <li><strong>Photographer:</strong> Professional photos crucial for online listings</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 2: Active Marketing Period</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Listing Goes Live</h4>
+            <p class="body-text mb-3">
+              Property is marketed through multiple channels:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li>Multiple Listing Service (MLS) - accessible to all agents</li>
+              <li>Online portals (Zillow, Realtor.com, Redfin)</li>
+              <li>Agent's website and social media</li>
+              <li>Virtual tours and video walkthroughs</li>
+              <li>Open houses and private showings</li>
+            </ul>
+          </div>
+          <div class="bg-luxury-cream p-4 rounded-lg">
+            <h4 class="font-semibold mb-2">Showing Protocol</h4>
+            <p class="body-text text-sm">
+              Potential buyers schedule viewings through their agents. Sellers typically vacate during showings to allow buyers to envision themselves in the space. Smart lockboxes enable secure access.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 3: Offer and Negotiation</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">The Purchase Offer</h4>
+            <p class="body-text mb-3">
+              When interested, buyers submit a written offer including:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 body-text">
+              <li><strong>Purchase Price:</strong> Amount offered for the property</li>
+              <li><strong>Earnest Money Deposit:</strong> Good faith deposit (typically 1-3% of price)</li>
+              <li><strong>Contingencies:</strong> Conditions that must be met (financing, inspection, appraisal)</li>
+              <li><strong>Closing Date:</strong> Proposed settlement date</li>
+              <li><strong>Inclusions/Exclusions:</strong> What stays or goes with the property</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Negotiation Dance</h4>
+            <p class="body-text mb-3">
+              Sellers have three options upon receiving an offer:
+            </p>
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded border border-green-200 dark:border-green-800">
+                <p class="font-semibold text-sm text-green-900 dark:text-green-100 mb-1">Accept</p>
+                <p class="text-xs body-text">Agree to all terms as presented</p>
+              </div>
+              <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded border border-blue-200 dark:border-blue-800">
+                <p class="font-semibold text-sm text-blue-900 dark:text-blue-100 mb-1">Counter</p>
+                <p class="text-xs body-text">Propose modified terms (price, closing date, etc.)</p>
+              </div>
+              <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded border border-red-200 dark:border-red-800">
+                <p class="font-semibold text-sm text-red-900 dark:text-red-100 mb-1">Reject</p>
+                <p class="text-xs body-text">Decline the offer entirely</p>
+              </div>
+            </div>
+            <p class="body-text mt-3 text-sm">
+              Multiple rounds of counter-offers are common until both parties reach agreement.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 4: Under Contract (Due Diligence Period)</h3>
+        <p class="body-text mb-4">
+          Once an offer is accepted, the property goes "under contract" and several critical steps occur:
+        </p>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">1. Home Inspection (Days 7-14)</h4>
+            <p class="body-text mb-2">
+              Buyer hires professional inspector to examine:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 body-text text-sm">
+              <li>Structural integrity and foundation</li>
+              <li>Roof, HVAC, plumbing, electrical systems</li>
+              <li>Signs of water damage, mold, or pest infestation</li>
+              <li>Safety hazards and code violations</li>
+            </ul>
+            <p class="body-text mt-2 text-sm">
+              Findings may lead to renegotiation, repair requests, or buyer termination of contract if issues are severe.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">2. Appraisal (Days 14-21)</h4>
+            <p class="body-text">
+              Lender orders professional appraisal to confirm property value supports loan amount. If appraisal comes in below contract price, parties must renegotiate or buyer must bring additional cash.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">3. Financing Process</h4>
+            <p class="body-text mb-2">
+              Buyer's lender processes mortgage application:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 body-text text-sm">
+              <li>Income and employment verification</li>
+              <li>Credit check and debt analysis</li>
+              <li>Asset verification (down payment, closing costs)</li>
+              <li>Property title search and insurance</li>
+              <li>Final underwriting approval</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">4. Additional Inspections</h4>
+            <p class="body-text text-sm">
+              Depending on property age and condition, additional specialized inspections may be needed: termite, radon, septic, well water, or structural engineering evaluations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 5: Final Preparation for Closing</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Final Walk-Through</h4>
+            <p class="body-text">
+              24-48 hours before closing, buyer conducts final property inspection to verify condition hasn't changed and agreed-upon repairs were completed.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Closing Disclosure Review</h4>
+            <p class="body-text">
+              Both parties receive final closing documents at least 3 days before settlement, detailing all financial transactions and costs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Phase 6: Settlement (Closing Day)</h3>
+        <p class="body-text mb-4">
+          In Pennsylvania, closings typically occur at the title company or attorney's office. The process involves:
+        </p>
+        <div class="bg-luxury-cream p-6 rounded-lg space-y-4">
+          <div>
+            <h4 class="font-semibold mb-2">Document Signing</h4>
+            <p class="body-text text-sm">
+              Buyer and seller sign numerous documents including deed, mortgage documents, closing statement, and transfer tax declarations.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-2">Funds Transfer</h4>
+            <p class="body-text text-sm">
+              Buyer provides remaining down payment and closing costs. Lender wires loan funds. Title company disburses payments to seller, agents, attorneys, and any lienholders.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-2">Keys and Possession</h4>
+            <p class="body-text text-sm">
+              After all documents are signed and funds cleared, seller provides keys and property possession transfers to buyer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Pennsylvania-Specific Considerations</h3>
+        <div class="space-y-3">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Attorney Involvement</h4>
+            <p class="body-text">
+              Pennsylvania is an attorney state—legal representation is customary (though not required) for both buyers and sellers during closings.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Transfer Taxes</h4>
+            <p class="body-text">
+              Pennsylvania imposes state (1%) and often local transfer taxes. In many areas, total transfer taxes reach 2-3% of sale price, typically split between buyer and seller.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Disclosure Requirements</h4>
+            <p class="body-text">
+              Sellers must complete a Property Disclosure Statement revealing known material defects, with specific requirements varying by municipality.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Common Deal Obstacles</h3>
+        <div class="space-y-3">
+          <ul class="list-disc pl-6 space-y-2 body-text">
+            <li><strong>Low Appraisal:</strong> Property doesn't appraise for contract price, requiring renegotiation</li>
+            <li><strong>Financing Denial:</strong> Buyer's mortgage application is rejected</li>
+            <li><strong>Major Inspection Issues:</strong> Significant defects discovered that parties can't agree how to resolve</li>
+            <li><strong>Title Problems:</strong> Issues with property ownership, liens, or encumbrances</li>
+            <li><strong>Buyer Remorse:</strong> Buyer attempts to back out without valid contractual reason</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Role of the Appraisal in the Sale</h3>
+        <p class="body-text mb-4">
+          The professional appraisal is a critical checkpoint in nearly every financed sale:
+        </p>
+        <div class="bg-primary/10 p-4 rounded-lg">
+          <ul class="list-disc pl-6 space-y-2 body-text text-sm">
+            <li>Lenders require appraisals to ensure property value supports loan amount</li>
+            <li>Appraisers are independent third parties, not advocates for buyer or seller</li>
+            <li>Low appraisals can derail deals unless parties renegotiate price or buyer adds cash</li>
+            <li>Appraisals provide objective market value validation, protecting all parties</li>
+            <li>Fast turnaround appraisals (24-48 hours) help keep sales on track</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </EducationDetail>
+</Base>

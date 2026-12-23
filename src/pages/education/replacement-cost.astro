@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import EducationSimple from "../../components/EducationSimple.astro";
+import InternalLink from "../../components/InternalLink.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+const description =
+  "Calculate home replacement costs for insurance coverage. PA construction costs range $120-$400/sq ft depending on quality. Ensure adequate coverage.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "Replacement Cost" },
+];
+---
+
+<Base
+  title="Replacement Cost - Insurance & Valuation Guide"
+  description={description}
+  path="/education/replacement-cost"
+  ogImage="/og/og-replacement-cost.jpg"
+  schema={[breadcrumbJsonLd(crumbs)]}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  <EducationSimple heading="Replacement Cost Analysis">
+    <p>Replacement cost represents the expense to construct a building of equivalent utility using modern materials and construction standards. This metric is crucial for insurance coverage and certain valuation approaches.</p>
+
+    <h2 class="heading-md mt-8 mb-4">Understanding Replacement Cost</h2>
+    <p>Unlike market value, replacement cost focuses solely on the physical structure, excluding land value and considering current construction costs rather than historical prices.</p>
+
+    <h3 class="heading-sm mt-6 mb-3">Cost Approach Formula</h3>
+    <div class="bg-luxury-cream p-6 rounded-lg my-6">
+      <p class="font-mono">Property Value = (Replacement Cost - Depreciation) + Land Value</p>
+    </div>
+
+    <h3 class="heading-sm mt-6 mb-3">Key Factors Affecting Replacement Cost</h3>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><strong>Square Footage:</strong> Larger homes cost more to replace</li>
+      <li><strong>Construction Quality:</strong> Premium materials and craftsmanship increase costs</li>
+      <li><strong>Architectural Complexity:</strong> Custom designs, multiple stories, and intricate details add expense</li>
+      <li><strong>Local Building Costs:</strong> Labor and material costs vary by Pennsylvania region</li>
+      <li><strong>Special Features:</strong> Custom millwork, high-end appliances, and unique amenities increase replacement cost</li>
+    </ul>
+
+    <h3 class="heading-sm mt-6 mb-3">Pennsylvania Construction Costs</h3>
+    <p>Average replacement costs in Pennsylvania typically range from $120-$200 per square foot for standard construction, with luxury homes reaching $250-$400+ per square foot.</p>
+
+    <h3 class="heading-sm mt-6 mb-3">Insurance Implications</h3>
+    <p>Homeowners insurance should cover the full replacement cost to ensure adequate protection. Market value and replacement cost often differ significantly, so separate calculations are essential. For <InternalLink to="/">accurate valuations</InternalLink> of both market value and replacement cost, professional appraisals provide the comprehensive analysis you need.</p>
+  </EducationSimple>
+</Base>

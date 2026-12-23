@@ -1,0 +1,18 @@
+---
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<article>
+  <section class="section-padding">
+    <div class="container-luxury max-w-4xl">
+      <h1 class="heading-hero mb-8">{heading}</h1>
+      <div class="space-y-6 body-text">
+        <slot />
+      </div>
+    </div>
+  </section>
+</article>

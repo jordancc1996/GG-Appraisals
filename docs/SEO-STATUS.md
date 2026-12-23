@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-22. Main: f522b89.
+Last updated: 2026-12-22. Main: bb5aa52.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -28,9 +28,10 @@ Last updated: 2026-12-22. Main: f522b89.
 | 2026-12-22 | Prompt 3.1 articles collection, listing, and 8 article pages | pushed | f522b89 |
 
 ## Open items (in order)
-1. Prompt 2.2 forms
-2. Create staging branch when the first Tier 3 stage is needed
-3. Sitemap currently lists the noindex test homepage; fix in Prompt 5.1
+1. Education pages are built on main and waiting for owner approval to commit and push. Last committed SHA is bb5aa52. Official parity still fails on the missing appraisal request form (Prompt 2.2) and the always-present mobile nav links (Prompt 2.1).
+2. Prompt 2.2 forms
+3. Create staging branch when the first Tier 3 stage is needed
+4. Sitemap currently lists the noindex test homepage; fix in Prompt 5.1
 
 ## Known exceptions
 - Temporary noindex component test page is at `/` until the real homepage is built

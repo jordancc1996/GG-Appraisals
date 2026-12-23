@@ -1,0 +1,27 @@
+---
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<article>
+  <section class="section-padding">
+    <div class="container-luxury max-w-4xl">
+      <a
+        href="/education"
+        class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-6 font-medium"
+      >
+        <ArrowLeft class="w-4 h-4" />
+        Return to Education
+      </a>
+      <h1 class="heading-hero mb-8">{title}</h1>
+      <div class="space-y-6 body-text">
+        <slot />
+      </div>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,299 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import EducationDetail from "../../components/EducationDetail.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+const description =
+  "Learn substitution, supply and demand, contribution, and other core principles that appraisers use to determine accurate property values in PA.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "Learning Principles" },
+];
+---
+
+<Base
+  title="Core Appraisal Principles Explained"
+  description={description}
+  path="/education/learning-principles"
+  schema={[breadcrumbJsonLd(crumbs)]}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  <EducationDetail title="Core Appraisal Principles Explained">
+    <div class="space-y-8">
+      <section>
+        <h2 class="heading-md mb-4">Learning the Principles of Real Estate Appraisal</h2>
+        <p class="body-text mb-6">
+          Real estate appraisal is built on fundamental economic and valuation principles that have stood the test of time. Understanding these core concepts provides the foundation for accurately assessing property value.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Substitution</h3>
+        <div class="bg-luxury-cream p-6 rounded-lg mb-4">
+          <p class="font-semibold mb-2">Core Concept:</p>
+          <p class="body-text">
+            A rational buyer will pay no more for a property than the cost of acquiring an equally desirable substitute property with similar utility and characteristics.
+          </p>
+        </div>
+        <p class="body-text mb-3">
+          This is the foundational principle underlying the Sales Comparison Approach—the most common valuation method for residential properties.
+        </p>
+        <div class="space-y-3">
+          <div>
+            <h4 class="font-semibold mb-1">Practical Application:</h4>
+            <p class="body-text text-sm">
+              If similar 3-bedroom homes in a neighborhood sell for $300,000, a buyer won't rationally pay $350,000 for a comparable property when they could buy the alternative. This principle keeps market prices in check.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-1">Implications for Sellers:</h4>
+            <p class="body-text text-sm">
+              Overpricing your property significantly above comparable sales will result in extended market time or failure to sell, as buyers will choose substitute properties offering better value.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Supply and Demand</h3>
+        <p class="body-text mb-4">
+          Property values rise and fall based on the relationship between available properties (supply) and buyer interest (demand).
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-background/50 p-4 rounded border border-border">
+            <h4 class="font-semibold mb-2">High Demand + Low Supply =</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Bidding wars and offers above asking</li>
+              <li>Rapid price appreciation</li>
+              <li>Quick sales (days on market)</li>
+              <li>Seller's market conditions</li>
+            </ul>
+          </div>
+          <div class="bg-background/50 p-4 rounded border border-border">
+            <h4 class="font-semibold mb-2">Low Demand + High Supply =</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Price reductions and negotiations</li>
+              <li>Stagnant or declining values</li>
+              <li>Extended market time</li>
+              <li>Buyer's market conditions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Contribution</h3>
+        <p class="body-text mb-4">
+          The value of a component or improvement is measured by its contribution to the overall property value, not by its cost.
+        </p>
+        <div class="bg-primary/10 p-4 rounded-lg mb-4">
+          <p class="font-semibold mb-2">Key Insight:</p>
+          <p class="body-text text-sm">
+            Just because you spend $50,000 on a pool doesn't mean your property value increases by $50,000. The contribution depends on whether buyers in your market value pools highly.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-semibold mb-2">Examples:</h4>
+          <ul class="list-disc pl-6 space-y-2 body-text">
+            <li><strong>Kitchen Remodel:</strong> $40,000 spent may contribute $30,000-$50,000 to value, depending on quality and market expectations</li>
+            <li><strong>Swimming Pool:</strong> $50,000 cost may contribute only $15,000-$25,000 in Pennsylvania markets where pools have limited season</li>
+            <li><strong>Extra Garage Bay:</strong> $20,000 cost may contribute $15,000-$30,000 depending on neighborhood norms</li>
+            <li><strong>Over-Improvement:</strong> Installing $100,000 worth of upgrades in a $200,000 neighborhood rarely recovers full cost</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Conformity</h3>
+        <p class="body-text mb-4">
+          Properties tend to achieve maximum value when they conform to the prevailing standards and characteristics of the neighborhood.
+        </p>
+        <div class="space-y-3">
+          <div>
+            <h4 class="font-semibold mb-1">Positive Conformity:</h4>
+            <p class="body-text text-sm">
+              A well-maintained 2,000 sq ft colonial in a neighborhood of similar homes will achieve optimal value because it fits buyer expectations for the area.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-1">Negative Effects of Non-Conformity:</h4>
+            <ul class="list-disc pl-6 space-y-1 body-text text-sm">
+              <li><strong>Over-Improvement:</strong> A 5,000 sq ft mansion in a neighborhood of 1,500 sq ft homes won't achieve its potential value</li>
+              <li><strong>Under-Improvement:</strong> A neglected property surrounded by immaculate homes suffers additional value loss</li>
+              <li><strong>Style Mismatch:</strong> An ultra-modern home in a historic neighborhood may struggle to find buyers</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Anticipation</h3>
+        <div class="bg-luxury-cream p-6 rounded-lg mb-4">
+          <p class="font-semibold mb-2">Core Concept:</p>
+          <p class="body-text">
+            Property value is influenced by the anticipated future benefits of ownership, not just current conditions.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-semibold mb-2">Factors Creating Anticipation:</h4>
+          <ul class="list-disc pl-6 space-y-2 body-text">
+            <li><strong>Planned Development:</strong> News of new shopping center or major employer increases nearby property values</li>
+            <li><strong>School District Improvements:</strong> Rising school ratings boost home values as families anticipate better education</li>
+            <li><strong>Infrastructure Projects:</strong> New highway access or public transit can increase property values years before completion</li>
+            <li><strong>Neighborhood Trajectory:</strong> Properties in "up-and-coming" areas command premiums based on expected appreciation</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Change</h3>
+        <p class="body-text mb-4">
+          Real estate values are constantly affected by economic, social, governmental, and environmental changes. Nothing remains static.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <h4 class="font-semibold">External Changes:</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Interest rate fluctuations</li>
+              <li>Local employment shifts</li>
+              <li>Zoning law modifications</li>
+              <li>Transportation infrastructure</li>
+              <li>School district performance</li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h4 class="font-semibold">Internal Changes:</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Physical deterioration</li>
+              <li>Home improvements</li>
+              <li>Maintenance levels</li>
+              <li>Functional obsolescence</li>
+              <li>System failures/replacements</li>
+            </ul>
+          </div>
+        </div>
+        <p class="body-text mt-4 text-sm">
+          This principle explains why appraisals have limited shelf-life and must be updated periodically to reflect current market conditions.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Competition</h3>
+        <p class="body-text mb-4">
+          When properties generate excess profits or demonstrate success, competition enters the market, eventually stabilizing returns to normal levels.
+        </p>
+        <div class="bg-background/50 p-4 rounded border border-border">
+          <h4 class="font-semibold mb-2">Real-World Example:</h4>
+          <p class="body-text text-sm">
+            When a neighborhood shows strong appreciation and investor returns, more investors enter the market. Increased buying activity drives prices up until returns moderate and equilibrium is restored.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Externalities</h3>
+        <p class="body-text mb-4">
+          Property values are affected by factors outside the property boundaries—both positive and negative external influences.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded border border-green-200 dark:border-green-800">
+            <h4 class="font-semibold text-green-900 dark:text-green-100 mb-2">Positive Externalities:</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Parks and green spaces</li>
+              <li>Highly rated schools</li>
+              <li>Well-maintained neighbors</li>
+              <li>Desirable retail nearby</li>
+              <li>Low crime rates</li>
+            </ul>
+          </div>
+          <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded border border-red-200 dark:border-red-800">
+            <h4 class="font-semibold text-red-900 dark:text-red-100 mb-2">Negative Externalities:</h4>
+            <ul class="list-disc pl-6 space-y-1 text-sm body-text">
+              <li>Heavy traffic or noise</li>
+              <li>Industrial facilities</li>
+              <li>High crime areas</li>
+              <li>Abandoned properties</li>
+              <li>Environmental hazards</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Highest and Best Use</h3>
+        <div class="bg-luxury-cream p-6 rounded-lg mb-4">
+          <p class="font-semibold mb-2">Definition:</p>
+          <p class="body-text">
+            The reasonable and probable use that results in the highest property value, considering what is:
+          </p>
+          <ul class="list-disc pl-6 mt-2 space-y-1 text-sm body-text">
+            <li><strong>Physically possible:</strong> What can the land support?</li>
+            <li><strong>Legally permissible:</strong> What does zoning allow?</li>
+            <li><strong>Financially feasible:</strong> What uses generate positive returns?</li>
+            <li><strong>Maximally productive:</strong> Which feasible use produces highest value?</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <h4 class="font-semibold mb-1">Residential Example:</h4>
+            <p class="body-text text-sm">
+              A large lot in an area zoned for single-family homes might theoretically support a small apartment building, but if zoning prohibits it, the highest and best use remains single-family residential.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-1">Transition Example:</h4>
+            <p class="body-text text-sm">
+              An old home on a corner lot in an area transitioning to commercial use may have highest and best use as commercial property, even though it currently functions as residential.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">The Principle of Regression and Progression</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Regression</h4>
+            <p class="body-text mb-2">
+              A higher-valued property suffers a loss in value when located among lower-valued properties.
+            </p>
+            <div class="bg-background/50 p-3 rounded text-sm body-text">
+              Example: A $500,000 home in a neighborhood of $250,000 homes won't achieve full value potential due to surrounding properties pulling it down.
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2">Progression</h4>
+            <p class="body-text mb-2">
+              A lower-valued property benefits from being located among higher-valued properties.
+            </p>
+            <div class="bg-background/50 p-3 rounded text-sm body-text">
+              Example: A modest $250,000 home in a neighborhood of $400,000 homes enjoys value boost from prestigious address and quality surroundings.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="heading-sm mb-3">Applying These Principles</h3>
+        <p class="body-text mb-4">
+          Professional appraisers consider all these principles when valuing property. Understanding them helps you:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 body-text">
+          <li>Make smarter buying decisions by recognizing value opportunities and risks</li>
+          <li>Understand why certain improvements add more value than others</li>
+          <li>Price properties realistically based on market principles</li>
+          <li>Recognize how external factors beyond your control affect property value</li>
+          <li>Anticipate future value changes based on neighborhood trends</li>
+        </ul>
+        <div class="bg-primary/10 p-4 rounded-lg mt-4">
+          <p class="body-text">
+            <strong>Remember:</strong> These principles work together, not in isolation. A professional appraiser weighs all relevant factors to arrive at a credible value opinion that stands up to scrutiny from lenders, courts, and other stakeholders.
+          </p>
+        </div>
+      </section>
+    </div>
+  </EducationDetail>
+</Base>

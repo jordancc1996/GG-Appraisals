@@ -1,0 +1,130 @@
+---
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import InternalLink from "../../components/InternalLink.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+const description =
+  "Compare two investment strategies: betting on rising markets vs. finding mispriced deals. Discover supply and demand dynamics for smarter investing.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: "Choose Market (Part 2)" },
+];
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Market and Submarket Selection - Part 2",
+    description:
+      "Learn the two major investment strategies for market selection: betting on rising tides vs. finding mispriced assets. Discover how to identify less competitive markets, analyze supply and demand dynamics, and find mispriced opportunities in real estate investing.",
+    author: {
+      "@type": "Organization",
+      name: "GG Appraisals",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "GG Appraisals",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.ggappraisals.com/og-image.png",
+      },
+    },
+    datePublished: "2024-01-15",
+    dateModified: "2024-01-15",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": "https://www.ggappraisals.com/education/choose-market-part-2",
+    },
+  },
+];
+---
+
+<Base
+  title="Market Selection Strategy - Part 2"
+  description={description}
+  path="/education/choose-market-part-2"
+  ogImage="/og/og-market-selection.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  <article>
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <a
+          href="/education"
+          class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-6 font-medium"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          Return to Education
+        </a>
+        <h1 class="text-5xl md:text-6xl font-bold mb-12 text-primary">Market and Submarket Selection</h1>
+        <div class="space-y-6 body-text">
+          <p>
+            There are two major strategies when choosing a market to invest in:
+          </p>
+          <ol class="list-decimal list-inside space-y-2 ml-4">
+            <li>Betting on the rising tide lifting all real estate values</li>
+            <li>Search for mispriced assets and discounted assets</li>
+          </ol>
+
+          <h2 class="text-3xl font-bold mt-12 mb-6 text-primary">Strategy #1: Betting on the Rising Tide</h2>
+          <p>
+            Strategy #1 is used by large investors and institutions who deploy substantial capital. This involves them acting as a macro-economist and betting on markets where they believe population growth and rent growth will increase significantly. They operate in a market where it's very difficult to pick up assets at a discount or find assets that are mispriced. So instead, they look for markets where competitors are underpricing growth.
+          </p>
+
+          <h2 class="text-3xl font-bold mt-12 mb-6 text-primary">Strategy #2: Search for Mispriced Assets</h2>
+          <p>
+            Strategy #2 is the approach used by smaller investors. Instead of being a macro economist you can play in less competitive markets and hunt smaller deals. Smaller investors should look for the market that is the least competitive and search for mispriced assets within that market.
+          </p>
+
+          <div class="bg-accent/10 border-l-4 border-primary p-6 my-8">
+            <h3 class="text-xl font-bold mb-4 text-primary">Four-Step Process:</h3>
+            <ol class="list-decimal list-inside space-y-2">
+              <li>Identify cities under 300k population</li>
+              <li>Analyze Supply</li>
+              <li>Analyze Demand</li>
+              <li>Identify mis-priced assets</li>
+            </ol>
+          </div>
+
+          <h2 class="text-3xl font-bold mt-12 mb-6 text-primary">Step 1: Identify Cities Under 300k Population</h2>
+          <p>
+            Identify the least competitive markets where you can find mis-priced assets. The least competitive markets are going to be lower in population. Using 300k population is just a benchmark and does not need to be followed religiously and is a good way to find a starting point for identifying less competitive markets.
+          </p>
+
+          <h2 class="text-3xl font-bold mt-12 mb-6 text-primary">Step 2 & 3: Analyze Supply and Demand</h2>
+          <p>
+            When you're analyzing markets you want to make sure the supply and demand dynamic are healthy and don't have any reason to get worse. The only way the supply and demand dynamic can get worse is if supply increases and/or demand decreases. When supply increases or demand decreases the supply and demand dynamic gets worse and rental and sale prices drop.
+          </p>
+
+          <h3 class="text-2xl font-semibold mt-8 mb-4 text-primary">What causes supply to increase?</h3>
+          <p>
+            New developments. Developers start projects when it's profitable to do so. So if you can find a market where it's not profitable to develop you can be certain that supply most likely won't increase. An easy way to find these markets is to identify markets where the average market sale price per unit is substantially below replacement cost. This means that it's not profitable for developers to build.
+          </p>
+          <p>
+            Finding these markets neutralizes the supply risk. To neutralize the demand risk investors need to look at the unemployment rate, population growth, crime rate and number of active employers in an area. Ask yourself "is there anything that would cause the population to drastically decrease?" or "are there any structural issues with the market that'll eventually lower demand in the area?".
+          </p>
+
+          <h2 class="text-3xl font-bold mt-12 mb-6 text-primary">Step 4: Identify Mis-priced Assets</h2>
+          <p>
+            The last criteria is making sure there are mis-priced assets in a market area. A typical broker marketed return is around a 15% IRR. You want to find deals that're better than that. So we consider any deal where the stabilized yield is 200 basis points + above the market cap rate to be a mis-priced asset. Now, you want to find markets with the most mispricing's because that's where you make your money.
+          </p>
+          <p>
+            Track a market for 4-6 months and if you don't see a few deals in which the delta between your stabilized yield and the market cap rate is 200 basis points then the market is likely too competitive.
+          </p>
+
+          <div class="mt-12 pt-8 border-t border-border">
+            <p class="text-sm text-muted-foreground">
+              Need <InternalLink to="/">professional appraisals</InternalLink> to support your investment analysis? Our certified team delivers accurate valuations with 24-hour turnaround.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>

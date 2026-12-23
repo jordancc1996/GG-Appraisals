@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import EducationDetail from "../../components/EducationDetail.astro";
+import EducationSimple from "../../components/EducationSimple.astro";
+import { breadcrumbJsonLd } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("education");
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const pagePath = `/education/${page.id}`;
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Education", href: "/education" },
+  { label: page.data.breadcrumb },
+];
+
+const schema = [breadcrumbJsonLd(crumbs)];
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  path={pagePath}
+  ogImage={page.data.ogImage}
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+  {
+    page.data.layout === "detail" ? (
+      <EducationDetail title={page.data.heading}>
+        <Content />
+      </EducationDetail>
+    ) : (
+      <EducationSimple heading={page.data.heading}>
+        <Content />
+      </EducationSimple>
+    )
+  }
+</Base>

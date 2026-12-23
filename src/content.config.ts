@@ -20,4 +20,16 @@ const articles = defineCollection({
     }),
 });
 
-export const collections = { articles };
+const education = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/education" }),
+  schema: z.object({
+    title: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    ogImage: z.string(),
+    breadcrumb: z.string(),
+    layout: z.enum(["detail", "simple"]),
+  }),
+});
+
+export const collections = { articles, education };
