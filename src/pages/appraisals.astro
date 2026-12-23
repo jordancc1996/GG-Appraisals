@@ -275,6 +275,11 @@ const description =
                         Whether you're a seller pricing your home or a buyer confirming fair market value, our{" "}
                         <InternalLink to="/pre-listing-appraisal">pre-listing appraisals</InternalLink> give you confidence and competitive advantage.
                       </>
+                    ) : scenario.title === "Estate Planning & Probate" ? (
+                      <>
+                        Settling an estate or planning your legacy? Our{" "}
+                        <InternalLink to="/date-of-death-appraisal">date-of-death appraisals</InternalLink> provide accurate property values for estate taxes, distributions, and probate proceedings.
+                      </>
                     ) : (
                       scenario.description
                     )}

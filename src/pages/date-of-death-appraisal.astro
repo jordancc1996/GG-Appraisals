@@ -1,0 +1,411 @@
+---
+import House from "@lucide/astro/icons/house";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Phone from "@lucide/astro/icons/phone";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import servicesHeroBg from "../assets/services-hero-bg.jpg";
+
+const whenYouNeed = [
+  {
+    title: "Pennsylvania inheritance tax",
+    text: "Pennsylvania inheritance tax uses the fair market value of real estate on the date of death. A written date-of-death appraisal gives the estate a documented figure for that date.",
+  },
+  {
+    title: "Setting the tax basis before a sale",
+    text: "If the family later sells the inherited home, the tax basis is generally the fair market value on the date of death, with some exceptions. A date-of-death appraisal records that starting value.",
+  },
+  {
+    title: "Dividing property between heirs",
+    text: "Heirs sometimes need one shared value before they decide who keeps the home or how other assets are divided. The appraisal gives the family the same written figure.",
+  },
+  {
+    title: "One heir buying out the others",
+    text: "When one heir wants to keep the home, the others often ask what the property was worth when the owner died. A date-of-death appraisal supports that conversation with a licensed opinion of value.",
+  },
+  {
+    title: "Probate records",
+    text: "Executors often keep a written value with the estate papers. The report records the property, the effective date, and the sales the appraiser used.",
+  },
+];
+
+const processSteps = [
+  {
+    step: 1,
+    title: "Request",
+    text: "Send the property address, the date of death, and your contact details, or call (267) 632-3162. We confirm the timing in your quote.",
+  },
+  {
+    step: 2,
+    title: "Inspection",
+    text: "A licensed appraiser visits the home when access is available. If the home has changed, photos and notes from around the date of death help describe its earlier condition.",
+  },
+  {
+    step: 3,
+    title: "Past-date research",
+    text: "The appraiser looks for sales and market conditions from around the date of death, then compares those sales with the home as it stood then.",
+  },
+  {
+    step: 4,
+    title: "Report",
+    text: "You receive the written date-of-death appraisal. We confirm the timing in your quote.",
+  },
+];
+
+const readyItems = [
+  "The property address",
+  "The date of death",
+  "Access to the home, if it is still available",
+  "Photos or notes on the home's condition at that time",
+  "Later repairs or changes, with dates if you have them",
+  "Any prior appraisal or survey",
+];
+
+const faqs = [
+  {
+    q: "Can you appraise a home for a date years ago?",
+    a: "Yes. A date-of-death appraisal can look back to an earlier date. The appraiser uses sales and market conditions from around that date. Older dates can take more research. We confirm the timing in your quote.",
+  },
+  {
+    q: "What if the home has been renovated or sold since?",
+    a: "The appraisal still looks at the home as of the date of death. Tell us about later repairs, renovations, or a later sale. Photos and notes from around that date help if the home no longer looks the same.",
+  },
+  {
+    q: "Who usually orders a date-of-death appraisal?",
+    a: "Executors, heirs, and estate attorneys often request one. The report is a written opinion of value for the estate file and for family decisions.",
+  },
+  {
+    q: "Is a date-of-death appraisal the same as a current appraisal?",
+    a: "No. A current-value appraisal estimates what the home is worth now. A date-of-death appraisal estimates what it was worth on the day the owner died.",
+  },
+  {
+    q: "Do I need to be there for the inspection?",
+    a: "Someone needs to provide access if the home can still be visited. You may be present. If the home has been sold, we work from the information you can provide.",
+  },
+  {
+    q: "How long does the report take?",
+    a: "We confirm the timing in your quote. A past date, limited records, or a home that has changed can add research time.",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Our Appraisals",
+    description: "Residential appraisals for sales, estates, divorce, refinancing, and tax appeals.",
+    href: "/appraisals",
+  },
+  {
+    title: "Estate Settlement FAQ",
+    description: "Answers about estate settlement appraisals for heirs and executors.",
+    href: "/faq/do-you-provide-estate-settlement-appraisals",
+  },
+  {
+    title: "When You Need an Appraisal",
+    description: "Common situations that call for a professional home appraisal.",
+    href: "/articles/when-do-you-need-a-home-appraisal",
+  },
+];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Appraisals", href: "/appraisals" },
+  { label: "Date-of-Death Appraisal" },
+];
+
+const description =
+  "Get a date-of-death appraisal for a Philadelphia area home. We give executors and heirs a written value for inheritance tax, estate, and family decisions.";
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.ggappraisals.com/date-of-death-appraisal#service",
+    name: "Date-of-Death Appraisal in Philadelphia",
+    serviceType: "Date-of-Death Appraisal",
+    url: "https://www.ggappraisals.com/date-of-death-appraisal",
+    description,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Philadelphia County" },
+      { "@type": "AdministrativeArea", name: "Montgomery County" },
+      { "@type": "AdministrativeArea", name: "Delaware County" },
+      { "@type": "AdministrativeArea", name: "Chester County" },
+      { "@type": "AdministrativeArea", name: "Bucks County" },
+    ],
+  },
+];
+
+const sourceLinkClass =
+  "text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium";
+---
+
+<Base
+  title="Date-of-Death Appraisal in Philadelphia"
+  description={description}
+  path="/date-of-death-appraisal"
+  ogImage="/og/og-appraisals.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={servicesHeroBg} />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Date-of-Death Appraisal in Philadelphia</h1>
+          <p class="body-lg text-white/90 mb-8">
+            A date-of-death appraisal records a home's value on the day the owner died.
+            GG Appraisals prepares these reports for executors, heirs, and estate attorneys in Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/request">
+              <Button class="btn-luxury">Request an Appraisal</Button>
+            </a>
+            <a href="tel:2676323162" class="inline-flex items-center gap-2 text-white underline decoration-white/50 hover:decoration-white">
+              <Phone class="w-5 h-5" />
+              (267) 632-3162
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">When You Need a Date-of-Death Appraisal</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            Families often need a written value from the date of death before they settle the estate.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            whenYouNeed.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+        <div class="max-w-3xl mx-auto mt-12 space-y-4">
+          <p class="body-elegant text-muted-foreground">
+            The
+            <a
+              href="https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/inheritancetax/documents/rev-1502_inst.pdf"
+              class={sourceLinkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              REV-1502 Schedule A instructions
+            </a>
+            {" "}say estates are required to report all real estate at the fair market value as of the date of death.
+          </p>
+          <p class="body-elegant text-muted-foreground">
+            The
+            <a
+              href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/inheritance-tax"
+              class={sourceLinkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pennsylvania inheritance tax page
+            </a>
+            {" "}says inheritance tax payments are due upon the death of the decedent and become delinquent nine months after the individual's death. If inheritance tax is paid within three months of the decedent's death, a 5 percent discount is allowed.
+          </p>
+          <p class="body-elegant text-muted-foreground">
+            <a
+              href="https://www.irs.gov/publications/p523"
+              class={sourceLinkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              IRS Publication 523
+            </a>
+            {" "}says that if you inherited your home from a decedent who died before or after 2010, your basis is the fair market value of the property on the date of the decedent's death, or the later alternate valuation date chosen by the personal representative of the estate. Other exceptions can apply.
+          </p>
+          <p class="body-elegant text-muted-foreground">
+            Ask your estate attorney or accountant how these rules apply to you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">How a Past Date Works</h2>
+        <p class="body-lg text-muted-foreground mb-6">
+          A date-of-death appraisal is a retrospective appraisal. The appraiser uses sales and market conditions from around that date, not today's.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+              The effective date is the day the owner died. Later sales do not replace the market that existed then.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          If the home has been updated, emptied, or sold, the report still aims at the earlier date. Notes, photos, and a prior appraisal can help describe the home as it was.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="heading-lg mb-6 text-center">Date-of-Death Appraisal and a Current-Value Appraisal</h2>
+          <p class="body-lg text-muted-foreground mb-8">
+            Both reports are licensed opinions of value. They use different effective dates.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-background">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="p-4 font-semibold">Question</th>
+                  <th class="p-4 font-semibold">Date-of-death appraisal</th>
+                  <th class="p-4 font-semibold">Current-value appraisal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td class="p-4">Effective date</td>
+                  <td class="p-4">The day the owner died</td>
+                  <td class="p-4">The inspection date, or another current date</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Market data</td>
+                  <td class="p-4">Sales and conditions from around that past date</td>
+                  <td class="p-4">Recent sales and current listings</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Home condition</td>
+                  <td class="p-4">The home as of the date of death</td>
+                  <td class="p-4">The home as it stands now</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Typical use</td>
+                  <td class="p-4">Estate, inheritance tax, basis, and heir decisions</td>
+                  <td class="p-4">A sale, refinance, or other current need</td>
+                </tr>
+                <tr>
+                  <td class="p-4">If the home later changed</td>
+                  <td class="p-4">Later work is noted, then set aside for the past date</td>
+                  <td class="p-4">Later work is part of the current value</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">How a Date-of-Death Appraisal Works</h2>
+          <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
+            The work runs from your request to the written report. We confirm the timing in your quote.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {
+            processSteps.map((step) => (
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+                  {step.step}
+                </div>
+                <h3 class="heading-md mb-3">{step.title}</h3>
+                <p class="body-elegant text-sm">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 class="heading-lg mb-6">What to Have Ready</h2>
+          <p class="body-elegant mb-6">
+            These items help the appraiser describe the home as of the date of death.
+          </p>
+            <div class="space-y-4">
+              {
+                readyItems.map((item) => (
+                  <div class="flex items-start space-x-3">
+                    <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <span>{item}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <h2 class="heading-lg mb-6">What a Date-of-Death Appraisal Cannot Do</h2>
+            <p class="body-elegant mb-4">
+              A date-of-death appraisal is not tax advice and it is not legal advice. It is a written opinion of the home's value on that date.
+            </p>
+            <p class="body-elegant mb-4">
+              The report does not guarantee that a tax agency accepts the value. An agency, an attorney, or a family member may still ask questions about the figure.
+            </p>
+            <p class="body-elegant">
+              Ask your estate attorney or accountant how these rules apply to you. GG Appraisals prepares the appraisal. We do not file tax returns or settle the estate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-8 text-center">Questions Families Ask</h2>
+        <div class="space-y-8">
+          {
+            faqs.map((item) => (
+              <div>
+                <h3 class="heading-md mb-3">{item.q}</h3>
+                <p class="body-elegant text-muted-foreground">{item.a}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="body-elegant mt-10">
+          GG Appraisals serves Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          We also prepare <InternalLink to="/appraisals">residential appraisals</InternalLink> for divorce, estates, refinancing, and tax appeals.
+          Some families first read <InternalLink to="/faq/do-you-provide-estate-settlement-appraisals">whether we provide estate settlement appraisals</InternalLink>.
+          When you are ready, <InternalLink to="/request">request an appraisal</InternalLink> or call <a href="tel:2676323162" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">(267) 632-3162</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>

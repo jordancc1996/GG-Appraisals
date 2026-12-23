@@ -5,7 +5,7 @@ Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23
 
 ## Synonym groups
 
-appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
+appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | date-of-death ≈ date of death ≈ retrospective | estate ≈ estate-settlement ≈ probate | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
 
 Default CBI groups do not apply to this site.
 
@@ -76,6 +76,7 @@ Default CBI groups do not apply to this site.
 | `/articles/preparing-your-home-for-an-appraisal` | preparing your home for an appraisal | appraisal preparation | pre-listing appraisal |
 | `/tax-appeals` | property tax appeals | tax appeal appraisal | pre-listing appraisal |
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
+| `/date-of-death-appraisal` (pending preview approval) | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -86,3 +87,13 @@ Default CBI groups do not apply to this site.
 5. Safe slug: `/pre-listing-appraisal`. Specificity token pre-listing. No adjective, year, or stop word. Two words.
 6. Keyword ownership: primary pre-listing appraisal. Secondary: pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value. Forbidden: home appraisals, when do you need a home appraisal, preparing your home for an appraisal.
 7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.
+
+## Check: date-of-death appraisal (2026-12-23)
+
+1. Topic: Date-of-Death Appraisal in Philadelphia. Audience: executors and heirs in the Philadelphia area. Angle: a written value on the day the owner died, for inheritance tax, estate, and family decisions.
+2. Slug collision: no existing slug contains date-of-death. Closest slugs are `/faq/do-you-provide-estate-settlement-appraisals`, `/appraisals`, and `/articles/when-do-you-need-a-home-appraisal`.
+3. Overlap scores: `/faq/do-you-provide-estate-settlement-appraisals` 52; `/articles/when-do-you-need-a-home-appraisal` 44; `/appraisals` 38; `/pre-listing-appraisal` 26. No score over 60.
+4. H2 hidden risk: no existing H2 is "date-of-death appraisal". The when-do-you-need article has H3 Estate Planning and Probate. Option D: proceed with minor overlap and link the article to the new page.
+5. Safe slug: `/date-of-death-appraisal`. Specificity token date-of-death. No adjective, year, or stop word. Three words.
+6. Keyword ownership: primary date-of-death appraisal. Secondary: date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal. Forbidden: estate settlement appraisals, home appraisals, when do you need a home appraisal.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. Waiting on preview approval. Do not merge until the owner approves.

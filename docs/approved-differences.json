@@ -2280,6 +2280,11 @@
     {
       "id": "form-mixed-use-property-type",
       "summary": "Both appraisal request forms add Mixed-Use (storefront with apartments) just before Other."
+    },
+    {
+      "id": "date-of-death-appraisal-page",
+      "path": "/date-of-death-appraisal",
+      "summary": "New /date-of-death-appraisal page. Footer splits Divorce and Date-of-Death links. The Estate Planning card, estate settlement FAQ, and estate article section link to the new page."
     }
   ]
 }
