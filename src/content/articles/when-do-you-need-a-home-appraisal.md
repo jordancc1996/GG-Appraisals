@@ -86,7 +86,7 @@ Trustees need periodic appraisals for:
 
 ### Home Sale Preparation
 
-While not legally required, pre-listing appraisals help sellers:
+While not legally required, a [pre-listing appraisal](/pre-listing-appraisal) helps sellers:
 
 - **Set Realistic Prices:** Avoid overpricing or underpricing
 - **Market Confidence:** Show serious intent to buyers
