@@ -2324,6 +2324,11 @@
     {
       "id": "date-refresh",
       "summary": "Footer HTML keeps the build year and a small script updates it to the visitor's year. Articles keep the original publish date. Article pages and cards show Reviewed December 2026. Outdated article, tax, and education figures are replaced or removed. /tax-appeals keeps 75%+ and $2,000. The privacy policy names Formcarry and Ahrefs."
+    },
+    {
+      "id": "rental-property-appraisal-page",
+      "path": "/rental-property-appraisal",
+      "summary": "New /rental-property-appraisal page. Footer Rental Property Appraisals, the Investment Property Analysis card, /home-appraisal-cost, and the property-types FAQ link to it. The page states no price. choose-market-part-2 changes criteria to criterion."
     }
   ]
 }

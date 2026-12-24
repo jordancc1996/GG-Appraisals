@@ -187,7 +187,15 @@ const schema = [
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                  {item.title === "2-4 units or a storefront with apartments above" ? (
+                    <p class="body-elegant text-muted-foreground">
+                      {item.text}{" "}
+                      Read more about a{" "}
+                      <InternalLink to="/rental-property-appraisal">rental property appraisal</InternalLink>.
+                    </p>
+                  ) : (
+                    <p class="body-elegant text-muted-foreground">{item.text}</p>
+                  )}
                 </CardContent>
               </Card>
             ))
@@ -255,8 +263,11 @@ const schema = [
         <p class="body-elegant text-muted-foreground mb-4">
           Executors and heirs may need a <InternalLink to="/date-of-death-appraisal">date-of-death appraisal</InternalLink> for an estate.
         </p>
-        <p class="body-elegant text-muted-foreground">
+        <p class="body-elegant text-muted-foreground mb-4">
           An owner appealing an assessment may need a <InternalLink to="/tax-appeals">tax appeal appraisal</InternalLink>. GG Appraisals provides the appraisal only.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          Owners, buyers, sellers, and heirs of a rented home, a 2-4 unit building, or a storefront with apartments above may need a <InternalLink to="/rental-property-appraisal">rental property appraisal</InternalLink>.
         </p>
       </div>
     </section>

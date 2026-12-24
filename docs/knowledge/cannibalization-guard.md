@@ -1,7 +1,7 @@
 # Cannibalization guard
 
 Site: https://www.ggappraisals.com
-Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/home-appraisal-cost` replaced `/faq/how-much-does-appraisal-cost`, the live sitemap lists 45 URLs.
+Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/home-appraisal-cost` replaced `/faq/how-much-does-appraisal-cost`, the live sitemap lists 45 URLs. `/rental-property-appraisal` is registered on the rental-property-appraisal branch and is not live until the owner approves the merge.
 
 ## Synonym groups
 
@@ -54,6 +54,7 @@ Default CBI groups do not apply to this site.
 | https://www.ggappraisals.com/date-of-death-appraisal | date-of-death, appraisal |
 | https://www.ggappraisals.com/divorce-appraisal | divorce, appraisal |
 | https://www.ggappraisals.com/pre-listing-appraisal | pre-listing, appraisal |
+| https://www.ggappraisals.com/rental-property-appraisal | rental, property, appraisal |
 | https://www.ggappraisals.com/privacy | privacy |
 | https://www.ggappraisals.com/request | request |
 | https://www.ggappraisals.com/tax-appeals | tax, appeals |
@@ -71,6 +72,7 @@ Default CBI groups do not apply to this site.
 - `/date-of-death-appraisal`: When You Need a Date-of-Death Appraisal; Tax Rules to Know; How a Past Date Works; Date-of-Death Appraisal and a Current-Value Appraisal; How a Date-of-Death Appraisal Works; What to Have Ready; What a Date-of-Death Appraisal Cannot Do; Questions Families Ask
 - `/divorce-appraisal`: When a Divorce Appraisal Helps; One Appraisal or Two; Choosing the Valuation Date; How a Divorce Appraisal Works; What to Have Ready; What a Divorce Appraisal Cannot Do; Questions Spouses Ask
 - `/home-appraisal-cost`: What Makes an Appraisal Cost More; Simpler and More Complex Assignments; Why the Purpose Matters; What Does Not Change the Fee; What to Send Us for an Accurate Quote; Questions About the Fee
+- `/rental-property-appraisal`: Who a Rental Property Appraisal Is For; When People Order a Rental Property Appraisal; What We Look At; How Rent Can Affect Value; Storefronts with Apartments Above; How a Rental Property Appraisal Works; What to Have Ready; What a Rental Property Appraisal Cannot Do; Questions About a Rental Property Appraisal
 
 ## Keyword ownership
 
@@ -84,6 +86,7 @@ Default CBI groups do not apply to this site.
 | `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
 | `/divorce-appraisal` | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
 | `/home-appraisal-cost` | home appraisal cost | appraisal fee, appraisal quote Philadelphia, what affects appraisal cost | how much does an appraisal cost, home appraisals |
+| `/rental-property-appraisal` | rental property appraisal | rental appraisal Philadelphia, 2-4 unit appraisal, mixed-use appraisal | home appraisals, pre-listing appraisal, divorce appraisal, date-of-death appraisal, home appraisal cost |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -124,3 +127,13 @@ Default CBI groups do not apply to this site.
 5. Safe slug: `/home-appraisal-cost`. Specificity token home. No adjective, year, or stop word. Three words.
 6. Keyword ownership: primary home appraisal cost. Secondary: appraisal fee, appraisal quote Philadelphia, what affects appraisal cost. Forbidden: how much does an appraisal cost as a second standalone page, home appraisals.
 7. Publish decision: OUTCOME C if both URLs stay. Owner decision: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Remove the FAQ page, redirect it permanently to the new page, and keep the question with a short answer on `/faq` that links to the new page. The two URLs then do not compete. The owner approved publication on 2026-12-23.
+
+## Check: rental property appraisal (2026-12-24)
+
+1. Topic: Rental Property Appraisal in Philadelphia. Audience: owners, buyers, sellers, and heirs of rental homes, 2-4 unit buildings, and storefronts with apartments above. Angle: a residential rental appraisal that covers condition, layout, unit count, legal use, leases, rents, and nearby sales.
+2. Slug collision: no existing slug contains rental. Closest slugs are `/appraisals`, `/faq/what-types-of-properties-do-you-appraise`, `/home-appraisal-cost`, and `/articles/when-do-you-need-a-home-appraisal`. Property ≈ home ≈ residential. Appraisal ≈ appraisals ≈ valuation.
+3. Overlap scores: `/faq/what-types-of-properties-do-you-appraise` 48; `/home-appraisal-cost` 44; `/articles/when-do-you-need-a-home-appraisal` 42; `/appraisals` 40; `/faq/how-long-does-residential-appraisal-take` 38; `/pre-listing-appraisal` 22; `/divorce-appraisal` 22; `/date-of-death-appraisal` 22. No score over 60.
+4. H2 hidden risk: no existing H2 is "rental property appraisal". `/appraisals` has a card titled Investment Property Analysis. `/divorce-appraisal` mentions a rental or second home in body copy. Option D: proceed with minor overlap and link the overlapping pages to the new page.
+5. Safe slug: `/rental-property-appraisal`. Specificity token rental. No adjective, year, or stop word. Three words.
+6. Keyword ownership: primary rental property appraisal. Secondary: rental appraisal Philadelphia, 2-4 unit appraisal, mixed-use appraisal. Forbidden: home appraisals, pre-listing appraisal, divorce appraisal, date-of-death appraisal, home appraisal cost.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner asked to build and push the branch. Merge waits for owner approval.
