@@ -1,0 +1,423 @@
+---
+import House from "@lucide/astro/icons/house";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Phone from "@lucide/astro/icons/phone";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import servicesHeroBg from "../assets/services-hero-bg.jpg";
+
+const whoItIsFor = [
+  {
+    title: "Owners of a rental home",
+    text: "An owner may need a written value for a house, condo, or townhouse that is rented to a tenant. The report records the property and the sales the appraiser used.",
+  },
+  {
+    title: "Buyers and sellers",
+    text: "A buyer or seller of a rental home or a small multi-unit building may want an independent value before they agree on a price. The appraisal is for that decision.",
+  },
+  {
+    title: "Heirs of a rented property",
+    text: "Heirs often need one shared value for a rental home, a 2-4 unit building, or a storefront with apartments above. The written report gives the family the same figure.",
+  },
+  {
+    title: "Owners of 2-4 unit buildings",
+    text: "A duplex, triplex, or fourplex has more than one unit to inspect. The appraisal looks at each unit, the layout, and the rents, then compares the building with nearby sales.",
+  },
+  {
+    title: "Storefronts with apartments above",
+    text: "A small mixed-use building with a storefront and apartments above is quoted as that kind of property. We look at the residential units, the storefront use, and similar sales.",
+  },
+  {
+    title: "Partners who share a rental",
+    text: "Co-owners sometimes need one written value before they decide who keeps the property. The appraisal gives both sides the same facts.",
+  },
+];
+
+const whenPeopleOrder = [
+  {
+    title: "Buying or selling",
+    text: "A buyer or seller may order a rental property appraisal before the sale. The report is an independent opinion of value for that property.",
+  },
+  {
+    title: "A partner buyout",
+    text: "When one partner wants to buy out the other, both sides often ask what the rental is worth. A written appraisal supports that conversation. It is not legal advice.",
+  },
+  {
+    title: "An estate",
+    text: "Executors and heirs may need a value for a rented home or a small multi-unit building. If the value must be as of the date of death, we confirm that date in the assignment.",
+  },
+  {
+    title: "A divorce",
+    text: "A rental or second home can be part of a divorce discussion. Each property can be appraised on its own. The report goes to whoever ordered it.",
+  },
+  {
+    title: "Support for a property tax appeal",
+    text: "An owner appealing an assessment may need a written value. GG Appraisals provides the appraisal only. We do not file the appeal or represent the owner.",
+  },
+  {
+    title: "A refinance or other private use",
+    text: "Some owners want a private appraisal for their own records. A lender normally orders its own appraisal when the loan is a mortgage.",
+  },
+];
+
+const lookAtItems = [
+  "The condition of the building and of each unit",
+  "The layout, including bedrooms, baths, and how the units are arranged",
+  "The unit count",
+  "The legal use of the property, as shown in public records and on the inspection",
+  "The leases and the current rents",
+  "Nearby sales of similar properties",
+];
+
+const readyItems = [
+  "The leases for each occupied unit",
+  "The current rents",
+  "A list of recent work, with dates if you have them",
+  "Access to each unit on the inspection day",
+  "The property address and the best way to reach you",
+];
+
+const processSteps = [
+  {
+    step: 1,
+    title: "Request",
+    text: "Send the property address, the unit count, and your contact details, or call (267) 632-3162. We confirm the fee and the timing with the quote.",
+  },
+  {
+    step: 2,
+    title: "Inspection",
+    text: "A licensed appraiser visits the property, notes the condition, layout, and unit count, and takes the measurements and photos the report needs. Access to each unit helps the inspection go smoothly.",
+  },
+  {
+    step: 3,
+    title: "Market analysis",
+    text: "The appraiser reviews the leases and rents, then compares the property with nearby sales. Condition, layout, unit count, and legal use are typical points of comparison.",
+  },
+  {
+    step: 4,
+    title: "Report",
+    text: "You receive the written appraisal. Most reports take 2-3 days. We confirm timing with the quote if the assignment needs more research.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What is a rental property appraisal?",
+    a: "A rental property appraisal is an independent opinion of value for a rented home, a 2-4 unit building, or a storefront with apartments above. A licensed appraiser inspects the property, reviews the leases and rents, and compares it with nearby sales.",
+  },
+  {
+    q: "Who is a rental property appraisal for?",
+    a: "Owners, buyers, sellers, and heirs of rental homes, 2-4 unit buildings, and storefronts with apartments above. People also order one for a partner buyout, an estate, a divorce, or support for a property tax appeal.",
+  },
+  {
+    q: "Will my lender use this appraisal for a mortgage?",
+    a: "Normally no. A lender normally orders its own appraisal for a mortgage. The lender's appraiser works for the lender. A private rental property appraisal is for the person who ordered it.",
+  },
+  {
+    q: "How long does the report take?",
+    a: "Most reports take 2-3 days. We confirm timing with the quote if the assignment needs more research.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "We confirm the fee in the quote. The fee depends on the property and the assignment. Read what affects home appraisal cost, or call (267) 632-3162 if you want that quote.",
+  },
+  {
+    q: "Do you file a property tax appeal?",
+    a: "No. GG Appraisals provides the appraisal only. You or your attorney file the appeal and can use the report as evidence.",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Our Appraisals",
+    description: "Residential appraisals for sales, estates, divorce, refinancing, and tax appeals.",
+    href: "/appraisals",
+  },
+  {
+    title: "Home Appraisal Cost",
+    description: "What changes the fee, with no price on the page. The quote follows the property and the work.",
+    href: "/home-appraisal-cost",
+  },
+  {
+    title: "Request an Appraisal",
+    description: "Send the property details and we will follow up with a quote.",
+    href: "/request",
+  },
+];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Appraisals", href: "/appraisals" },
+  { label: "Rental Property Appraisal" },
+];
+
+const description =
+  "Get a rental property appraisal for a Philadelphia area rental home, 2-4 unit building, or storefront with apartments above. We confirm timing with the quote.";
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.ggappraisals.com/rental-property-appraisal#service",
+    name: "Rental Property Appraisal in Philadelphia",
+    serviceType: "Rental Property Appraisal",
+    url: "https://www.ggappraisals.com/rental-property-appraisal",
+    description,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Philadelphia County" },
+      { "@type": "AdministrativeArea", name: "Montgomery County" },
+      { "@type": "AdministrativeArea", name: "Delaware County" },
+      { "@type": "AdministrativeArea", name: "Chester County" },
+      { "@type": "AdministrativeArea", name: "Bucks County" },
+    ],
+  },
+];
+---
+
+<Base
+  title="Rental Property Appraisal in Philadelphia"
+  description={description}
+  path="/rental-property-appraisal"
+  ogImage="/og/og-appraisals.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={servicesHeroBg} />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Rental Property Appraisal in Philadelphia</h1>
+          <p class="body-lg text-white/90 mb-8">
+            A rental property appraisal is a written opinion of value for a rented home, a 2-4 unit building, or a storefront with apartments above.
+            GG Appraisals prepares these reports for owners, buyers, sellers, and heirs in Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/request">
+              <Button class="btn-luxury">Request an Appraisal</Button>
+            </a>
+            <a href="tel:2676323162" class="inline-flex items-center gap-2 text-white underline decoration-white/50 hover:decoration-white">
+              <Phone class="w-5 h-5" />
+              (267) 632-3162
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">Who a Rental Property Appraisal Is For</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            Owners, buyers, sellers, and heirs order this appraisal when the property is a rental home, a 2-4 unit building, or a storefront with apartments above.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            whoItIsFor.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">When People Order a Rental Property Appraisal</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            People order one when they need a written value for a sale, a buyout, an estate, a divorce, or a property tax appeal.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            whenPeopleOrder.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-6">What We Look At</h2>
+        <p class="body-elegant mb-6">
+          A rental property appraisal looks at the building and at how the property is used. The appraiser records these points during the inspection and the research.
+        </p>
+        <div class="space-y-4">
+          {
+            lookAtItems.map((item) => (
+              <div class="flex items-start space-x-3">
+                <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">How Rent Can Affect Value</h2>
+        <p class="body-lg text-muted-foreground mb-6">
+          Rent is one fact among others. A buyer of a rental often looks at what the property brings in, as well as the condition and the nearby sales. Higher rent does not always mean a higher value. The lease terms, the condition of the units, and what similar properties sold for still matter.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+          If a unit is vacant, the appraiser still inspects it and still looks at nearby sales. A vacant unit is a fact about the property on the inspection day.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          Current rent and market rent are not the same thing. The leases show what the tenants pay now. Nearby sales show what buyers paid for similar properties. The appraisal uses both kinds of evidence. This page is not investment advice.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">Storefronts with Apartments Above</h2>
+        <p class="body-lg text-muted-foreground mb-6">
+          A storefront with apartments above is a small mixed-use building. GG Appraisals appraises these properties as residential mixed-use buildings. The work covers the apartments, the storefront use, the leases, and nearby sales of similar buildings.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          Access to each apartment and to the storefront helps the inspection. If the storefront is rented, send that lease with the apartment leases. The quote follows the property and the work. We confirm timing with the quote.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">How a Rental Property Appraisal Works</h2>
+          <p class="body-lg text-muted-foreground max-w-2xl mx-auto">
+            The work runs from your request to the written report. Most reports take 2-3 days. We confirm timing with the quote.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {
+            processSteps.map((step) => (
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+                  {step.step}
+                </div>
+                <h3 class="heading-md mb-3">{step.title}</h3>
+                <p class="body-elegant text-sm">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 class="heading-lg mb-6">What to Have Ready</h2>
+            <p class="body-elegant mb-6">
+              These items help the inspection and give the appraiser the rent facts that can affect value.
+            </p>
+            <div class="space-y-4">
+              {
+                readyItems.map((item) => (
+                  <div class="flex items-start space-x-3">
+                    <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <span>{item}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <h2 class="heading-lg mb-6">What a Rental Property Appraisal Cannot Do</h2>
+            <p class="body-elegant mb-4">
+              A rental property appraisal does not guarantee a sale price or a future rent. Buyers, tenants, and the condition of the property on the day of sale can all affect the final number.
+            </p>
+            <p class="body-elegant mb-4">
+              A lender normally orders its own appraisal for a mortgage. The lender's appraiser works for the lender, not for the owner, buyer, or seller who hired us.
+            </p>
+            <p class="body-elegant">
+              The report is not tax, legal, or investment advice. For a property tax appeal, GG Appraisals provides the appraisal only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-8 text-center">Questions About a Rental Property Appraisal</h2>
+        <div class="space-y-8">
+          {
+            faqs.map((item) => (
+              <div>
+                <h3 class="heading-md mb-3">{item.q}</h3>
+                {item.q === "How much does it cost?" ? (
+                  <p class="body-elegant text-muted-foreground">
+                    We confirm the fee in the quote. The fee depends on the property and the assignment. Read what affects{" "}
+                    <InternalLink to="/home-appraisal-cost">home appraisal cost</InternalLink>, or call (267) 632-3162 if you want that quote.
+                  </p>
+                ) : (
+                  <p class="body-elegant text-muted-foreground">{item.a}</p>
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <p class="body-elegant mt-10">
+          GG Appraisals serves Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          We also prepare <InternalLink to="/appraisals">residential appraisals</InternalLink> for divorce, estates, refinancing, and tax appeals.
+          When you are ready, <InternalLink to="/request">request an appraisal</InternalLink> or call <a href="tel:2676323162" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">(267) 632-3162</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>

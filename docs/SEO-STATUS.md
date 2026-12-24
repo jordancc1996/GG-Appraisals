@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-24. Main: a708b03. Date refresh is live. Articles show Reviewed December 2026. `/tax-appeals` still shows 75%+ and $2,000. The live footer still shows only the Google icon.
+Last updated: 2026-12-24. Main: b7713f3. Date refresh is live. Articles show Reviewed December 2026. `/tax-appeals` still shows 75%+ and $2,000. The live footer still shows only the Google icon. Branch `rental-property-appraisal` adds `/rental-property-appraisal` and is waiting for owner approval.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -287,13 +287,24 @@ Last updated: 2026-12-24. Main: a708b03. Date refresh is live. Articles show Rev
 - Actual results: merged to main as `a708b03`. Live `/articles` and the 8 articles show Reviewed December 2026. Live `/tax-appeals` shows Success Statistics, 75%+, $2,000, and the main meta description. Live homepage footer shows the Google icon. Live sitemap has 45 URLs, all 200.
 - Follow-up: Search Console sitemap and indexing requests. Check `docs/yearly-review.md` on the listed months.
 
+## Rental property appraisal (2026-12-24)
+- Affected pages: `/rental-property-appraisal` (new); every page footer; `/appraisals`; `/home-appraisal-cost`; `/faq/what-types-of-properties-do-you-appraise`; `/education/choose-market-part-2`
+- Files: `src/pages/rental-property-appraisal.astro`, Footer, appraisals, home-appraisal-cost, faq slug template, choose-market-part-2, cannibalization registry, AGENTS.md, CLAUDE.md, approved-differences, SEO-STATUS
+- Change: new service page for rental homes, 2-4 unit buildings, and storefronts with apartments above. No price. Grammar fix on choose-market-part-2.
+- Why: owner asked to build `/rental-property-appraisal` and push the branch without merging
+- Expected impact: a dedicated URL for rental property appraisal searches, with sitewide footer links
+- Validation: `npm run build` 47 pages; `npm run check` 0 errors, 3 hints from gitignored `docs/reports`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 46 URLs including `/rental-property-appraisal`; at 390px scrollWidth equals clientWidth 390
+- Actual results: not live. Merge waits for owner approval.
+- Follow-up: owner review of the preview. After merge, request indexing for `/rental-property-appraisal`.
+
 ## Open items (in order)
-1. Create staging branch when the first Tier 3 stage is needed
-2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
-4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
-6. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
+1. Owner approval to merge `rental-property-appraisal`
+2. Create staging branch when the first Tier 3 stage is needed
+3. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
+4. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
+5. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
+6. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+7. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
