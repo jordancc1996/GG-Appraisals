@@ -5,7 +5,7 @@ Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23
 
 ## Synonym groups
 
-appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | date-of-death ≈ date of death ≈ retrospective | estate ≈ estate-settlement ≈ probate | divorce ≈ marital ≈ separation | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
+appraisal ≈ appraisals ≈ valuation ≈ valuations | pre-listing ≈ prelisting ≈ listing ≈ seller | date-of-death ≈ date of death ≈ retrospective | estate ≈ estate-settlement ≈ probate | divorce ≈ marital ≈ separation | cost ≈ fee ≈ price ≈ pricing | home ≈ house ≈ residential ≈ property | tax-appeal ≈ tax-appeals ≈ property-tax | market-insights ≈ home-values | education ≈ guide ≈ guides | faq ≈ questions
 
 Default CBI groups do not apply to this site.
 
@@ -82,6 +82,7 @@ Default CBI groups do not apply to this site.
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
 | `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
 | `/divorce-appraisal` | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
+| `/home-appraisal-cost` (pending preview approval) | home appraisal cost | appraisal fee, appraisal quote Philadelphia, what affects appraisal cost | how much does an appraisal cost, home appraisals |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -112,3 +113,13 @@ Default CBI groups do not apply to this site.
 5. Safe slug: `/divorce-appraisal`. Specificity token divorce. No adjective, year, or stop word. Two words.
 6. Keyword ownership: primary divorce appraisal. Secondary: divorce appraisal Philadelphia, marital home appraisal, independent opinion of value. Forbidden: home appraisals, when do you need a home appraisal, date-of-death appraisal.
 7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.
+
+## Check: home appraisal cost (2026-12-23)
+
+1. Topic: Home Appraisal Cost in Philadelphia. Audience: people comparing quotes in the Philadelphia area. Angle: what changes the fee, with no price on the page.
+2. Slug collision: `/faq/how-much-does-appraisal-cost` already owns appraisal cost. Cost ≈ fee ≈ price. A standalone cost page would share that primary keyword.
+3. Overlap scores: `/faq/how-much-does-appraisal-cost` 86. Score over 60 would be OUTCOME C if both pages stayed live.
+4. H2 hidden risk: no existing H2 is "home appraisal cost". The FAQ listing has the question "How much does an appraisal cost?"
+5. Safe slug: `/home-appraisal-cost`. Specificity token home. No adjective, year, or stop word. Three words.
+6. Keyword ownership: primary home appraisal cost. Secondary: appraisal fee, appraisal quote Philadelphia, what affects appraisal cost. Forbidden: how much does an appraisal cost as a second standalone page, home appraisals.
+7. Publish decision: OUTCOME C if both URLs stay. Owner decision: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Remove the FAQ page, redirect it permanently to the new page, and keep the question with a short answer on `/faq` that links to the new page. The two URLs then do not compete. Waiting on preview approval. Do not merge until the owner approves.

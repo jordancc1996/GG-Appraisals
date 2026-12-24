@@ -9,10 +9,12 @@ import { breadcrumbJsonLd } from "../../lib/site";
 
 export async function getStaticPaths() {
   const faqs = await getCollection("faqs");
-  return faqs.map((faq) => ({
-    params: { slug: faq.data.slug },
-    props: { faq },
-  }));
+  return faqs
+    .filter((faq) => faq.data.slug !== "how-much-does-appraisal-cost")
+    .map((faq) => ({
+      params: { slug: faq.data.slug },
+      props: { faq },
+    }));
 }
 
 const { faq } = Astro.props;
@@ -104,7 +106,7 @@ const schema = [
               <div class="space-y-4">
                 {relatedFAQs.map((relatedFaq) => (
                   <a
-                    href={`/faq/${relatedFaq.data.slug}`}
+                    href={relatedFaq.data.slug === "how-much-does-appraisal-cost" ? "/home-appraisal-cost" : `/faq/${relatedFaq.data.slug}`}
                     class="block p-6 bg-card border border-border/50 rounded-lg hover:border-primary/50 hover:shadow-md transition-all group"
                   >
                     <h3 class="text-lg font-semibold text-foreground group-hover:text-primary transition-colors mb-2">

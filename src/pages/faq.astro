@@ -4,6 +4,7 @@ import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
 import { breadcrumbJsonLd } from "../lib/site";
 
 const faqs = (await getCollection("faqs")).sort(
@@ -85,15 +86,25 @@ const schema = [
                 <ul class="space-y-4">
                   {categoryFaqs.map((faq) => (
                     <li>
-                      <a
-                        href={`/faq/${faq.data.slug}`}
-                        class="group flex items-start gap-3 p-4 rounded-md hover:bg-muted/50 transition-colors"
-                      >
-                        <ChevronRight class="w-5 h-5 text-primary mt-0.5 group-hover:translate-x-1 transition-transform" />
-                        <span class="text-lg font-medium text-foreground group-hover:text-primary transition-colors">
-                          {faq.data.question}
-                        </span>
-                      </a>
+                      {faq.data.slug === "how-much-does-appraisal-cost" ? (
+                        <div class="p-4">
+                          <p class="text-lg font-medium text-foreground mb-2">{faq.data.question}</p>
+                          <p class="text-muted-foreground">
+                            The fee depends on the property and how much work the assignment takes. Read what affects{" "}
+                            <InternalLink to="/home-appraisal-cost">home appraisal cost</InternalLink>, then request a quote for your home.
+                          </p>
+                        </div>
+                      ) : (
+                        <a
+                          href={`/faq/${faq.data.slug}`}
+                          class="group flex items-start gap-3 p-4 rounded-md hover:bg-muted/50 transition-colors"
+                        >
+                          <ChevronRight class="w-5 h-5 text-primary mt-0.5 group-hover:translate-x-1 transition-transform" />
+                          <span class="text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+                            {faq.data.question}
+                          </span>
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>

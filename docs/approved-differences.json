@@ -2300,6 +2300,11 @@
       "id": "divorce-preview-follow-up",
       "path": "/divorce-appraisal",
       "summary": "The report goes to whoever ordered it. Does not take sides stays once in the table and once in What a Divorce Appraisal Cannot Do. Appraisals and article court wording is updated."
+    },
+    {
+      "id": "home-appraisal-cost-page",
+      "path": "/home-appraisal-cost",
+      "summary": "New /home-appraisal-cost page with no price. It replaces /faq/how-much-does-appraisal-cost, which permanently redirects to the new page. /faq keeps the question and a short answer that links to the new page."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: f512581. `/divorce-appraisal` is live.
+Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `appraisal-cost` waits for preview approval.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -231,12 +231,23 @@ Last updated: 2026-12-23. Main: f512581. `/divorce-appraisal` is live.
 - Actual results: merged to main as `f512581`. Live `https://www.ggappraisals.com/divorce-appraisal` returns 200 with canonical `https://www.ggappraisals.com/divorce-appraisal` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page.
 - Follow-up: Search Console sitemap and indexing requests.
 
+## Home appraisal cost page (2026-12-23)
+- Affected pages: `/home-appraisal-cost`, `/faq`, `/faq/how-much-does-appraisal-cost`, `/appraisals`, `/pre-listing-appraisal`, and every page footer
+- Files: `src/pages/home-appraisal-cost.astro`, `src/pages/faq.astro`, `src/pages/faq/[slug].astro`, `src/content/faqs/how-much-does-appraisal-cost.md`, `src/pages/appraisals.astro`, `src/pages/pre-listing-appraisal.astro`, `src/components/Footer.astro`, `vercel.json`, `docs/knowledge/cannibalization-guard.md`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: added `/home-appraisal-cost` with no price. Removed the cost FAQ page and permanently redirected it to the new page. Kept the question and a short answer on `/faq`. Footer, `/appraisals`, and the pre-listing cost question link to the new page.
+- Why: owner asked for a cost page for people comparing quotes, replacing the FAQ so the two URLs do not compete
+- Expected impact: one cost URL, with the old FAQ URL sending visitors to the new page
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 45 URLs; canonical `https://www.ggappraisals.com/home-appraisal-cost`; 0 broken internal links; 0 `$` in visible text and page JSON-LD outside the site-wide LocalBusiness block; section word count 720; no sideways scroll at 390px
+- Actual results: not merged
+- Follow-up: owner preview approval before merge
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
 4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
 5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+6. Branch `appraisal-cost`: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Waiting on preview approval. Do not merge until the owner approves.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
