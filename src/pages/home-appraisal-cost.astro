@@ -1,0 +1,317 @@
+---
+import House from "@lucide/astro/icons/house";
+import CircleCheckBig from "@lucide/astro/icons/circle-check-big";
+import Phone from "@lucide/astro/icons/phone";
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import RelatedContent from "../components/RelatedContent.astro";
+import InternalLink from "../components/InternalLink.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/ui/Card.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import HeroBackground from "../components/HeroBackground.astro";
+import { breadcrumbJsonLd } from "../lib/site";
+import servicesHeroBg from "../assets/services-hero-bg.jpg";
+
+const costFactors = [
+  {
+    title: "A larger home",
+    text: "A larger home takes more time to inspect and measure. The fee follows that extra work.",
+  },
+  {
+    title: "2-4 units or a storefront with apartments above",
+    text: "More than one unit means more space to inspect and more rent or use details to review. A storefront with apartments above is quoted as that kind of property.",
+  },
+  {
+    title: "An unusual or historic home",
+    text: "An unusual layout or a historic home can take longer to compare with other sales. The appraiser spends more time on the property itself.",
+  },
+  {
+    title: "Few similar sales nearby",
+    text: "When few similar homes have sold nearby, the search for useful sales takes longer. That extra research is part of the assignment.",
+  },
+  {
+    title: "Extra land or outbuildings",
+    text: "Extra land, a barn, or other outbuildings add area and features to inspect. The quote covers that added work.",
+  },
+  {
+    title: "A past valuation date",
+    text: "A past date needs sales and market conditions from around that earlier day. That research can take longer than a current appraisal.",
+  },
+];
+
+const readyItems = [
+  "The property address",
+  "The property type",
+  "The approximate size",
+  "The number of units",
+  "Recent changes to the home",
+  "The purpose of the appraisal",
+  "The date needed",
+];
+
+const faqs = [
+  {
+    q: "Why don't you list a price?",
+    a: "Two homes on the same street can take very different amounts of work. We would rather quote your home than give you a number that changes later.",
+  },
+  {
+    q: "What do you need to give a quote?",
+    a: "Send the address, property type, approximate size, number of units, recent changes, the purpose, and the date needed. Call (267) 632-3162 if that is easier.",
+  },
+  {
+    q: "Does a higher value mean a higher fee?",
+    a: "No. Our fee never depends on the value we reach. Appraisers must stay independent.",
+  },
+  {
+    q: "Does a past date change the fee?",
+    a: "It can. A past valuation date needs sales from around that earlier day, and that research can take more work.",
+  },
+  {
+    q: "When do I get the quote?",
+    a: "We confirm the fee in the quote after we review the property details. Most reports then take 2-3 days.",
+  },
+];
+
+const relatedLinks = [
+  {
+    title: "Request an Appraisal",
+    description: "Send the property details and we will follow up with a quote.",
+    href: "/request",
+  },
+  {
+    title: "Our Appraisals",
+    description: "Residential appraisals for sales, estates, divorce, refinancing, and tax appeals.",
+    href: "/appraisals",
+  },
+  {
+    title: "Pre-Listing Appraisal",
+    description: "An independent opinion of value before you list the home.",
+    href: "/pre-listing-appraisal",
+  },
+];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Appraisals", href: "/appraisals" },
+  { label: "Home Appraisal Cost" },
+];
+
+const description =
+  "What affects home appraisal cost in Philadelphia? See how size, property type, condition, and purpose change the fee, then request a quote for your home.";
+
+const schema = [
+  breadcrumbJsonLd(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.ggappraisals.com/home-appraisal-cost#service",
+    name: "Home Appraisal Cost in Philadelphia",
+    serviceType: "Home Appraisal",
+    url: "https://www.ggappraisals.com/home-appraisal-cost",
+    description,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": "https://www.ggappraisals.com/#organization",
+      name: "GG Appraisals",
+      telephone: "+1-267-632-3162",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Philadelphia",
+        addressRegion: "PA",
+        addressCountry: "US",
+      },
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Philadelphia County" },
+      { "@type": "AdministrativeArea", name: "Montgomery County" },
+      { "@type": "AdministrativeArea", name: "Delaware County" },
+      { "@type": "AdministrativeArea", name: "Chester County" },
+      { "@type": "AdministrativeArea", name: "Bucks County" },
+    ],
+  },
+];
+---
+
+<Base
+  title="Home Appraisal Cost in Philadelphia"
+  description={description}
+  path="/home-appraisal-cost"
+  ogImage="/og/og-appraisals.jpg"
+  schema={schema}
+>
+  <Breadcrumb items={crumbs} includeJsonLd={false} />
+
+  <div class="min-h-screen">
+    <section class="section-padding relative bg-cover bg-center bg-no-repeat">
+      <HeroBackground src={servicesHeroBg} />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="container-luxury relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="heading-xl mb-6 text-white">Home Appraisal Cost in Philadelphia</h1>
+          <p class="body-lg text-white/90 mb-8">
+            Home appraisal cost depends on the property and how much work it takes.
+            GG Appraisals quotes each home after we review those details, for owners in Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/request">
+              <Button class="btn-luxury">Get a Quote</Button>
+            </a>
+            <a href="tel:2676323162" class="inline-flex items-center gap-2 text-white underline decoration-white/50 hover:decoration-white">
+              <Phone class="w-5 h-5" />
+              (267) 632-3162
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury">
+        <div class="text-center mb-16">
+          <h2 class="heading-lg mb-6">What Makes an Appraisal Cost More</h2>
+          <p class="body-lg text-muted-foreground max-w-3xl mx-auto">
+            The fee follows the work. These conditions usually mean more inspection time or more research. Condition and recent changes also matter, because they add notes, photos, and time on site.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {
+            costFactors.map((item) => (
+              <Card class="border-0 shadow-elegant">
+                <CardHeader>
+                  <div class="flex items-start space-x-4">
+                    <House class="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+                    <CardTitle class="heading-md">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p class="body-elegant text-muted-foreground">{item.text}</p>
+                </CardContent>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="heading-lg mb-6 text-center">Simpler and More Complex Assignments</h2>
+          <p class="body-lg text-muted-foreground mb-8">
+            Two homes can need very different amounts of work. The table compares the assignment, not a fee. A simpler file has a typical home, useful nearby sales, a standard lot, and a current date. A more complex file has extra units, thin sales, extra land, or a past date.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-background">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="p-4 font-semibold">Question</th>
+                  <th class="p-4 font-semibold">Simpler assignment</th>
+                  <th class="p-4 font-semibold">More complex assignment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td class="p-4">The home</td>
+                  <td class="p-4">A typical single-family home</td>
+                  <td class="p-4">A larger home, extra units, or an unusual layout</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">Nearby sales</td>
+                  <td class="p-4">Several similar recent sales</td>
+                  <td class="p-4">Few similar sales nearby</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4">The site</td>
+                  <td class="p-4">A standard lot</td>
+                  <td class="p-4">Extra land or outbuildings</td>
+                </tr>
+                <tr>
+                  <td class="p-4">The date</td>
+                  <td class="p-4">A current value</td>
+                  <td class="p-4">A past valuation date</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">Why the Purpose Matters</h2>
+        <p class="body-lg text-muted-foreground mb-6">
+          The purpose tells us what the report must cover. A sale, a divorce, an estate, and a tax appeal are different assignments. The same house can need a current value for a sale and a past value for an estate. Those are not the same amount of research, so the quote follows the purpose as well as the property.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+          A seller may want a <InternalLink to="/pre-listing-appraisal">pre-listing appraisal</InternalLink> before the home goes on the market.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+          Spouses and attorneys may need a <InternalLink to="/divorce-appraisal">divorce appraisal</InternalLink> for the home.
+        </p>
+        <p class="body-elegant text-muted-foreground mb-4">
+          Executors and heirs may need a <InternalLink to="/date-of-death-appraisal">date-of-death appraisal</InternalLink> for an estate.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          An owner appealing an assessment may need a <InternalLink to="/tax-appeals">tax appeal appraisal</InternalLink>. GG Appraisals provides the appraisal only.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-4xl">
+        <h2 class="heading-lg mb-6 text-center">What Does Not Change the Fee</h2>
+        <p class="body-lg text-muted-foreground mb-4">
+          Our fee never depends on the value we reach. Appraisers must stay independent.
+        </p>
+        <p class="body-elegant text-muted-foreground">
+          A higher opinion of value does not raise the fee. A lower opinion of value does not lower it. The quote follows the property and the work.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-6">What to Send Us for an Accurate Quote</h2>
+        <p class="body-elegant mb-6">
+          These details help us quote the home in front of us, not a generic property.
+        </p>
+        <div class="space-y-4">
+          {
+            readyItems.map((item) => (
+              <div class="flex items-start space-x-3">
+                <CircleCheckBig class="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-luxury-cream">
+      <div class="container-luxury max-w-3xl">
+        <h2 class="heading-lg mb-8 text-center">Questions About the Fee</h2>
+        <div class="space-y-8">
+          {
+            faqs.map((item) => (
+              <div>
+                <h3 class="heading-md mb-3">{item.q}</h3>
+                <p class="body-elegant text-muted-foreground">{item.a}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="body-elegant mt-10">
+          GG Appraisals serves Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties.
+          When you are ready, <InternalLink to="/request">get a quote</InternalLink> or call <a href="tel:2676323162" class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium">(267) 632-3162</a>.
+        </p>
+      </div>
+    </section>
+
+    <RelatedContent links={relatedLinks} title="Learn More" />
+  </div>
+</Base>

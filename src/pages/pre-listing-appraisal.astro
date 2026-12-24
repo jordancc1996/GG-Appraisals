@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "We confirm the price in the quote. The fee depends on the property and the assignment. Call (267) 632-3162 if you want that quote.",
+    a: "We confirm the fee in the quote. The fee depends on the property and the assignment. Read what affects home appraisal cost, or call (267) 632-3162 if you want that quote.",
   },
 ];
 
@@ -334,7 +334,14 @@ const description =
             faqs.map((item) => (
               <div>
                 <h3 class="heading-md mb-3">{item.q}</h3>
-                <p class="body-elegant text-muted-foreground">{item.a}</p>
+                {item.q === "How much does it cost?" ? (
+                  <p class="body-elegant text-muted-foreground">
+                    We confirm the fee in the quote. The fee depends on the property and the assignment. Read what affects{" "}
+                    <InternalLink to="/home-appraisal-cost">home appraisal cost</InternalLink>, or call (267) 632-3162 if you want that quote.
+                  </p>
+                ) : (
+                  <p class="body-elegant text-muted-foreground">{item.a}</p>
+                )}
               </div>
             ))
           }
