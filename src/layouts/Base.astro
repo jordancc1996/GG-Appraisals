@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AppraisalRequestForm from "../components/AppraisalRequestForm.astro";
-import { toWwwUrl } from "../lib/site";
+import { socialSameAs, toWwwUrl, twitterHandleFromSocialLinks } from "../lib/site";
 
 interface Props {
   title: string;
@@ -130,8 +130,10 @@ const localBusiness = {
     opens: "09:00",
     closes: "17:00",
   },
-  sameAs: ["https://www.google.com/maps?cid=3824472934282474500"],
+  sameAs: socialSameAs(),
 };
+
+const twitterHandle = twitterHandleFromSocialLinks();
 ---
 
 <!doctype html>
@@ -167,8 +169,8 @@ const localBusiness = {
     {ogType === "article" && <meta property="article:author" content="GG Appraisals" />}
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@gg_appraisals" />
-    <meta name="twitter:creator" content="@gg_appraisals" />
+    {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
+    {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
