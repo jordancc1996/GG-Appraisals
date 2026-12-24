@@ -52,6 +52,7 @@ Default CBI groups do not apply to this site.
 | https://www.ggappraisals.com/faq/what-types-of-properties-do-you-appraise | properties, appraise |
 | https://www.ggappraisals.com/market-insights | market, insights |
 | https://www.ggappraisals.com/date-of-death-appraisal | date-of-death, appraisal |
+| https://www.ggappraisals.com/divorce-appraisal | divorce, appraisal |
 | https://www.ggappraisals.com/pre-listing-appraisal | pre-listing, appraisal |
 | https://www.ggappraisals.com/privacy | privacy |
 | https://www.ggappraisals.com/request | request |
@@ -68,6 +69,7 @@ Default CBI groups do not apply to this site.
 - `/market-insights`: What Shapes Philadelphia Home Values; What Moves Home Values
 - `/education/how-properties-sold`: How Are Real Estate Properties Sold. H3 Phase 1: Pre-Listing (Seller's Preparation)
 - `/date-of-death-appraisal`: When You Need a Date-of-Death Appraisal; Tax Rules to Know; How a Past Date Works; Date-of-Death Appraisal and a Current-Value Appraisal; How a Date-of-Death Appraisal Works; What to Have Ready; What a Date-of-Death Appraisal Cannot Do; Questions Families Ask
+- `/divorce-appraisal`: When a Divorce Appraisal Helps; One Appraisal or Two; Choosing the Valuation Date; How a Divorce Appraisal Works; What to Have Ready; What a Divorce Appraisal Cannot Do; Questions Spouses Ask
 
 ## Keyword ownership
 
@@ -79,7 +81,7 @@ Default CBI groups do not apply to this site.
 | `/tax-appeals` | property tax appeals | tax appeal appraisal | pre-listing appraisal |
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
 | `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
-| `/divorce-appraisal` (pending preview approval) | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
+| `/divorce-appraisal` | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -109,4 +111,4 @@ Default CBI groups do not apply to this site.
 4. H2 hidden risk: no existing H2 is "divorce appraisal". The when-do-you-need article has H3 Divorce Settlements. Option D: proceed with minor overlap and link the article to the new page.
 5. Safe slug: `/divorce-appraisal`. Specificity token divorce. No adjective, year, or stop word. Two words.
 6. Keyword ownership: primary divorce appraisal. Secondary: divorce appraisal Philadelphia, marital home appraisal, independent opinion of value. Forbidden: home appraisals, when do you need a home appraisal, date-of-death appraisal.
-7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. Waiting on preview approval. Do not merge until the owner approves.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-23.

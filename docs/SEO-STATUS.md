@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Branch `divorce-appraisal` has the approved preview follow-up and is ready to merge.
+Last updated: 2026-12-23. Main: f512581. `/divorce-appraisal` is live.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -17,7 +17,7 @@ Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Bra
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
 - Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-- Divorce appraisal page is approved. Merge after checks pass.
+- Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -59,7 +59,7 @@ Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Bra
 | 2026-12-23 | Record the pre-listing appraisal merge and live-site checks | docs only | eccdee5 |
 | 2026-12-23 | Date-of-death appraisal page and approved preview follow-up | live checks passed | 7119bba |
 | 2026-12-23 | Record the date-of-death appraisal merge and live-site checks | docs only | aeee262 |
-| 2026-12-23 | Divorce appraisal page | local checks pending; waiting for preview approval | pending |
+| 2026-12-23 | Divorce appraisal page and approved preview follow-up | live checks passed | f512581 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -228,15 +228,15 @@ Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Bra
 - Why: owner asked for a divorce appraisal page for spouses and divorce attorneys in the Philadelphia area, then approved the preview with those follow-up changes
 - Expected impact: spouses and attorneys can find a dedicated divorce appraisal page.
 - Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 0 broken internal links; report-delivery copy present; "does not take sides" appears twice
-- Actual results: not merged yet
-- Follow-up: merge to main, then live 200, no noindex, and 45 sitemap URLs.
+- Actual results: merged to main as `f512581`. Live `https://www.ggappraisals.com/divorce-appraisal` returns 200 with canonical `https://www.ggappraisals.com/divorce-appraisal` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page.
+- Follow-up: Search Console sitemap and indexing requests.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
 4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-5. Merge the approved divorce appraisal page, then request indexing after the sitemap is submitted.
+5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
