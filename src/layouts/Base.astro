@@ -70,15 +70,31 @@ const localBusiness = {
     addressRegion: "PA",
     addressCountry: "US",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "39.9526",
-    longitude: "-75.1652",
-  },
   areaServed: [
     {
-      "@type": "State",
-      name: "Pennsylvania",
+      "@type": "AdministrativeArea",
+      name: "Philadelphia County",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Montgomery County",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Delaware County",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Chester County",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Bucks County",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
     },
   ],
   hasOfferCatalog: {
@@ -114,7 +130,7 @@ const localBusiness = {
     opens: "09:00",
     closes: "17:00",
   },
-  sameAs: [],
+  sameAs: ["https://www.google.com/maps?cid=3824472934282474500"],
 };
 ---
 
