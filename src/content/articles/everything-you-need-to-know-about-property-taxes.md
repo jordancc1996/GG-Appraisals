@@ -13,7 +13,7 @@ order: 8
 ---
 ## Understanding Property Taxes
 
-Cotality reported that U.S. single-family property tax bills rose an average of 27% from 2019 to 2024. ATTOM reported that the average single-family tax bill rose from $3,561 in 2019 to $4,427 in 2025. Rising property taxes can be experienced throughout the United States.
+<a href="https://www.cotality.com/insights/articles/why-did-property-taxes-go-up-2024" class="inline-link" target="_blank" rel="noopener noreferrer">Cotality</a> reported that U.S. single-family property tax bills rose an average of 27% from 2019 to 2024. <a href="https://www.attomdata.com/news/market-trends/home-sales-prices/2025-annual-tax-report/" class="inline-link" target="_blank" rel="noopener noreferrer">ATTOM</a> reported an average single-family tax bill of $4,427 in 2025. Rising property taxes can be experienced throughout the United States.
 
 ### What Do Property Taxes Typically Pay For?
 
@@ -44,11 +44,11 @@ Property taxes are typically based on the assessed value of your property multip
 
 The homestead exemption reduces your property's assessed value if it's your primary residence. The exemption amount varies by state. Some states offer a flat dollar reduction while others provide a percentage reduction.
 
-For example, in Philadelphia the homestead exemption reduces the taxable portion of your property assessment by $100,000 if you own a home and use it as your primary residence. You can apply online, by phone, or by mail. The deadline is December 1. Homes with a 10-year residential abatement are not eligible.
+For example, in Philadelphia the <a href="https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption/" class="inline-link" target="_blank" rel="noopener noreferrer">homestead exemption</a> reduces the taxable portion of your property assessment by $100,000 if you own a home and use it as your primary residence. You can apply online, by phone, or by mail. The deadline is December 1. Homes with a 10-year residential abatement are not eligible.
 
 ### Senior Exemptions
 
-Many states offer additional exemptions for homeowners over 65. These may include tax freezes or tax deferrals. Philadelphia's Senior Citizen Real Estate Tax Freeze can stop the bill from rising if the owner meets age and income rules. Apply through the Philadelphia Tax Center or by mail. The deadline is September 30.
+Many states offer additional exemptions for homeowners over 65. These may include tax freezes or tax deferrals. Philadelphia's <a href="https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/" class="inline-link" target="_blank" rel="noopener noreferrer">Senior Citizen Real Estate Tax Freeze</a> can stop the bill from rising if the owner meets age and income rules. Apply through the Philadelphia Tax Center or by mail. The deadline is September 30.
 
 ### Disabled Homeowner Exemptions
 
@@ -56,19 +56,19 @@ Special exemptions for disabled homeowners are available and are similar to the 
 
 ### Veteran Exemptions
 
-Tax exemptions are available for disabled veterans. The exemption is for an honorably discharged veteran who is 100% disabled, has a financial need, served during wartime, lives in Pennsylvania, and uses the home as the principal dwelling. Apply through the county veterans office.
+Tax exemptions are available for disabled veterans. The <a href="https://www.phila.gov/departments/office-of-property-assessment/tax-exemptions-and-abatements/" class="inline-link" target="_blank" rel="noopener noreferrer">Disabled Veterans Tax Exemption</a> is for an honorably discharged veteran who is 100% disabled, has a financial need, served during wartime, lives in Pennsylvania, and uses the home as the principal dwelling. Apply through the county veterans office. The state rules are on the <a href="https://www.pa.gov/agencies/dmva/pennsylvania-veterans/pa-vetconnect/state-veterans-programs/financial-assistance/retx" class="inline-link" target="_blank" rel="noopener noreferrer">PA Department of Military and Veterans Affairs</a> page.
 
 ### Low-Income or Hardship Exemptions
 
 Many jurisdictions offer relief programs for low-income homeowners. If a person's property tax bill exceeds a certain percentage of their income, they can receive a partial or complete tax break.
 
-In Philadelphia, you can apply for a Real Estate Tax Freeze which will stop your bill from increasing if you meet income requirements regardless of age. You must own and live in the property as a primary residence. Under the low-income real estate tax freeze, the amount of property tax you pay each year will not increase even if your property assessment or the tax rate changes. Income limits apply. Current limits on the city page are $33,500 for a single owner and $41,500 for a married couple. The deadline is September 30. To apply, you need to submit proof of income and proof of residency to the Philadelphia Tax Center.
+In Philadelphia, you can apply for a <a href="https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/apply-for-the-low-income-real-estate-tax-freeze/" class="inline-link" target="_blank" rel="noopener noreferrer">Real Estate Tax Freeze</a> which will stop your bill from increasing if you meet income requirements regardless of age. You must own and live in the property as a primary residence. Under the low-income real estate tax freeze, the amount of property tax you pay each year will not increase even if your property assessment or the tax rate changes. Income limits apply. Current limits on the city page are $33,500 for a single owner and $41,500 for a married couple. The deadline is September 30. To apply, you need to submit proof of income and proof of residency to the Philadelphia Tax Center.
 
 ### Property Tax Appeals
 
 The most reliable and simple way to appeal your taxes is to get a real estate appraisal. According to the <a href="https://www.ntu.org/foundation/tax-page/are-you-paying-too-much-in-taxes" class="inline-link" target="_blank" rel="noopener noreferrer">National Taxpayers Union Foundation</a>, experts estimate that between 30 and 60 percent of taxable property in the United States is over-assessed, and typically fewer than 5 percent of taxpayers challenge their assessments.
 
-In Philadelphia, an owner may request a First Level Review with the Office of Property Assessment, file a formal appeal with the Board of Revision of Taxes, or both. Formal appeals are due the first Monday in October. Other Pennsylvania counties use their own boards and deadlines.
+In Philadelphia, an owner may request a <a href="https://www.phila.gov/services/property-lots-housing/property-taxes/appeal-a-property-assessment/" class="inline-link" target="_blank" rel="noopener noreferrer">First Level Review</a> with the Office of Property Assessment, file a formal appeal with the <a href="https://www.phila.gov/departments/board-of-revision-of-taxes/property-assessment-appeals/" class="inline-link" target="_blank" rel="noopener noreferrer">Board of Revision of Taxes</a>, or both. Formal appeals are due the first Monday in October. Other Pennsylvania counties use their own boards and deadlines.
 
 ### Using Comparable Sales to Support a Lower Value
 
@@ -98,7 +98,7 @@ Ensure your property is correctly classified. Misclassification can result in mu
 
 Check with your local municipality for any other exemptions. In Philadelphia, there are tax abatements available for new construction and recently renovated properties. The abatements are designed to help revitalize communities, retain residents, attract home and business owners to Philadelphia, and reduce development costs for commercial and residential projects.
 
-Philadelphia has a 30-month development abatement and 10-year residential abatements. Apply with the Office of Property Assessment.
+Philadelphia has a <a href="https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-a-property-tax-abatement/" class="inline-link" target="_blank" rel="noopener noreferrer">30-month development abatement and 10-year residential abatements</a>. Apply with the Office of Property Assessment.
 
 ### Check for Other Local Exemptions
 

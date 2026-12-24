@@ -12,6 +12,7 @@ import CardTitle from "../components/ui/CardTitle.astro";
 import CardContent from "../components/ui/CardContent.astro";
 import HeroBackground from "../components/HeroBackground.astro";
 import RenovationFinancingForm from "../components/RenovationFinancingForm.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 import { breadcrumbJsonLd } from "../lib/site";
 import contactHeroBg from "../assets/contact-hero-bg.jpg";
 
@@ -37,7 +38,13 @@ const contactMethods = [
 const serviceAreas = [
   {
     state: "Pennsylvania",
-    counties: ["Philadelphia County", "Montgomery County", "Delaware County"],
+    counties: [
+      "Philadelphia County",
+      "Montgomery County",
+      "Delaware County",
+      "Chester County",
+      "Bucks County",
+    ],
     coverage: "Greater Philadelphia metropolitan area",
   },
 ];
@@ -152,6 +159,11 @@ const description =
                 </CardHeader>
                 <CardContent class="space-y-3">
                   <p class="text-lg font-semibold">{method.primary}</p>
+                  {method.icon === "phone" && (
+                    <div class="flex justify-center">
+                      <SocialLinks tone="contact" />
+                    </div>
+                  )}
                   <p class="text-sm text-muted-foreground">{method.secondary}</p>
                   <p class="body-elegant">{method.description}</p>
                   {method.title === "Request Form" && (
@@ -188,6 +200,16 @@ const description =
                           </div>
                         ))}
                       </div>
+                      <p class="mt-4">
+                        <a
+                          href="https://www.google.com/maps?cid=3824472934282474500"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary transition-colors font-medium"
+                        >
+                          Find us on Google
+                        </a>
+                      </p>
                     </div>
                   ))
                 }

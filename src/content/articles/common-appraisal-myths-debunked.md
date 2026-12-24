@@ -45,7 +45,7 @@ Automated Valuation Models (AVMs) have significant limitations:
 - **No Property Inspection:** AVMs can't see condition or updates
 - **Data Quality Issues:** Relies on often-inaccurate public records
 - **Algorithm Limitations:** Can't assess quality of renovations
-- **Wide Error Margins:** Zillow reports a nationwide median error rate of 1.80% for on-market homes and 7.24% for off-market homes.
+- **Wide Error Margins:** <a href="https://www.zillow.com/zestimate/" class="inline-link" target="_blank" rel="noopener noreferrer">Zillow</a> reports a nationwide median error rate of 1.80% for on-market homes and 7.24% for off-market homes.
 - **Unique Features:** Algorithms struggle with custom or unusual homes
 
 Use AVMs as a starting point, but never as a substitute for professional appraisals.
@@ -60,7 +60,7 @@ Use AVMs as a starting point, but never as a substitute for professional apprais
 
 Improvements rarely return 100% of their cost:
 
-- **ROI Varies:** The 2025 Cost vs. Value report lists a national cost recouped of 113% for a minor midrange kitchen remodel, 51% for a major midrange kitchen remodel, and 36% for an upscale major kitchen remodel.
+- **ROI Varies:** The <a href="https://www.jlconline.com/cost-vs-value/2025/" class="inline-link" target="_blank" rel="noopener noreferrer">2025 Cost vs. Value report</a> lists a national cost recouped of 113% for a minor midrange kitchen remodel, 51% for a major midrange kitchen remodel, and 36% for an upscale major kitchen remodel.
 - **Over-Improvement:** Upgrades beyond neighborhood standards add less value
 - **Personal Taste:** Highly customized improvements may not appeal to all buyers
 - **Market Conditions:** Improvement value depends on buyer demand

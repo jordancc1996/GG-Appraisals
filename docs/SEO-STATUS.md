@@ -1,10 +1,10 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
+Last updated: 2026-12-23. Main: 3b45d2e. Medium and Substack icons are in socialLinks. The live footer still shows only the Google icon.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
-- Business details (this site only): GG Appraisals, Pennsylvania, (267) 632-3162
+- Business details (this site only): GG Appraisals, Philadelphia, PA, (267) 632-3162. Serving Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties. No street address or ZIP is published.
 - Facts file: none yet · Navigation data: header and footer components · Photo registry: none yet
 
 ## Protected facts and wording
@@ -62,6 +62,9 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 | 2026-12-23 | Record the date-of-death appraisal merge and live-site checks | docs only | aeee262 |
 | 2026-12-23 | Divorce appraisal page and approved preview follow-up | live checks passed | f512581 |
 | 2026-12-23 | Home appraisal cost page replaces the cost FAQ | live checks passed | 72d2833 |
+| 2026-12-23 | Local info, Google profile, and header menu at 1280px | live checks passed | 5f24a6f |
+| 2026-12-23 | Social profile icons from socialLinks, Google only until other URLs are pasted | live checks passed | e15fe23 |
+| 2026-12-23 | Medium and Substack added to socialLinks, hidden until URLs are pasted | live checks passed | 3b45d2e |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -243,18 +246,48 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 - Actual results: merged to main as `72d2833`. Live `https://www.ggappraisals.com/home-appraisal-cost` returns 200 with canonical `https://www.ggappraisals.com/home-appraisal-cost` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page. `/faq/how-much-does-appraisal-cost` returns 308 to `/home-appraisal-cost` in one hop.
 - Follow-up: Search Console sitemap and indexing requests.
 
-## Date refresh (2026-12-23)
+## Local info, Google profile, and header menu (2026-12-23)
+- Affected pages: every page footer and header; `/contact`; site-wide LocalBusiness JSON-LD
+- Files: `src/components/Footer.astro`, `src/components/Header.astro`, `src/layouts/Base.astro`, `src/pages/contact.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: footer location is Philadelphia, PA, with the five counties named. `/contact` Service Areas lists all five counties. Footer and `/contact` link to the Google Business Profile. LocalBusiness JSON-LD drops city-center geo, lists the five counties, and sets sameAs. The header full menu appears at 1280px.
+- Why: owner approved these local-info, Google profile, and header overflow changes
+- Expected impact: visitors and Google see the Philadelphia service area and the Business Profile; the Request Appraisal link is no longer cut off between 1024px and 1279px
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors, 1 hint from gitignored `docs/reports/mock-mixed-use-forms.mjs`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 122 JSON-LD blocks on 46 pages parsed with 0 errors; LocalBusiness has Philadelphia/PA, no street, no ZIP, no geo, five AdministrativeArea counties in Pennsylvania, sameAs Google CID; menu checks passed at 390, 1024, 1100, 1279, 1280 and 1440 on `/` and `/contact`
+- Actual results: merged to main as `5f24a6f`. Live `https://www.ggappraisals.com/` and `/contact` return 200 with `index, follow`. Footer shows Philadelphia, PA, the five counties, Licensed Appraiser, and Find us on Google. `/contact` Service Areas lists all five counties. LocalBusiness JSON-LD has no geo, lists the five counties, and sameAs is the Google CID URL. Header uses `xl` menu classes.
+- Follow-up: Search Console sitemap and indexing requests.
+
+## Social profile icons (2026-12-23)
+- Affected pages: every page footer; `/contact`; site-wide LocalBusiness JSON-LD and twitter tags
+- Files: `src/lib/site.ts`, `src/components/SocialLinks.astro`, `src/components/Footer.astro`, `src/pages/contact.astro`, `src/layouts/Base.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: social icons render from `socialLinks`. Only Google has a URL. The footer Google text link is replaced by the Google icon. `/contact` keeps Find us on Google and adds the icons near the phone number. `sameAs` uses filled social URLs. Twitter site and creator tags appear only when the X URL is set.
+- Why: owner approved a single list of social profile links with icons that stay hidden until a URL is pasted
+- Expected impact: Google Business Profile stays linked; other networks can be added later without a layout change
+- Validation: sample links for all seven networks rendered; tap areas 44px; non-https Facebook URL failed the build with a clear message; after emptying the sample URLs, `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; only Google icon remains; twitter:site and twitter:creator omitted while X is empty
+- Actual results: merged to main as `e15fe23`. Live homepage footer shows only the Google icon. `/contact` keeps Find us on Google and shows the Google icon near the phone number. twitter:site and twitter:creator are omitted while the X URL is empty.
+- Follow-up: paste Facebook, Instagram, LinkedIn, YouTube, X, TikTok, Medium, and Substack URLs in `src/lib/site.ts` when those profiles exist.
+
+## Medium and Substack social icons (2026-12-23)
+- Affected pages: every page footer; `/contact`; site-wide LocalBusiness JSON-LD
+- Files: `src/lib/site.ts`, `src/components/SocialLinks.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: `socialLinks` adds Medium and Substack after TikTok. Icons stay hidden until a URL is pasted. Subdomain URLs are allowed.
+- Why: owner asked to add Medium and Substack to the social links
+- Expected impact: those profiles can be added later without another layout change
+- Validation: nine sample links rendered, including `https://ggappraisals.substack.com`; labels `GG Appraisals on Medium` and `GG Appraisals on Substack`; `sameAs` included all nine URLs; at 390px the footer wrapped 7+2 and `/contact` wrapped 6+3, with 44px tap areas and no clipping; non-https Medium and Substack URLs failed the build; after emptying the sample URLs, `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; only Google remains
+- Actual results: merged to main as `3b45d2e`. Live homepage, `/contact`, and `/about` return 200. The live footer shows only the Google icon. `/contact` keeps Find us on Google and shows the Google icon near the phone number. `sameAs` is the Google CID URL.
+- Follow-up: paste Medium and Substack URLs in `src/lib/site.ts` when those profiles exist. Subdomain URLs such as `https://name.substack.com` are allowed.
+
+## Date refresh (2026-12-24)
 - Affected pages: all pages (footer year script); `/articles` and the 8 articles; `/tax-appeals`; `/privacy`; `/education/property-taxes`; `/education/analyze-deal`; `/education/how-properties-sold`; `/education/modeling`; `/education/replacement-cost`; `/education/cap-rate`; `/education/learning-principles`; `/education/choose-market-part-1`; `/education/choose-market-part-2`
-- Files: article markdown, article templates, content schema, Footer, privacy, tax-appeals, education pages listed above, AGENTS.md, CLAUDE.md, approved-differences
-- Change: approved review-table copy; original publish dates kept; reviewed dates added; privacy names Formcarry and Ahrefs
-- Why: owner approved the date-refresh review table
+- Files: article markdown, article templates, content schema, Footer, privacy, education pages listed above, `docs/yearly-review.md`, AGENTS.md, CLAUDE.md, approved-differences
+- Change: approved review-table copy; original publish dates kept; reviewed dates added; privacy names Formcarry and Ahrefs and links the Ahrefs analytics page. `/tax-appeals` keeps the Success Statistics card and meta description from main, including 75%+ and $2,000. The property tax article uses ATTOM's 2025 average bill of $4,427 and links each Philadelphia program to phila.gov. The myths article links Zillow and the 2025 Cost vs. Value report.
+- Why: owner approved the date-refresh preview with those follow-up changes
 - Expected impact: dated claims match current sources; footer year can change on January 1 without a deploy
-- Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; article JSON-LD keeps original datePublished and uses dateModified 2026-12-23; listing and article pages show Reviewed December 2026; footer HTML year 2026; with the browser clock set to January 1, 2027 the footer shows 2027
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors, 2 hints from gitignored `docs/reports`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 8/8 articles and `/articles` show Reviewed December 2026; JSON-LD keeps original `datePublished` and `dateModified` 2026-12-23; `/tax-appeals` shows Success Statistics, 75%+, $2,000 and 2-3 Days; 19/19 source URLs returned 200; with the browser clock set to January 1, 2027 the footer shows 2027
 - Actual results: not merged
-- Follow-up: owner preview approval before merge
+- Follow-up: merge after checks pass
 
 ## Open items (in order)
-1. Approve or reject the `date-refresh` preview. Do not merge until the owner approves.
+1. Finish the `date-refresh` checks, then merge if they pass.
 2. Create staging branch when the first Tier 3 stage is needed
 3. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 4. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.

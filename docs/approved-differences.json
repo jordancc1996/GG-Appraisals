@@ -2307,8 +2307,23 @@
       "summary": "New /home-appraisal-cost page with no price. It replaces /faq/how-much-does-appraisal-cost, which permanently redirects to the new page. /faq keeps the question and a short answer that links to the new page."
     },
     {
+      "id": "local-info-philadelphia-counties-google-header",
+      "path": "/",
+      "summary": "Footer shows Philadelphia, PA and the five counties. Contact Service Areas lists all five counties. Footer and contact link to the Google Business Profile. LocalBusiness JSON-LD drops city-center geo, lists the five counties, and sets sameAs. The header full menu appears at 1280px."
+    },
+    {
+      "id": "social-links-icons",
+      "path": "/",
+      "summary": "Footer and /contact show social icons for filled socialLinks URLs. The footer Google text link is replaced by the Google icon. sameAs and twitter tags follow the filled URLs."
+    },
+    {
+      "id": "social-links-medium-substack",
+      "path": "/",
+      "summary": "socialLinks adds Medium and Substack after TikTok. Their icons stay hidden until a URL is pasted. Subdomain URLs are allowed."
+    },
+    {
       "id": "date-refresh",
-      "summary": "Footer HTML keeps the build year and a small script updates it to the visitor's year. Articles keep the original publish date. Article pages and cards show Reviewed December 2026. Outdated article, tax, and education figures are replaced or removed. /tax-appeals no longer shows 75%+ or $2,000. The privacy policy names Formcarry and Ahrefs."
+      "summary": "Footer HTML keeps the build year and a small script updates it to the visitor's year. Articles keep the original publish date. Article pages and cards show Reviewed December 2026. Outdated article, tax, and education figures are replaced or removed. /tax-appeals keeps 75%+ and $2,000. The privacy policy names Formcarry and Ahrefs."
     }
   ]
 }
