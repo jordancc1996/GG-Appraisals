@@ -4,7 +4,7 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
-- Business details (this site only): GG Appraisals, Pennsylvania, (267) 632-3162
+- Business details (this site only): GG Appraisals, Philadelphia, PA, (267) 632-3162. Serving Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties. No street address or ZIP is published.
 - Facts file: none yet · Navigation data: header and footer components · Photo registry: none yet
 
 ## Protected facts and wording
@@ -242,6 +242,16 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 - Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 45 URLs; canonical `https://www.ggappraisals.com/home-appraisal-cost`; 0 broken internal links; 0 `$` in visible text and page JSON-LD outside the site-wide LocalBusiness block; section word count 720; no sideways scroll at 390px
 - Actual results: merged to main as `72d2833`. Live `https://www.ggappraisals.com/home-appraisal-cost` returns 200 with canonical `https://www.ggappraisals.com/home-appraisal-cost` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page. `/faq/how-much-does-appraisal-cost` returns 308 to `/home-appraisal-cost` in one hop.
 - Follow-up: Search Console sitemap and indexing requests.
+
+## Local info, Google profile, and header menu (2026-12-23)
+- Affected pages: every page footer and header; `/contact`; site-wide LocalBusiness JSON-LD
+- Files: `src/components/Footer.astro`, `src/components/Header.astro`, `src/layouts/Base.astro`, `src/pages/contact.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: footer location is Philadelphia, PA, with the five counties named. `/contact` Service Areas lists all five counties. Footer and `/contact` link to the Google Business Profile. LocalBusiness JSON-LD drops city-center geo, lists the five counties, and sets sameAs. The header full menu appears at 1280px.
+- Why: owner approved these local-info, Google profile, and header overflow changes
+- Expected impact: visitors and Google see the Philadelphia service area and the Business Profile; the Request Appraisal link is no longer cut off between 1024px and 1279px
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors, 1 hint from gitignored `docs/reports/mock-mixed-use-forms.mjs`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 122 JSON-LD blocks on 46 pages parsed with 0 errors; LocalBusiness has Philadelphia/PA, no street, no ZIP, no geo, five AdministrativeArea counties in Pennsylvania, sameAs Google CID; menu checks passed at 390, 1024, 1100, 1279, 1280 and 1440 on `/` and `/contact`
+- Actual results: not live yet
+- Follow-up: merge after checks pass, then live HTML check
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
