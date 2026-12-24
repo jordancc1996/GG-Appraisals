@@ -38,7 +38,7 @@ const whenItHelps = [
   },
   {
     title: "Rental or second properties",
-    text: "A rental or second home can be part of the same discussion. Each property can be appraised on its own, with the same written report for both sides.",
+    text: "A rental or second home can be part of the same discussion. Each property can be appraised on its own.",
   },
 ];
 
@@ -51,7 +51,7 @@ const processSteps = [
   {
     step: 2,
     title: "Inspection",
-    text: "A licensed appraiser visits the home when access is available. Both spouses may arrange access. The appraiser does not take sides.",
+    text: "A licensed appraiser visits the home when access is available. Both spouses may arrange access.",
   },
   {
     step: 3,
@@ -61,7 +61,7 @@ const processSteps = [
   {
     step: 4,
     title: "Report",
-    text: "Both sides receive the written divorce appraisal. Most reports take 2-3 days. A past date may take longer.",
+    text: "We send the written appraisal to whoever ordered it. If you order one together, you both receive it. Most reports take 2-3 days. A past date may take longer.",
   },
 ];
 
@@ -77,7 +77,7 @@ const readyItems = [
 const faqs = [
   {
     q: "What if my spouse won't allow access?",
-    a: "The appraiser needs access to inspect the home. If access is refused, tell us and speak with your attorney. We do not take sides, and we do not enter a home without permission.",
+    a: "The appraiser needs access to inspect the home. If access is refused, tell us and speak with your attorney. We do not enter a home without permission.",
   },
   {
     q: "Can you appraise the home as of our separation date?",
@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     q: "Who usually orders a divorce appraisal?",
-    a: "A spouse, both spouses, or an attorney may request one. The report is a written opinion of value for both sides to review.",
+    a: "A spouse, both spouses, or an attorney may request one. We send the written appraisal to whoever ordered it.",
   },
   {
     q: "Should we share one appraisal or hire two?",
@@ -93,11 +93,15 @@ const faqs = [
   },
   {
     q: "Do I need to be there for the inspection?",
-    a: "Someone needs to provide access. Either spouse may be present. The appraiser inspects the home and does not take sides.",
+    a: "Someone needs to provide access. Either spouse may be present. The appraiser inspects the home.",
   },
   {
     q: "How long does the report take?",
     a: "Most reports take 2-3 days. A past date may take longer.",
+  },
+  {
+    q: "Will my spouse see the report?",
+    a: "We send it only to the person or attorney who ordered it, unless they ask us to share it. Your attorney can tell you what must be shared.",
   },
 ];
 
@@ -246,7 +250,7 @@ const schema = [
                 </tr>
                 <tr class="border-b border-border">
                   <td class="p-4">The report</td>
-                  <td class="p-4">One written value for both sides to review</td>
+                  <td class="p-4">One written value, sent to whoever ordered it</td>
                   <td class="p-4">Two written values, which may differ</td>
                 </tr>
                 <tr class="border-b border-border">
@@ -257,7 +261,7 @@ const schema = [
                 <tr>
                   <td class="p-4">The appraiser's role</td>
                   <td class="p-4">Independent. The appraiser does not take sides</td>
-                  <td class="p-4">Each appraiser is independent and does not take sides</td>
+                  <td class="p-4">Each appraiser is independent</td>
                 </tr>
               </tbody>
             </table>
@@ -311,7 +315,7 @@ const schema = [
           <div>
             <h2 class="heading-lg mb-6">What to Have Ready</h2>
             <p class="body-elegant mb-6">
-              These items help the appraiser prepare a written value that both sides can review.
+              These items help the appraiser prepare a written value for the person who ordered it.
             </p>
             <div class="space-y-4">
               {
@@ -333,7 +337,7 @@ const schema = [
               It is not legal advice. Questions about the divorce itself belong with your attorney.
             </p>
             <p class="body-elegant">
-              The appraiser does not take sides. The same report is for both spouses and their attorneys.
+              The appraiser does not take sides. Our opinion of value is the same no matter who hires us.
             </p>
           </div>
         </div>

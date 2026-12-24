@@ -130,7 +130,7 @@ Real estate investors need appraisals for:
 
 Licensed Pennsylvania appraisers provide:
 
-- **Credibility:** Accepted by lenders, courts, and government agencies
+- **Credibility:** Used by homeowners, lenders, and attorneys
 - **Accuracy:** Thorough analysis of market data and conditions
 - **Documentation:** Detailed reports supporting the valuation
 - **Objectivity:** Unbiased third-party assessment

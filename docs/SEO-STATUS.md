@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Branch `divorce-appraisal` is waiting on preview approval.
+Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Branch `divorce-appraisal` has the approved preview follow-up and is ready to merge.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -17,7 +17,7 @@ Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Bra
 ## Waiting on
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
 - Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-- Divorce appraisal page on branch `divorce-appraisal`, waiting on preview approval. Do not merge until the owner approves.
+- Divorce appraisal page is approved. Merge after checks pass.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -224,19 +224,19 @@ Last updated: 2026-12-23. Main: aeee262. `/date-of-death-appraisal` is live. Bra
 ## Divorce appraisal page (2026-12-23)
 - Affected pages: `/divorce-appraisal`, `/appraisals`, `/articles/when-do-you-need-a-home-appraisal`, and every page footer
 - Files: `src/pages/divorce-appraisal.astro`, `src/pages/appraisals.astro`, `src/components/Footer.astro`, `src/content/articles/when-do-you-need-a-home-appraisal.md`, `docs/knowledge/cannibalization-guard.md`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
-- Change: added `/divorce-appraisal` after a cannibalization check with outcome B. Footer Divorce Appraisals, the Divorce and Legal Settlements card, and the divorce article section link to the new page. On `/appraisals`, court-acceptance wording is removed from the card, meta description, and JSON-LD.
-- Why: owner asked for a divorce appraisal page for spouses and divorce attorneys in the Philadelphia area
-- Expected impact: spouses and attorneys can find a dedicated divorce appraisal page. The page is not live until the owner approves the preview and the branch is merged.
-- Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 45 URLs; canonical `https://www.ggappraisals.com/divorce-appraisal`; 0 broken internal links; page body 853 words; `/appraisals` description 152 characters
-- Actual results: not merged
-- Follow-up: wait for owner preview approval. Do not merge until then.
+- Change: added `/divorce-appraisal` after a cannibalization check with outcome B. Footer Divorce Appraisals, the Divorce and Legal Settlements card, and the divorce article section link to the new page. On `/appraisals`, court-acceptance wording is removed from the card, meta description, and JSON-LD. After preview approval: the report goes to whoever ordered it, "does not take sides" stays twice, and remaining court wording on `/appraisals` and the when-do-you-need article is updated.
+- Why: owner asked for a divorce appraisal page for spouses and divorce attorneys in the Philadelphia area, then approved the preview with those follow-up changes
+- Expected impact: spouses and attorneys can find a dedicated divorce appraisal page.
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 0 broken internal links; report-delivery copy present; "does not take sides" appears twice
+- Actual results: not merged yet
+- Follow-up: merge to main, then live 200, no noindex, and 45 sitemap URLs.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
 4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-5. Divorce appraisal page on branch `divorce-appraisal`. Waiting on preview approval. Do not merge until the owner approves.
+5. Merge the approved divorce appraisal page, then request indexing after the sitemap is submitted.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
