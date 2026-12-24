@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 5f24a6f. Local info, Google profile, and 1280px header menu are live.
+Last updated: 2026-12-23. Main: e15fe23. Social profile icons are live, with only the Google icon shown.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -63,6 +63,7 @@ Last updated: 2026-12-23. Main: 5f24a6f. Local info, Google profile, and 1280px 
 | 2026-12-23 | Divorce appraisal page and approved preview follow-up | live checks passed | f512581 |
 | 2026-12-23 | Home appraisal cost page replaces the cost FAQ | live checks passed | 72d2833 |
 | 2026-12-23 | Local info, Google profile, and header menu at 1280px | live checks passed | 5f24a6f |
+| 2026-12-23 | Social profile icons from socialLinks, Google only until other URLs are pasted | live checks passed | e15fe23 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -261,8 +262,8 @@ Last updated: 2026-12-23. Main: 5f24a6f. Local info, Google profile, and 1280px 
 - Why: owner approved a single list of social profile links with icons that stay hidden until a URL is pasted
 - Expected impact: Google Business Profile stays linked; other networks can be added later without a layout change
 - Validation: sample links for all seven networks rendered; tap areas 44px; non-https Facebook URL failed the build with a clear message; after emptying the sample URLs, `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; only Google icon remains; twitter:site and twitter:creator omitted while X is empty
-- Actual results: not live yet
-- Follow-up: merge after checks pass, then live footer check
+- Actual results: merged to main as `e15fe23`. Live homepage footer shows only the Google icon. `/contact` keeps Find us on Google and shows the Google icon near the phone number. twitter:site and twitter:creator are omitted while the X URL is empty.
+- Follow-up: paste Facebook, Instagram, LinkedIn, YouTube, X, and TikTok URLs in `src/lib/site.ts` when those profiles exist.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
