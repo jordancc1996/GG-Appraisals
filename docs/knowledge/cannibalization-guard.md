@@ -1,7 +1,7 @@
 # Cannibalization guard
 
 Site: https://www.ggappraisals.com
-Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/date-of-death-appraisal` the live sitemap lists 44 URLs.
+Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/home-appraisal-cost` replaced `/faq/how-much-does-appraisal-cost`, the live sitemap lists 45 URLs.
 
 ## Synonym groups
 
@@ -46,7 +46,7 @@ Default CBI groups do not apply to this site.
 | https://www.ggappraisals.com/faq/do-you-offer-renovation-financing-referrals | renovation, financing |
 | https://www.ggappraisals.com/faq/do-you-provide-estate-settlement-appraisals | estate, settlement, appraisals |
 | https://www.ggappraisals.com/faq/how-long-does-residential-appraisal-take | residential, appraisal |
-| https://www.ggappraisals.com/faq/how-much-does-appraisal-cost | appraisal, cost |
+| https://www.ggappraisals.com/home-appraisal-cost | home, appraisal, cost |
 | https://www.ggappraisals.com/faq/what-areas-do-you-serve | areas, serve |
 | https://www.ggappraisals.com/faq/what-information-needed-for-appraisal | information, appraisal |
 | https://www.ggappraisals.com/faq/what-types-of-properties-do-you-appraise | properties, appraise |
@@ -70,6 +70,7 @@ Default CBI groups do not apply to this site.
 - `/education/how-properties-sold`: How Are Real Estate Properties Sold. H3 Phase 1: Pre-Listing (Seller's Preparation)
 - `/date-of-death-appraisal`: When You Need a Date-of-Death Appraisal; Tax Rules to Know; How a Past Date Works; Date-of-Death Appraisal and a Current-Value Appraisal; How a Date-of-Death Appraisal Works; What to Have Ready; What a Date-of-Death Appraisal Cannot Do; Questions Families Ask
 - `/divorce-appraisal`: When a Divorce Appraisal Helps; One Appraisal or Two; Choosing the Valuation Date; How a Divorce Appraisal Works; What to Have Ready; What a Divorce Appraisal Cannot Do; Questions Spouses Ask
+- `/home-appraisal-cost`: What Makes an Appraisal Cost More; Simpler and More Complex Assignments; Why the Purpose Matters; What Does Not Change the Fee; What to Send Us for an Accurate Quote; Questions About the Fee
 
 ## Keyword ownership
 
@@ -82,7 +83,7 @@ Default CBI groups do not apply to this site.
 | `/pre-listing-appraisal` | pre-listing appraisal | pre-listing appraisal Philadelphia, seller appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, preparing your home for an appraisal |
 | `/date-of-death-appraisal` | date-of-death appraisal | date-of-death appraisal Philadelphia, estate appraisal, retrospective appraisal | estate settlement appraisals, home appraisals, when do you need a home appraisal |
 | `/divorce-appraisal` | divorce appraisal | divorce appraisal Philadelphia, marital home appraisal, independent opinion of value | home appraisals, when do you need a home appraisal, date-of-death appraisal |
-| `/home-appraisal-cost` (pending preview approval) | home appraisal cost | appraisal fee, appraisal quote Philadelphia, what affects appraisal cost | how much does an appraisal cost, home appraisals |
+| `/home-appraisal-cost` | home appraisal cost | appraisal fee, appraisal quote Philadelphia, what affects appraisal cost | how much does an appraisal cost, home appraisals |
 
 ## Check: pre-listing appraisal (2026-12-23)
 
@@ -122,4 +123,4 @@ Default CBI groups do not apply to this site.
 4. H2 hidden risk: no existing H2 is "home appraisal cost". The FAQ listing has the question "How much does an appraisal cost?"
 5. Safe slug: `/home-appraisal-cost`. Specificity token home. No adjective, year, or stop word. Three words.
 6. Keyword ownership: primary home appraisal cost. Secondary: appraisal fee, appraisal quote Philadelphia, what affects appraisal cost. Forbidden: how much does an appraisal cost as a second standalone page, home appraisals.
-7. Publish decision: OUTCOME C if both URLs stay. Owner decision: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Remove the FAQ page, redirect it permanently to the new page, and keep the question with a short answer on `/faq` that links to the new page. The two URLs then do not compete. Waiting on preview approval. Do not merge until the owner approves.
+7. Publish decision: OUTCOME C if both URLs stay. Owner decision: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Remove the FAQ page, redirect it permanently to the new page, and keep the question with a short answer on `/faq` that links to the new page. The two URLs then do not compete. The owner approved publication on 2026-12-23.

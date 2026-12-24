@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `appraisal-cost` waits for preview approval.
+Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -18,6 +18,7 @@ Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `a
 - Google Search Console: submit https://www.ggappraisals.com/sitemap-index.xml and request indexing for `/`, `/appraisals`, `/request` and `/tax-appeals`.
 - Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
 - Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+- Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Baseline and target keywords (dated, from Search Console)
 | Page | Keyword | Monthly searches | Baseline position (date) |
@@ -60,6 +61,7 @@ Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `a
 | 2026-12-23 | Date-of-death appraisal page and approved preview follow-up | live checks passed | 7119bba |
 | 2026-12-23 | Record the date-of-death appraisal merge and live-site checks | docs only | aeee262 |
 | 2026-12-23 | Divorce appraisal page and approved preview follow-up | live checks passed | f512581 |
+| 2026-12-23 | Home appraisal cost page replaces the cost FAQ | live checks passed | 72d2833 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -238,8 +240,8 @@ Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `a
 - Why: owner asked for a cost page for people comparing quotes, replacing the FAQ so the two URLs do not compete
 - Expected impact: one cost URL, with the old FAQ URL sending visitors to the new page
 - Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; sitemap 45 URLs; canonical `https://www.ggappraisals.com/home-appraisal-cost`; 0 broken internal links; 0 `$` in visible text and page JSON-LD outside the site-wide LocalBusiness block; section word count 720; no sideways scroll at 390px
-- Actual results: not merged
-- Follow-up: owner preview approval before merge
+- Actual results: merged to main as `72d2833`. Live `https://www.ggappraisals.com/home-appraisal-cost` returns 200 with canonical `https://www.ggappraisals.com/home-appraisal-cost` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page. `/faq/how-much-does-appraisal-cost` returns 308 to `/home-appraisal-cost` in one hop.
+- Follow-up: Search Console sitemap and indexing requests.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
@@ -247,7 +249,7 @@ Last updated: 2026-12-23. Main: 10be66c. `/divorce-appraisal` is live. Branch `a
 3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
 4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
 5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
-6. Branch `appraisal-cost`: `/home-appraisal-cost` replaces `/faq/how-much-does-appraisal-cost`. Waiting on preview approval. Do not merge until the owner approves.
+6. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
