@@ -1,7 +1,7 @@
 # Cannibalization guard
 
 Site: https://www.ggappraisals.com
-Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/home-appraisal-cost` replaced `/faq/how-much-does-appraisal-cost`, the live sitemap lists 45 URLs. `/rental-property-appraisal` is registered on the rental-property-appraisal branch and is not live until the owner approves the merge.
+Source: live sitemap at https://www.ggappraisals.com/sitemap-0.xml on 2026-12-23. After `/home-appraisal-cost` replaced `/faq/how-much-does-appraisal-cost`, the live sitemap listed 45 URLs. After `/rental-property-appraisal` merged on 2026-12-24, the live sitemap lists 46 URLs.
 
 ## Synonym groups
 
@@ -136,4 +136,4 @@ Default CBI groups do not apply to this site.
 4. H2 hidden risk: no existing H2 is "rental property appraisal". `/appraisals` has a card titled Investment Property Analysis. `/divorce-appraisal` mentions a rental or second home in body copy. Option D: proceed with minor overlap and link the overlapping pages to the new page.
 5. Safe slug: `/rental-property-appraisal`. Specificity token rental. No adjective, year, or stop word. Three words.
 6. Keyword ownership: primary rental property appraisal. Secondary: rental appraisal Philadelphia, 2-4 unit appraisal, mixed-use appraisal. Forbidden: home appraisals, pre-listing appraisal, divorce appraisal, date-of-death appraisal, home appraisal cost.
-7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner asked to build and push the branch. Merge waits for owner approval.
+7. Publish decision: OUTCOME B. Proceed with the specificity token already in the slug, and link from the overlapping pages. The owner approved publication on 2026-12-24.
