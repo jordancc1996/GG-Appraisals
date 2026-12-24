@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
+Last updated: 2026-12-23. Main: 5f24a6f. Local info, Google profile, and 1280px header menu are live.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -62,6 +62,7 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 | 2026-12-23 | Record the date-of-death appraisal merge and live-site checks | docs only | aeee262 |
 | 2026-12-23 | Divorce appraisal page and approved preview follow-up | live checks passed | f512581 |
 | 2026-12-23 | Home appraisal cost page replaces the cost FAQ | live checks passed | 72d2833 |
+| 2026-12-23 | Local info, Google profile, and header menu at 1280px | live checks passed | 5f24a6f |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -250,8 +251,8 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 - Why: owner approved these local-info, Google profile, and header overflow changes
 - Expected impact: visitors and Google see the Philadelphia service area and the Business Profile; the Request Appraisal link is no longer cut off between 1024px and 1279px
 - Validation: `npm run build` 46 pages; `npm run check` 0 errors, 1 hint from gitignored `docs/reports/mock-mixed-use-forms.mjs`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 122 JSON-LD blocks on 46 pages parsed with 0 errors; LocalBusiness has Philadelphia/PA, no street, no ZIP, no geo, five AdministrativeArea counties in Pennsylvania, sameAs Google CID; menu checks passed at 390, 1024, 1100, 1279, 1280 and 1440 on `/` and `/contact`
-- Actual results: not live yet
-- Follow-up: merge after checks pass, then live HTML check
+- Actual results: merged to main as `5f24a6f`. Live `https://www.ggappraisals.com/` and `/contact` return 200 with `index, follow`. Footer shows Philadelphia, PA, the five counties, Licensed Appraiser, and Find us on Google. `/contact` Service Areas lists all five counties. LocalBusiness JSON-LD has no geo, lists the five counties, and sameAs is the Google CID URL. Header uses `xl` menu classes.
+- Follow-up: Search Console sitemap and indexing requests.
 
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
