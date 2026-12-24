@@ -276,13 +276,24 @@ Last updated: 2026-12-23. Main: 3b45d2e. Medium and Substack icons are in social
 - Actual results: merged to main as `3b45d2e`. Live homepage, `/contact`, and `/about` return 200. The live footer shows only the Google icon. `/contact` keeps Find us on Google and shows the Google icon near the phone number. `sameAs` is the Google CID URL.
 - Follow-up: paste Medium and Substack URLs in `src/lib/site.ts` when those profiles exist. Subdomain URLs such as `https://name.substack.com` are allowed.
 
+## Date refresh (2026-12-24)
+- Affected pages: all pages (footer year script); `/articles` and the 8 articles; `/tax-appeals`; `/privacy`; `/education/property-taxes`; `/education/analyze-deal`; `/education/how-properties-sold`; `/education/modeling`; `/education/replacement-cost`; `/education/cap-rate`; `/education/learning-principles`; `/education/choose-market-part-1`; `/education/choose-market-part-2`
+- Files: article markdown, article templates, content schema, Footer, privacy, education pages listed above, `docs/yearly-review.md`, AGENTS.md, CLAUDE.md, approved-differences
+- Change: approved review-table copy; original publish dates kept; reviewed dates added; privacy names Formcarry and Ahrefs and links the Ahrefs analytics page. `/tax-appeals` keeps the Success Statistics card and meta description from main, including 75%+ and $2,000. The property tax article uses ATTOM's 2025 average bill of $4,427 and links each Philadelphia program to phila.gov. The myths article links Zillow and the 2025 Cost vs. Value report.
+- Why: owner approved the date-refresh preview with those follow-up changes
+- Expected impact: dated claims match current sources; footer year can change on January 1 without a deploy
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors, 2 hints from gitignored `docs/reports`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 8/8 articles and `/articles` show Reviewed December 2026; JSON-LD keeps original `datePublished` and `dateModified` 2026-12-23; `/tax-appeals` shows Success Statistics, 75%+, $2,000 and 2-3 Days; 19/19 source URLs returned 200; with the browser clock set to January 1, 2027 the footer shows 2027
+- Actual results: not merged
+- Follow-up: merge after checks pass
+
 ## Open items (in order)
-1. Create staging branch when the first Tier 3 stage is needed
-2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
-4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
-6. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
+1. Finish the `date-refresh` checks, then merge if they pass.
+2. Create staging branch when the first Tier 3 stage is needed
+3. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
+4. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
+5. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
+6. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+7. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

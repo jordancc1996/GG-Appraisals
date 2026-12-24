@@ -4,6 +4,7 @@ listTitle: "Getting a HELOC with bad credit"
 excerpt: "Learn the requirements, strategies, and alternatives for securing a Home Equity Line of Credit even with a low credit score."
 description: "Learn the requirements, strategies, and alternatives for getting a HELOC with bad credit, including equity, debt-to-income ratio, and home value."
 date: 2025-11-24
+reviewed: 2026-12-23
 readTime: "8 min read"
 author: "GG Appraisals Team"
 category: "Financing"
@@ -27,25 +28,25 @@ order: 7
 <p>Medical bills, job loss, or any other financial emergencies can make the HELOC a necessary means to an end.</p>
 
 <h3>Minimum Credit Score for HELOC</h3>
-<p>Most HELOC lenders require a minimum credit score of 620, but most mortgage brokers can work around a low credit score depending on other metrics of the applicant's financial health. Loans are typically qualified on gross income, and if the homeowner has a paid-off house, they have strong leverage even with lower income.</p>
+<p>Each lender sets its own credit score rule. Ask the lender what score it requires. Loans are typically qualified on gross income, and if the homeowner has a paid-off house, they have strong leverage even with lower income.</p>
 
 <h2>Getting a HELOC with Bad Credit: Definition and Possibility</h2>
-<p>Bad credit in this context is considered a 580 FICO score or lower. It will be difficult to get a HELOC with sub-580 credit scores, but there are options available to help you secure financing.</p>
+<p>A low credit score can make approval harder and can raise the rate. Each lender sets its own rules.</p>
 
 <h2>Key Factors HELOC Lenders Consider</h2>
 <p>When evaluating borrowers with bad credit, lenders carefully assess multiple financial factors:</p>
 
 <h3>Home Equity</h3>
-<p>A homeowner with low credit typically requires an LTV (loan-to-value ratio) of 65%. For example, for a house where the owner is looking for a $500,000 loan, the appraisal would need to come in at about $770,000. This calculation isn't black and white, and other factors play into the loan as well.</p>
+<p>The lender sets how much equity must remain in the home. A HELOC is typically based on a percentage of the home's appraised value, minus the remaining mortgage balance.</p>
 
 <h3>Debt to Income Ratio (DTI)</h3>
-<p>Most lenders want DTI ratios no more than 40% usually, and with a low credit score (580 FICO Score), lenders will want below 30%.</p>
+<p>The lender reviews income and debts. A lower debt load can help an application.</p>
 
 <h3>Income and Employment</h3>
 <p>Stable income and regular employment are important when you have a low credit score because this gives the lender confidence that you will have income to pay back the loan.</p>
 
 <h3>Current Interest Rate</h3>
-<p>If you had the pleasure of refinancing or purchasing a house with a mortgage during the COVID pandemic and your interest rate is 2.75% to 3%, a HELOC is ill-advised. The low interest rates from the pandemic will never come back, so adding a second mortgage on your house via HELOC should be the last option you consider.</p>
+<p>If your current mortgage rate is much lower than today's rates, compare the HELOC rate with your mortgage rate before you borrow.</p>
 
 <h2>Is Pursuing a HELOC with Bad Credit a Good Idea?</h2>
 <p>Depending on the situation, it may be a bad idea. The borrower's credit score can make a big difference in rates and terms for the HELOC. If the situation is dire and the borrower needs the capital quickly, the HELOC may be the best way to remedy their situation.</p>
@@ -54,7 +55,7 @@ order: 7
 <ul class="pros-list">
 <li><span class="pro-icon">✓</span> Access to large amounts of capital by leveraging your house at relatively low rates compared to unsecured loans or credit cards</li>
 <li><span class="pro-icon">✓</span> Flexibility to draw funds as needed</li>
-<li><span class="pro-icon">✓</span> Potential tax deductions if funds are used for eligible home improvements</li>
+<li><span class="pro-icon">✓</span> Interest may be deductible only if the money is used to buy, build, or substantially improve the home that secures the loan. Ask a tax advisor.</li>
 </ul>
 
 <h2>Cons of HELOC</h2>
@@ -74,16 +75,13 @@ order: 7
 <p>If possible, pay down debt to reduce your DTI ratio and make yourself more attractive to lenders.</p>
 
 <h3>Step 3: Determine the Amount You Need to Borrow</h3>
-<div class="formula-box">
-<strong>Formula:</strong> (Home Value × 65%) – Outstanding Mortgage Balance = Potential HELOC amount
-</div>
-<p>Some lenders have a maximum loan-to-value ratio of 80%, but with a low credit score, this number is most likely 65%.</p>
+<p>The lender sets how much equity must remain. Ask the lender what amount it will consider based on the appraisal and the remaining mortgage balance.</p>
 
 <h3>Step 4: Shop Around for Lenders</h3>
 <p>Contact credit unions, local banks, online lenders, and community banks. The smaller banks may be more willing to work with you if you have a lower credit score.</p>
 
 <h3>Step 5: Gather Necessary Documents</h3>
-<p>The typical HELOC application process usually takes 4-8 weeks and includes a home appraisal to confirm your property's value. You'll need:</p>
+<p>A HELOC application often includes a home appraisal to confirm your property's value. You'll need:</p>
 <ul>
 <li>Pay stubs and tax returns</li>
 <li>Bank statements</li>
@@ -104,7 +102,7 @@ order: 7
 <h3>Estimating Your Home Value</h3>
 <p>When applying for a HELOC, especially with bad credit, having an accurate appraisal is crucial. A professional appraisal establishes your home's current market value, which directly impacts how much you can borrow and the terms you'll receive.</p>
 
-<p>The best tool I recommend people use to gauge your potential home value before an appraisal is "Wells Fargo Real Estate Estimator" or ask a Real Estate Agent that you know to pull potential comparables for your property. Some lenders also offer HELOC prequalifications with soft credit checks to see estimated offers without hurting your score.</p>
+<p>An online estimate or an agent's comparable sales can give a starting figure. Neither replaces an appraisal. Some lenders also offer HELOC prequalifications with soft credit checks to see estimated offers without hurting your score.</p>
 
 <p>Understanding your options and preparing thoroughly gives you the best chance of securing a HELOC even with challenging credit circumstances. Professional guidance from both lenders and <a href="https://www.ggappraisals.com/" class="inline-link">licensed appraisers</a> can help navigate this complex process successfully.</p>
 </div>

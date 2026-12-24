@@ -3,6 +3,7 @@ title: "When Do You Need a Home Appraisal?"
 excerpt: "Discover the common scenarios requiring a professional home appraisal, from refinancing to estate planning."
 description: "A professional home appraisal gives an objective market value for purchases, refinancing, tax appeals, divorce, estates, and other legal needs."
 date: 2024-03-10
+reviewed: 2026-12-23
 readTime: "4 min read"
 author: "GG Appraisals Team"
 category: "Homeowners"

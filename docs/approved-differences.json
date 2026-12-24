@@ -2320,6 +2320,10 @@
       "id": "social-links-medium-substack",
       "path": "/",
       "summary": "socialLinks adds Medium and Substack after TikTok. Their icons stay hidden until a URL is pasted. Subdomain URLs are allowed."
+    },
+    {
+      "id": "date-refresh",
+      "summary": "Footer HTML keeps the build year and a small script updates it to the visitor's year. Articles keep the original publish date. Article pages and cards show Reviewed December 2026. Outdated article, tax, and education figures are replaced or removed. /tax-appeals keeps 75%+ and $2,000. The privacy policy names Formcarry and Ahrefs."
     }
   ]
 }

@@ -3,6 +3,7 @@ title: "Preparing Your Home for an Appraisal"
 excerpt: "Simple steps homeowners can take to ensure their property is ready for a professional appraisal inspection."
 description: "Simple steps to prepare a home for a professional appraisal inspection, from timing and access to documents, repairs, and what the appraiser sees."
 date: 2024-02-20
+reviewed: 2026-12-23
 readTime: "4 min read"
 author: "GG Appraisals Team"
 category: "Homeowners"
