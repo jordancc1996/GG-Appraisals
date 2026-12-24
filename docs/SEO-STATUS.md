@@ -243,13 +243,24 @@ Last updated: 2026-12-23. Main: 72d2833. `/home-appraisal-cost` is live.
 - Actual results: merged to main as `72d2833`. Live `https://www.ggappraisals.com/home-appraisal-cost` returns 200 with canonical `https://www.ggappraisals.com/home-appraisal-cost` and robots `index, follow`. Live sitemap has 45 URLs and includes the new page. `/faq/how-much-does-appraisal-cost` returns 308 to `/home-appraisal-cost` in one hop.
 - Follow-up: Search Console sitemap and indexing requests.
 
+## Date refresh (2026-12-23)
+- Affected pages: all pages (footer year script); `/articles` and the 8 articles; `/tax-appeals`; `/privacy`; `/education/property-taxes`; `/education/analyze-deal`; `/education/how-properties-sold`; `/education/modeling`; `/education/replacement-cost`; `/education/cap-rate`; `/education/learning-principles`; `/education/choose-market-part-1`; `/education/choose-market-part-2`
+- Files: article markdown, article templates, content schema, Footer, privacy, tax-appeals, education pages listed above, AGENTS.md, CLAUDE.md, approved-differences
+- Change: approved review-table copy; original publish dates kept; reviewed dates added; privacy names Formcarry and Ahrefs
+- Why: owner approved the date-refresh review table
+- Expected impact: dated claims match current sources; footer year can change on January 1 without a deploy
+- Validation: `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; article JSON-LD keeps original datePublished and uses dateModified 2026-12-23; listing and article pages show Reviewed December 2026; footer HTML year 2026; with the browser clock set to January 1, 2027 the footer shows 2027
+- Actual results: not merged
+- Follow-up: owner preview approval before merge
+
 ## Open items (in order)
-1. Create staging branch when the first Tier 3 stage is needed
-2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
-4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
-6. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
+1. Approve or reject the `date-refresh` preview. Do not merge until the owner approves.
+2. Create staging branch when the first Tier 3 stage is needed
+3. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
+4. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
+5. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
+6. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+7. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence

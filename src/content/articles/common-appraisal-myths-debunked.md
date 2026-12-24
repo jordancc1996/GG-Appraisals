@@ -3,6 +3,7 @@ title: "Common Appraisal Myths Debunked"
 excerpt: "Separating fact from fiction about property appraisals and understanding what really affects your home's value."
 description: "Separate fact from fiction about property appraisals, including assessed value, online estimates, remodeling costs, and what affects home value."
 date: 2024-02-28
+reviewed: 2026-12-23
 readTime: "5 min read"
 author: "GG Appraisals Team"
 category: "Education"
@@ -29,7 +30,7 @@ Property tax assessments and market value are completely different:
 - **Different Purpose:** Tax assessments aim for equitable taxation, not market accuracy
 - **Market Changes:** Real estate markets change faster than assessment cycles
 
-In Pennsylvania, reassessments can lag behind market changes by 5-10 years in some counties.
+Pennsylvania does not require counties to reassess on a set cycle. Some counties have gone decades without a countywide reassessment.
 
 ### Myth #2: Zillow's Zestimate Is Accurate
 
@@ -44,7 +45,7 @@ Automated Valuation Models (AVMs) have significant limitations:
 - **No Property Inspection:** AVMs can't see condition or updates
 - **Data Quality Issues:** Relies on often-inaccurate public records
 - **Algorithm Limitations:** Can't assess quality of renovations
-- **Wide Error Margins:** Zillow acknowledges median error rates of 5-7%
+- **Wide Error Margins:** Zillow reports a nationwide median error rate of 1.80% for on-market homes and 7.24% for off-market homes.
 - **Unique Features:** Algorithms struggle with custom or unusual homes
 
 Use AVMs as a starting point, but never as a substitute for professional appraisals.
@@ -59,7 +60,7 @@ Use AVMs as a starting point, but never as a substitute for professional apprais
 
 Improvements rarely return 100% of their cost:
 
-- **ROI Varies:** Kitchen remodels typically return 60-80% of cost
+- **ROI Varies:** The 2025 Cost vs. Value report lists a national cost recouped of 113% for a minor midrange kitchen remodel, 51% for a major midrange kitchen remodel, and 36% for an upscale major kitchen remodel.
 - **Over-Improvement:** Upgrades beyond neighborhood standards add less value
 - **Personal Taste:** Highly customized improvements may not appeal to all buyers
 - **Market Conditions:** Improvement value depends on buyer demand
@@ -110,7 +111,7 @@ Appraisal involves professional judgment:
 - **Comparable Selection:** Different appraisers may select different comps
 - **Adjustment Amounts:** Professional judgment on adjustment values
 - **Market Interpretation:** Analyzing market trends involves expertise
-- **Reasonable Range:** Most appraisals fall within 3-5% of each other
+- **Reasonable Range:** Appraisers can reach different values when they select different comparables or adjustments
 - **Supporting Data:** All conclusions must be supported by market evidence
 
 ### Myth #7: You Can't Challenge an Appraisal

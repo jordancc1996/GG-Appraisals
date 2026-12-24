@@ -11,6 +11,7 @@ const articles = defineCollection({
       excerpt: z.string(),
       description: z.string(),
       date: z.coerce.date(),
+      reviewed: z.coerce.date(),
       readTime: z.string(),
       author: z.string(),
       category: z.string(),

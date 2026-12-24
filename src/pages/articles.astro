@@ -41,13 +41,12 @@ const schema = [
   },
 ];
 
-function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", {
+function formatReviewed(date: Date) {
+  return `Reviewed ${date.toLocaleDateString("en-US", {
     month: "long",
-    day: "numeric",
     year: "numeric",
     timeZone: "UTC",
-  });
+  })}`;
 }
 ---
 
@@ -112,7 +111,7 @@ function formatDate(date: Date) {
                     <div class="flex items-center justify-between">
                       <div class="flex items-center space-x-2 text-sm text-muted-foreground">
                         <Calendar size={16} />
-                        <span>{formatDate(article.data.date)}</span>
+                        <span>{formatReviewed(article.data.reviewed)}</span>
                       </div>
                       <a href={`/articles/${article.id}`}>
                         <Button variant="ghost" size="sm" class="group-hover:text-primary">

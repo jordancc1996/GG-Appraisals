@@ -3,6 +3,7 @@ title: "The Appraisal Process: What to Expect"
 excerpt: "A comprehensive guide to the residential appraisal process, from initial contact to final report delivery."
 description: "See what happens during a residential appraisal in Pennsylvania, from the first contact and inspection to analysis and final report delivery."
 date: 2024-03-05
+reviewed: 2026-12-23
 readTime: "6 min read"
 author: "GG Appraisals Team"
 category: "Process"

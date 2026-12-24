@@ -2305,6 +2305,10 @@
       "id": "home-appraisal-cost-page",
       "path": "/home-appraisal-cost",
       "summary": "New /home-appraisal-cost page with no price. It replaces /faq/how-much-does-appraisal-cost, which permanently redirects to the new page. /faq keeps the question and a short answer that links to the new page."
+    },
+    {
+      "id": "date-refresh",
+      "summary": "Footer HTML keeps the build year and a small script updates it to the visitor's year. Articles keep the original publish date. Article pages and cards show Reviewed December 2026. Outdated article, tax, and education figures are replaced or removed. /tax-appeals no longer shows 75%+ or $2,000. The privacy policy names Formcarry and Ahrefs."
     }
   ]
 }
