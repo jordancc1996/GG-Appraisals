@@ -25,9 +25,9 @@ const scenarios = [
     icon: "scale",
     title: "Divorce & Legal Settlements",
     description:
-      "Going through a divorce or estate settlement? Get a court-admissible appraisal that both parties and attorneys can trust. Our detailed reports meet all judicial standards.",
+      "Going through a divorce? A divorce appraisal gives both spouses a clear written report that both sides and their attorneys can review.",
     whyChooseUs:
-      "We understand the sensitivity of legal matters and deliver unbiased, professional valuations accepted in Pennsylvania courts.",
+      "We understand the sensitivity of these matters and prepare a clear written report that both sides and their attorneys can review.",
     turnaround: "2-3 days",
   },
   {
@@ -133,7 +133,7 @@ const includes = [
   "Property photos & documentation",
   "Professional consultation",
   "Secure digital delivery in 2-3 days",
-  "Court & lender acceptable format",
+  "Clear written report for lenders and attorneys",
 ];
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "Appraisals" }];
@@ -179,7 +179,7 @@ const schema = [
           itemOffered: {
             "@type": "Service",
             name: "Divorce & Estate Appraisals",
-            description: "Court-admissible valuations for legal proceedings",
+            description: "A clear written report that both sides and their attorneys can review",
           },
         },
         {
@@ -196,7 +196,7 @@ const schema = [
 ];
 
 const description =
-  "Home appraisals in 2-3 days for divorce, estate, refinancing, or home sales. Licensed PA appraisers with court-admissible reports. Call (267) 632-3162.";
+  "Home appraisals in 2-3 days for divorce, estate, refinancing, or home sales. Licensed PA appraisers prepare a clear written report. Call (267) 632-3162.";
 ---
 
 <Base
@@ -279,6 +279,11 @@ const description =
                       <>
                         Settling an estate or planning your legacy? Our{" "}
                         <InternalLink to="/date-of-death-appraisal">date-of-death appraisals</InternalLink> provide accurate property values for estate taxes, distributions, and probate proceedings.
+                      </>
+                    ) : scenario.title === "Divorce & Legal Settlements" ? (
+                      <>
+                        Going through a divorce? A{" "}
+                        <InternalLink to="/divorce-appraisal">divorce appraisal</InternalLink> is a clear written report that both sides and their attorneys can review.
                       </>
                     ) : (
                       scenario.description

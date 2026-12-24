@@ -2290,6 +2290,16 @@
       "id": "date-of-death-preview-follow-up",
       "path": "/date-of-death-appraisal",
       "summary": "Tax Rules to Know replaces the four tax paragraphs. A sixth card covers records for the attorney or accountant. The timing sentence stays once in the steps and once in the questions."
+    },
+    {
+      "id": "divorce-appraisal-page",
+      "path": "/divorce-appraisal",
+      "summary": "New /divorce-appraisal page. Footer Divorce Appraisals, the Divorce and Legal Settlements card, and the divorce article section link to it. Court-acceptance wording is removed from /appraisals."
+    },
+    {
+      "id": "divorce-preview-follow-up",
+      "path": "/divorce-appraisal",
+      "summary": "The report goes to whoever ordered it. Does not take sides stays once in the table and once in What a Divorce Appraisal Cannot Do. Appraisals and article court wording is updated."
     }
   ]
 }
