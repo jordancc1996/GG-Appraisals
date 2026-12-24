@@ -3,7 +3,16 @@ import { twMerge } from "tailwind-merge";
 export const SITE_ORIGIN = "https://www.ggappraisals.com";
 
 export type SocialLink = {
-  name: "Google" | "Facebook" | "Instagram" | "LinkedIn" | "YouTube" | "X" | "TikTok";
+  name:
+    | "Google"
+    | "Facebook"
+    | "Instagram"
+    | "LinkedIn"
+    | "YouTube"
+    | "X"
+    | "TikTok"
+    | "Medium"
+    | "Substack";
   url: string;
 };
 
@@ -16,6 +25,8 @@ export const socialLinks: SocialLink[] = [
   { name: "YouTube", url: "" },
   { name: "X", url: "" },
   { name: "TikTok", url: "" },
+  { name: "Medium", url: "" },
+  { name: "Substack", url: "" },
 ];
 
 export function filledSocialLinks(): SocialLink[] {

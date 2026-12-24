@@ -265,6 +265,16 @@ Last updated: 2026-12-23. Main: e15fe23. Social profile icons are live, with onl
 - Actual results: merged to main as `e15fe23`. Live homepage footer shows only the Google icon. `/contact` keeps Find us on Google and shows the Google icon near the phone number. twitter:site and twitter:creator are omitted while the X URL is empty.
 - Follow-up: paste Facebook, Instagram, LinkedIn, YouTube, X, and TikTok URLs in `src/lib/site.ts` when those profiles exist.
 
+## Medium and Substack social icons (2026-12-23)
+- Affected pages: every page footer; `/contact`; site-wide LocalBusiness JSON-LD
+- Files: `src/lib/site.ts`, `src/components/SocialLinks.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: `socialLinks` adds Medium and Substack after TikTok. Icons stay hidden until a URL is pasted. Subdomain URLs are allowed.
+- Why: owner asked to add Medium and Substack to the social links
+- Expected impact: those profiles can be added later without another layout change
+- Validation: nine sample links rendered, including `https://ggappraisals.substack.com`; labels `GG Appraisals on Medium` and `GG Appraisals on Substack`; `sameAs` included all nine URLs; at 390px the footer wrapped 7+2 and `/contact` wrapped 6+3, with 44px tap areas and no clipping; non-https Medium and Substack URLs failed the build; after emptying the sample URLs, `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; only Google remains
+- Actual results: not live yet
+- Follow-up: merge after checks pass, then live footer check
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
