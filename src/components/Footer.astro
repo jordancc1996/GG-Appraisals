@@ -1,6 +1,7 @@
 ---
 import Phone from "@lucide/astro/icons/phone";
 import MapPin from "@lucide/astro/icons/map-pin";
+import SocialLinks from "./SocialLinks.astro";
 
 interface Props {
   currentPath: string;
@@ -44,18 +45,9 @@ const year = new Date().getFullYear();
               <p>Philadelphia, PA</p>
               <p class="text-sm">Serving Philadelphia, Montgomery, Delaware, Chester, and Bucks Counties</p>
               <p class="text-sm">Licensed Appraiser</p>
-              <p class="text-sm">
-                <a
-                  href="https://www.google.com/maps?cid=3824472934282474500"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
-                  Find us on Google
-                </a>
-              </p>
             </div>
           </div>
+          <SocialLinks tone="footer" />
         </div>
       </div>
 

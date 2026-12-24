@@ -2310,6 +2310,11 @@
       "id": "local-info-philadelphia-counties-google-header",
       "path": "/",
       "summary": "Footer shows Philadelphia, PA and the five counties. Contact Service Areas lists all five counties. Footer and contact link to the Google Business Profile. LocalBusiness JSON-LD drops city-center geo, lists the five counties, and sets sameAs. The header full menu appears at 1280px."
+    },
+    {
+      "id": "social-links-icons",
+      "path": "/",
+      "summary": "Footer and /contact show social icons for filled socialLinks URLs. The footer Google text link is replaced by the Google icon. sameAs and twitter tags follow the filled URLs."
     }
   ]
 }

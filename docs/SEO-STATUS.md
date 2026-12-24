@@ -254,6 +254,16 @@ Last updated: 2026-12-23. Main: 5f24a6f. Local info, Google profile, and 1280px 
 - Actual results: merged to main as `5f24a6f`. Live `https://www.ggappraisals.com/` and `/contact` return 200 with `index, follow`. Footer shows Philadelphia, PA, the five counties, Licensed Appraiser, and Find us on Google. `/contact` Service Areas lists all five counties. LocalBusiness JSON-LD has no geo, lists the five counties, and sameAs is the Google CID URL. Header uses `xl` menu classes.
 - Follow-up: Search Console sitemap and indexing requests.
 
+## Social profile icons (2026-12-23)
+- Affected pages: every page footer; `/contact`; site-wide LocalBusiness JSON-LD and twitter tags
+- Files: `src/lib/site.ts`, `src/components/SocialLinks.astro`, `src/components/Footer.astro`, `src/pages/contact.astro`, `src/layouts/Base.astro`, `AGENTS.md`, `CLAUDE.md`, `docs/approved-differences.md`, `docs/approved-differences.json`, `docs/SEO-STATUS.md`
+- Change: social icons render from `socialLinks`. Only Google has a URL. The footer Google text link is replaced by the Google icon. `/contact` keeps Find us on Google and adds the icons near the phone number. `sameAs` uses filled social URLs. Twitter site and creator tags appear only when the X URL is set.
+- Why: owner approved a single list of social profile links with icons that stay hidden until a URL is pasted
+- Expected impact: Google Business Profile stays linked; other networks can be added later without a layout change
+- Validation: sample links for all seven networks rendered; tap areas 44px; non-https Facebook URL failed the build with a clear message; after emptying the sample URLs, `npm run build` 46 pages; `npm run check` 0 errors; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; only Google icon remains; twitter:site and twitter:creator omitted while X is empty
+- Actual results: not live yet
+- Follow-up: merge after checks pass, then live footer check
+
 ## Open items (in order)
 1. Create staging branch when the first Tier 3 stage is needed
 2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
