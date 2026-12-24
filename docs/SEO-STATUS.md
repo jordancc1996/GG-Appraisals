@@ -1,6 +1,6 @@
 # GG Appraisals — SEO status
 
-Last updated: 2026-12-23. Main: 3b45d2e. Medium and Substack icons are in socialLinks. The live footer still shows only the Google icon.
+Last updated: 2026-12-24. Main: a708b03. Date refresh is live. Articles show Reviewed December 2026. `/tax-appeals` still shows 75%+ and $2,000. The live footer still shows only the Google icon.
 
 ## Site facts
 - Preferred host: https://www.ggappraisals.com · Stack: Astro static on Vercel · Staging: not set up yet
@@ -65,6 +65,7 @@ Last updated: 2026-12-23. Main: 3b45d2e. Medium and Substack icons are in social
 | 2026-12-23 | Local info, Google profile, and header menu at 1280px | live checks passed | 5f24a6f |
 | 2026-12-23 | Social profile icons from socialLinks, Google only until other URLs are pasted | live checks passed | e15fe23 |
 | 2026-12-23 | Medium and Substack added to socialLinks, hidden until URLs are pasted | live checks passed | 3b45d2e |
+| 2026-12-24 | Date refresh, reviewed dates, source links, yearly review checklist | live checks passed | a708b03 |
 
 ## Education pages (2026-12-22)
 - Affected pages: `/education` and the 15 `/education/` pages
@@ -283,17 +284,16 @@ Last updated: 2026-12-23. Main: 3b45d2e. Medium and Substack icons are in social
 - Why: owner approved the date-refresh preview with those follow-up changes
 - Expected impact: dated claims match current sources; footer year can change on January 1 without a deploy
 - Validation: `npm run build` 46 pages; `npm run check` 0 errors, 2 hints from gitignored `docs/reports`; `npm run classes` 0 conflicts; `npm run links` 0 run-on links; 8/8 articles and `/articles` show Reviewed December 2026; JSON-LD keeps original `datePublished` and `dateModified` 2026-12-23; `/tax-appeals` shows Success Statistics, 75%+, $2,000 and 2-3 Days; 19/19 source URLs returned 200; with the browser clock set to January 1, 2027 the footer shows 2027
-- Actual results: not merged
-- Follow-up: merge after checks pass
+- Actual results: merged to main as `a708b03`. Live `/articles` and the 8 articles show Reviewed December 2026. Live `/tax-appeals` shows Success Statistics, 75%+, $2,000, and the main meta description. Live homepage footer shows the Google icon. Live sitemap has 45 URLs, all 200.
+- Follow-up: Search Console sitemap and indexing requests. Check `docs/yearly-review.md` on the listed months.
 
 ## Open items (in order)
-1. Finish the `date-refresh` checks, then merge if they pass.
-2. Create staging branch when the first Tier 3 stage is needed
-3. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
-4. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
-5. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
-6. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
-7. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
+1. Create staging branch when the first Tier 3 stage is needed
+2. Submit the sitemap in Search Console and request indexing for the homepage, `/appraisals`, `/request` and `/tax-appeals`
+3. Request indexing for `/pre-listing-appraisal` after the sitemap is submitted in Search Console.
+4. Request indexing for `/date-of-death-appraisal` after the sitemap is submitted in Search Console.
+5. Request indexing for `/divorce-appraisal` after the sitemap is submitted in Search Console.
+6. Request indexing for `/home-appraisal-cost` after the sitemap is submitted in Search Console.
 
 ## Known exceptions
 - 404 meta description is the old 137-character sentence
